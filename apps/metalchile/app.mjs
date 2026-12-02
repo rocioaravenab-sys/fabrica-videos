@@ -13,6 +13,8 @@ export const brand = {
   stores: ['appstore', 'googleplay'],
   shotRatio: 2868 / 1320,
   extraScenes: true,
+  // Riffs originales compuestos con tools/riffs.py (sin derechos de terceros); se rotan entre videos.
+  music: ['music/riff-thrash.m4a', 'music/riff-groove.m4a', 'music/riff-pesado.m4a'],
   fonts: ['400 40px Anton', '400 40px Inter', '700 40px Inter'],
 };
 

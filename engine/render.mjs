@@ -146,15 +146,22 @@ for (const job of jobs) {
   }
 
   const file = join(outDir, `${name}.mp4`);
+  // Música: la que pida el video, o una de las de la app (rotando según el nombre). Sin música, pista en
+  // silencio, porque algunas redes rechazan videos sin audio.
+  const songs = mod.brand.music || [];
+  const song = job.music || songs[parseInt(createHash('md5').update(name).digest('hex').slice(0, 8), 16) % (songs.length || 1)];
+  const audioIn = song ? ['-stream_loop', '-1', '-i', join(ROOT, 'apps', app, song)] : ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo'];
+  const fadeAt = Math.max(0, duration - 1.2).toFixed(2);
+  const audioFx = song ? ['-af', `afade=t=in:d=0.03,afade=t=out:st=${fadeAt}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11`, '-ar', '44100'] : [];
   const ffmpeg = spawn(
     'ffmpeg',
     [
       '-loglevel', 'error', '-y',
       '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', 'pipe:0',
-      // Pista en silencio: algunas redes rechazan videos sin audio.
-      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
-      '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', file,
+      ...audioIn,
+      '-map', '0:v', '-map', '1:a', '-t', duration.toFixed(3), ...audioFx,
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', song ? '160k' : '96k', '-movflags', '+faststart', file,
     ],
     { stdio: ['pipe', 'inherit', 'inherit'] },
   );
