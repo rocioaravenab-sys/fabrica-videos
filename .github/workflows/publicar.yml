@@ -1,12 +1,14 @@
 # Todos los días genera el video de cada app y lo publica en Instagram, TikTok y YouTube.
-# Dos turnos al día (horario de verano de Chile, UTC-3): 15:00 UTC = 12:00 y 22:00 UTC = 19:00.
+# Dos turnos al día (horario de verano de Chile, UTC-3): 15:00 UTC = 12:00 y 22:00 UTC = 19:00, con reintentos.
 # Secretos: ver engine/publish.mjs (IG_<APP>_USER_ID, IG_<APP>_TOKEN, TIKTOK_<APP>_TOKEN, ...).
 name: Publicar videos del día
 
 on:
   schedule:
-    - cron: "0 15 * * *"
-    - cron: "0 22 * * *"
+    # GitHub a veces atrasa o se salta una corrida programada: cada turno tiene reintentos una y dos horas
+    # después; el registro evita publicar dos veces.
+    - cron: "0 15,16,17 * * *"
+    - cron: "0 22,23 * * *"
   workflow_dispatch:
     inputs:
       fecha:
@@ -27,7 +29,7 @@ concurrency: publicar
 
 env:
   # Turno: el del cron que la lanzó, o el que se pida a mano.
-  TURNO: ${{ github.event.schedule == '0 15 * * *' && '1' || github.event.schedule == '0 22 * * *' && '2' || inputs.turno }}
+  TURNO: ${{ github.event.schedule == '0 15,16,17 * * *' && '1' || github.event.schedule == '0 22,23 * * *' && '2' || inputs.turno }}
 
 jobs:
   publicar:
