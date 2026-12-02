@@ -184,7 +184,8 @@ function posterReel(e, n) {
 
 // Conciertos "masivos": recintos grandes o festivales. Se publican todos los días desde una semana antes.
 const MASIVOS = /movistar arena|santander arena|arena monticello|caupolic[aá]n|estadio|parque o.?higgins|club h[ií]pico|hip[oó]dromo|espacio riesco|vel[oó]dromo|medialuna|bicentenario/i;
-export const esMasivo = (e) => !!e.isFestival || MASIVOS.test(e.venue?.name || '');
+// (No se usa isFestival: hay "festivales" en bares chicos.)
+export const esMasivo = (e) => MASIVOS.test(e.venue?.name || '');
 
 // Publicaciones por día (Rocio pidió 2 el 2026-12-02): 1 = 12:00, 2 = 19:00 hora de Chile.
 export const SLOTS = 2;
@@ -196,16 +197,17 @@ export async function plan({ date, days, root }) {
   const jobs = [];
   let feature = Math.floor(D(date).getTime() / 864e5) * SLOTS;
   const score = (e) => (e.metal?.score ?? 0) + (esMasivo(e) ? 10 : 0);
+  // Entre masivos, primero el más cercano.
   for (let i = 0; i < days; i++) {
     const day = addDays(date, i);
     const dow = D(day).getUTCDay();
     // Candidatos del día, de más a menos importante.
     const cands = [];
     const shows = events.map((e) => ({ e, n: diffDays(day, e.date) })).filter(({ n }) => n >= 0 && n <= 30);
-    const pick = (list, prio) => list.sort((a, b) => score(b.e) - score(a.e)).forEach(({ e, n }) => cands.push({ prio, e, n }));
-    pick(shows.filter(({ e, n }) => n === 0), 0); // hoy
-    pick(shows.filter(({ e, n }) => esMasivo(e) && n >= 1 && n <= 7), 1); // masivos: cuenta regresiva diaria de 7 días
-    if (dow === 1) cands.push({ prio: 2, agenda: true });
+    const pick = (list, prio) => list.sort((a, b) => (prio === 0 ? a.n - b.n : 0) || score(b.e) - score(a.e)).forEach(({ e, n }) => cands.push({ prio, e, n }));
+    pick(shows.filter(({ e, n }) => esMasivo(e) && n <= 7), 0); // masivos: todos los días desde una semana antes
+    if (dow === 1) cands.push({ prio: 1, agenda: true });
+    pick(shows.filter(({ e, n }) => !esMasivo(e) && n === 0), 2); // hoy
     pick(shows.filter(({ e, n }) => [1, 3, 7, 14, 30].includes(n) && !(esMasivo(e) && n <= 7)), 3);
     cands.sort((a, b) => a.prio - b.prio);
     const chosen = [];
