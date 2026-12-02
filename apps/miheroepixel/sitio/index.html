@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Héroe Pixel Art Game</title>
+<meta name="description" content="Un videojuego de pixel art donde tu hijo o hija es el héroe. Regalo de Navidad hecho en Chile.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23e2483d%22/%3E%3Crect x=%223%22 width=%222%22 height=%228%22 fill=%22%23f6c945%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: una consola de noche navideña. Héroe en vivo arriba, pasos, promesa de privacidad y el pedido como "pantalla de selección de personaje". Un solo tema oscuro, elegido a propósito. */
+:root {
+  --ink: #141a33;        /* fondo: azul noche */
+  --panel: #1e2648;      /* paneles */
+  --panel-2: #29335f;    /* campos */
+  --line: #3a4680;
+  --text: #f3efe2;       /* blanco tibio */
+  --muted: #aab1d6;
+  --gift: #e2483d;       /* rojo papel de regalo */
+  --gold: #f6c945;       /* estrella */
+  --pine: #4fbf7a;       /* ok */
+  --display: "Pixelify Sans", "Courier New", monospace;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--ink); color: var(--text); font: 17px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, .px { font-family: var(--display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.02; margin: 0; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.1; margin: 0 0 .6rem; }
+h3 { font-size: 1.2rem; margin: 0; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--gold); }
+.muted { color: var(--muted); }
+section { padding-block: 3.2rem; }
+section + section { border-top: 2px dashed var(--line); }
+
+/* Hero */
+.hero { padding-block: 2.4rem 3rem; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.4rem; align-items: center; }
+.brand { font-family: var(--display); color: var(--gold); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; display: flex; gap: .5rem; align-items: center; }
+.brand i { width: 14px; height: 14px; background: var(--gift); box-shadow: 4px 4px 0 var(--gold); display: inline-block; }
+.lead { font-size: 1.15rem; margin-top: 1rem; color: var(--muted); }
+.lead b { color: var(--text); }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.btn { font: 700 1.05rem var(--display); border: 0; cursor: pointer; padding: .8rem 1.2rem; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); background: var(--gold); box-shadow: 0 4px 0 #b08a1f; border-radius: 4px; }
+.btn.alt { background: var(--panel-2); color: var(--text); box-shadow: 0 4px 0 #11162c; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b08a1f; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.price { font-family: var(--display); font-size: 1.05rem; margin-top: 1.1rem; color: var(--muted); }
+.price b { color: var(--gold); font-size: 1.5rem; }
+.stage { background: linear-gradient(#2b3a7a, #1e2648 70%, #2f5b3c 70%, #26492f); border: 4px solid var(--line); border-radius: 6px; aspect-ratio: 4 / 5; max-width: 100%; position: relative; overflow: hidden; }
+.stage canvas { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); width: 58%; image-rendering: pixelated; }
+.stage .tag { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-family: var(--display); font-size: 1.2rem; }
+.stage .snow { position: absolute; inset: 0; pointer-events: none; }
+.stage .cap { position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: .8rem; color: var(--muted); text-align: center; }
+
+/* Pasos */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.4rem; counter-reset: s; list-style: none; padding: 0; }
+.steps li { background: var(--panel); padding: 1.2rem; border-radius: 4px; display: grid; gap: .5rem; align-content: start; }
+.steps li::before { counter-increment: s; content: "Paso " counter(s); font: 700 .85rem var(--display); color: var(--gold); letter-spacing: .06em; text-transform: uppercase; }
+.incl { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem 2rem; margin-top: 1.4rem; padding: 0; list-style: none; }
+.incl li { padding-left: 1.4rem; position: relative; }
+.incl li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; background: var(--gift); }
+
+/* Privacidad */
+.promise { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: start; background: var(--panel); border: 3px solid var(--pine); padding: 1.6rem; border-radius: 6px; }
+.lock { font: 700 3rem/1 var(--display); color: var(--pine); }
+.promise ul { margin: .8rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+
+/* Pedido */
+form { display: grid; gap: 1.4rem; margin-top: 1.4rem; }
+fieldset { border: 0; margin: 0; padding: 1.3rem; background: var(--panel); border-radius: 6px; display: grid; gap: 1rem; min-width: 0; }
+legend { float: left; width: 100%; padding: 0; margin-bottom: .2rem; font: 700 1.25rem var(--display); color: var(--gold); }
+legend small { font: 400 .9rem var(--body); color: var(--muted); margin-left: .4rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; }
+.herogrid { display: grid; grid-template-columns: 1fr 180px; gap: 1.2rem; align-items: start; }
+label { display: grid; gap: .3rem; font-size: .9rem; color: var(--muted); min-width: 0; }
+label.check { display: flex; gap: .6rem; align-items: flex-start; color: var(--text); font-size: .95rem; }
+input[type=text], input[type=email], input[type=tel], select, textarea { font: 1rem var(--body); color: var(--text); background: var(--panel-2); border: 2px solid var(--line); border-radius: 4px; padding: .55rem .6rem; width: 100%; min-width: 0; }
+textarea { min-height: 5.5rem; resize: vertical; }
+input[type=color] { width: 100%; height: 2.6rem; border: 2px solid var(--line); border-radius: 4px; background: var(--panel-2); padding: 2px; }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--gold); flex: none; margin-top: .15rem; }
+.preview { background: linear-gradient(#2b3a7a 72%, #2f5b3c 72%); border: 3px solid var(--line); border-radius: 4px; display: grid; place-items: end center; padding: 8px 0 14px; }
+.preview canvas { width: 132px; image-rendering: pixelated; }
+.helper { background: var(--panel-2); border-radius: 4px; padding: 1rem; display: grid; gap: .8rem; }
+.helper .row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.helper h3 { font-size: 1.05rem; }
+.x { background: none; border: 0; color: var(--muted); cursor: pointer; font: 700 .9rem var(--display); }
+.err { color: #ff9a8f; font-weight: 700; }
+.out { background: var(--panel); border: 3px solid var(--gold); border-radius: 6px; padding: 1.3rem; display: grid; gap: 1rem; }
+.out pre { background: var(--ink); padding: 1rem; border-radius: 4px; overflow-x: auto; font: .85rem/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 0; max-height: 22rem; }
+.dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+.dates div { background: var(--panel); padding: 1rem; border-radius: 4px; }
+.dates b { display: block; font: 700 1.4rem var(--display); color: var(--gold); }
+details { background: var(--panel); border-radius: 4px; padding: .9rem 1.1rem; }
+details + details { margin-top: .6rem; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: .6rem; color: var(--muted); }
+.photo { border: 2px dashed var(--line); border-radius: 4px; padding: .8rem; display: grid; gap: .6rem; }
+.photo .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.photo .pick { font: 700 .9rem var(--display); background: var(--panel-2); color: var(--text); border: 2px solid var(--line); border-radius: 4px; padding: .4rem .7rem; cursor: pointer; }
+.photo .pick[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.photo .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo canvas { max-width: 100%; border-radius: 4px; cursor: crosshair; touch-action: manipulation; }
+.photo .note { font-size: .85rem; color: var(--pine); }
+.photo .sw { display: inline-block; width: 1rem; height: 1rem; border-radius: 2px; vertical-align: -2px; border: 1px solid var(--line); }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .hero .wrap, .promise { grid-template-columns: 1fr; }
+  .stage { max-width: 340px; margin: 0 auto; width: 100%; }
+  .steps, .dates, .incl { grid-template-columns: 1fr; }
+  .herogrid { grid-template-columns: 1fr; }
+  .preview { max-width: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+#gameModal { position: fixed; inset: 0; z-index: 50; background: #0b0f20; display: grid; grid-template-rows: auto 1fr; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+#gameModal .gm-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem max(12px, env(safe-area-inset-left, 0px)); font-family: var(--display); color: var(--gold); }
+#gameModal iframe { width: 100%; height: 100%; border: 0; background: #17122b; }
+.modal { position: fixed; inset: 0; z-index: 60; background: rgba(5, 8, 20, .75); display: grid; place-items: center; padding: 16px; }
+.modal .card { background: var(--panel); border: 3px solid var(--gold); border-radius: 6px; padding: 1.4rem; max-width: 420px; width: 100%; display: grid; gap: .9rem; }
+.lm-btns { display: grid; gap: .6rem; }
+.btn.sso { justify-content: center; background: var(--text); color: var(--ink); box-shadow: 0 4px 0 #9a9686; }
+.topnav { display: flex; justify-content: flex-end; gap: 1rem; padding-block: .8rem 0; font-family: var(--display); }
+.topnav a { color: var(--muted); text-decoration: none; } .topnav a:hover { color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.busy { opacity: .6; pointer-events: none; }
+</style>
+</head>
+<body>
+<nav class="wrap topnav"><a href="/pedidos.html">Mis pedidos</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><i></i>Héroe Pixel Art Game</div>
+      <h1>Esta Navidad, tu hijo o hija es el héroe de su propio videojuego</h1>
+      <p class="lead">Un juego de aventuras en pixel art con <b>3 niveles</b>, donde rescata a su peluche o mascota favorita con la ayuda de <b>sus hermanos, amigos y mascotas</b>. Se juega en el celular o la tablet, en español e inglés.</p>
+      <div class="ctas">
+        <a class="btn" href="#pedido">Arma tu pedido</a>
+        <a class="btn alt" href="/ejemplo.html">Juega el ejemplo ▶</a>
+      </div>
+      <p class="price">Precio de lanzamiento <b>$14.990</b> · cupos limitados para Navidad</p>
+    </div>
+    <div class="stage" aria-label="Vista previa del héroe en pixel art">
+      <div class="tag">¡Así se ve tu héroe!</div>
+      <canvas id="heroBig" width="44" height="52"></canvas>
+      <canvas class="snow" id="snow"></canvas>
+      <div class="cap">Cambia su pelo, piel y polera más abajo y míralo aquí</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li><h3>Nos cuentas de tu familia</h3><p class="muted">Armas al héroe, eliges hasta 4 ayudantes, 3 lugares y escribes una dedicatoria. Unos 10 minutos.</p></li>
+      <li><h3>Lo dibujamos en pixel art</h3><p class="muted">Te mandamos los personajes para que los apruebes. Una ronda de cambios va incluida.</p></li>
+      <li><h3>Lo abre en Navidad</h3><p class="muted">Recibes un link privado y una tarjeta con código QR para poner bajo el árbol.</p></li>
+    </ol>
+    <ul class="incl">
+      <li>3 niveles: casa, plaza, campo o mall</li>
+      <li>Enemigos, jefes y un jefe final con el nombre que elijas</li>
+      <li>Cada ayudante con su golpe especial</li>
+      <li>Dedicatoria tuya al comenzar el juego</li>
+      <li>Música 8-bit y 13 trofeos</li>
+      <li>Fácil para niños de 5 a 10 años, con escudo fuerte</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="promise">
+      <div class="lock" aria-hidden="true">[ ]</div>
+      <div>
+        <h2>Tus fotos nunca salen de tu teléfono</h2>
+        <p>El personaje se arma eligiendo rasgos, como en un videojuego. Si quieres, puedes abrir una foto para tomar los colores de pelo, piel y ropa: se abre solo en tu teléfono, nunca se envía y desaparece al cerrar la página. Nosotros nunca vemos fotos de niños, casas ni lugares.</p>
+        <ul>
+          <li>Solo usamos el nombre de pila: sin apellidos, direcciones ni colegios.</li>
+          <li>Los amigos se dibujan solo con lo que describas, sin datos de sus familias.</li>
+          <li>El juego no tiene anuncios, chat ni compras, y no recolecta nada mientras se juega.</li>
+          <li>Borramos tu pedido cuando lo pidas, o a los 12 meses.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pedido">
+  <div class="wrap">
+    <h2>Arma tu pedido</h2>
+    <p class="muted">Arma a tu héroe y mira gratis el nivel 1 jugable. Para pedir el juego completo entras con Google, Apple o Facebook y pagas la mitad ($7.495). La otra mitad la pagas cuando el juego esté listo.</p>
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. El héroe o la heroína</legend>
+        <div class="herogrid">
+          <div class="grid">
+            <label>Nombre de pila<input type="text" id="h_nombre" maxlength="18" value="Tomás" autocomplete="off"></label>
+            <label>Es<select id="h_genero"><option value="m">Niño (héroe)</option><option value="f">Niña (heroína)</option></select></label>
+            <label>Edad<select id="h_edad"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+            <label>Peinado<select id="h_hair"><option value="wavy">Corto ondulado</option><option value="long">Largo</option><option value="ponytail">Cola de caballo</option></select></label>
+            <label>Color de pelo<input type="color" id="h_hair_color" value="#3b2418"></label>
+            <label>Piel<select id="h_skin"><option value="clara">Clara</option><option value="media" selected>Media</option><option value="morena">Morena</option><option value="oscura">Oscura</option></select></label>
+            <label>Color favorito (polera)<input type="color" id="h_shirt" value="#e2483d"></label>
+            <label class="check" style="align-self:end"><input type="checkbox" id="h_glasses"> Usa lentes</label>
+            <div class="photo" id="heroPhoto" style="grid-column: 1 / -1"></div>
+          </div>
+          <div class="preview"><canvas id="heroSmall" width="44" height="52" aria-label="Vista previa del héroe"></canvas></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. A quién hay que rescatar</legend>
+        <div class="grid">
+          <label>Es<select id="r_tipo"><optgroup label="Peluche"><option value="conejo" selected>Conejo de peluche</option><option value="osito">Osito de peluche</option></optgroup><optgroup label="Mascota"><option value="perro">Perro</option><option value="gato">Gato</option></optgroup></select></label>
+          <label>Nombre del peluche o mascota<input type="text" id="r_nombre" maxlength="24" value="Conejo Pompón"></label>
+          <label>Color del pelaje<select id="r_pelaje"></select></label>
+          <label id="r_ropa_l">Color de su ropita<input type="color" id="r_ropa" value="#e2483d"></label>
+          <div class="photo" id="rescPhoto" style="grid-column: 1 / -1"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Ayudantes <small>hasta 4: hermanos, primos, amigos o mascotas</small></legend>
+        <div id="helpers" style="display:grid; gap:1rem"></div>
+        <div><button type="button" class="btn alt" id="addHelper">+ Agregar ayudante</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Los 3 lugares de la aventura</legend>
+        <div class="grid" id="places"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. El jefe final</legend>
+        <div class="grid">
+          <label>Nombre del monstruo<input type="text" id="b_nombre" maxlength="24" value="Doctor Tragón"></label>
+          <label>Color<input type="color" id="b_color" value="#7b3fc4"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Tu dedicatoria</legend>
+        <label>Mensaje que aparece al comenzar el juego<textarea id="d_texto" maxlength="220">Para Tomás, nuestro héroe valiente. ¡Feliz Navidad! Te queremos mucho.</textarea></label>
+        <div class="grid">
+          <label>Firma<input type="text" id="d_de" maxlength="30" value="Mamá y Papá"></label>
+          <label>Idioma con que parte el juego<select id="idioma"><option value="es">Español (con botón a inglés)</option><option value="en">Inglés (con botón a español)</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. Tus datos</legend>
+        <div class="grid">
+          <label>Tu nombre<input type="text" id="c_nombre" maxlength="40" autocomplete="name"></label>
+          <label>WhatsApp (opcional)<input type="tel" id="c_fono" maxlength="20" autocomplete="tel"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="consent"> Soy el papá, la mamá o el tutor legal. Autorizo usar estos datos solo para crear este juego, y los ayudantes que agregué saben que aparecerán.</label>
+        <p id="err" class="err" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="btn alt" id="btnPreview">▶ Ver vista previa gratis</button>
+          <button type="submit" class="btn" id="btnPedir">Pedir mi juego · pagar $7.495 (50%)</button>
+        </div>
+        <p class="muted" id="status" role="status"></p>
+      </fieldset>
+    </form>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fechas para Navidad 2026</h2>
+    <div class="dates">
+      <div><b>15 dic</b>Último día para pedir</div>
+      <div><b>2 a 3 días</b>Te mostramos los personajes</div>
+      <div><b>23 dic</b>Último día de entrega</div>
+    </div>
+    <div style="margin-top:2rem">
+      <details><summary>¿En qué se juega?</summary><p>En el navegador de cualquier celular o tablet, iPhone o Android. Se puede agregar a la pantalla de inicio para que se vea como una app.</p></details>
+      <details><summary>¿Es muy difícil?</summary><p>Está pensado para niños de 5 a 10 años. Tiene un escudo fuerte y, si pierde, vuelve a intentar sin perder lo avanzado.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Pagas el 50% ($7.495) al hacer el pedido, con Webpay, tarjeta o débito. Cuando el juego está listo lo revisas y pagas el otro 50% para recibir el link final.</p></details>
+      <details><summary>¿Y si el personaje no se parece?</summary><p>Antes de entregar te mostramos los personajes y hacemos una ronda de cambios sin costo.</p></details>
+      <details><summary>¿Qué pasa con la foto si la uso?</summary><p>Se abre solo en tu teléfono para tomar colores. No se sube a internet, no nos llega y desaparece al cerrar la página. El pedido solo lleva los colores y rasgos elegidos.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Héroe Pixel Art Game · Hecho en Chile · Personajes y monstruos originales, sin marcas registradas.</div></footer>
+
+<script>
+const HERO_PREVIEW = {"rows":{"wavy":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","...........JHHHHHJhHHHJHHHHHJ...............","...........JHHHHJHHhHJHHJHHHHJ..............","...........JHHHJHSJHHJSSJHJHHJ..............","...........JHHJSSSSJSSSSSSJHJ...............","............JHHsSSSSSSSSSSSJ................","............JHsSlsSSSSSSSSSS................","..........XX.sSssSSSESSSSESS................","..........XxXsSSSSSSESSSSESSs...............","...........XXXsSSSSSSSSSSSSS................","............XxsSSSSMWWWWMSSS................",".............XXsSSSSMMMMSSS.................","..............GGGssSSSSSS...................","..............BBBBssssBBBb..................","..............LBBBBBBBBBBb..................","..............LBBBBBBBBBBb..................","..............LBBBBBBYBBBb...SSSS...........","..............LBBBBYYYYBBBb..SSSS...........",".............KLBBBBBYYYbBBBbSSSSS...........",".............KLBBBBYBBBYBBBSSSSSs...........","............KKLBBBBBBBBBbBBSSSs.............","............KkLBBBBBBBBBBbSSSSs.............","...........KKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"],"wavy_g":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","...........JHHHHHJhHHHJHHHHHJ...............","...........JHHHHJHHhHJHHJHHHHJ..............","...........JHHHJHSJHHJSSJHJHHJ..............","...........JHHJSSSSJSSSSSSJHJ...............","............JHHsSSSSSSSSSSSJ................","............JHsSlsSNNNSSNNNS................","..........XX.sSssSNSESNNSESN................","..........XxXsSSSSSSESSSSESSs...............","...........XXXsSSSSNNNSSNNNS................","............XxsSSSSMWWWWMSSS................",".............XXsSSSSMMMMSSS.................","..............GGGssSSSSSS...................","..............BBBBssssBBBb..................","..............LBBBBBBBBBBb..................","..............LBBBBBBBBBBb..................","..............LBBBBBBYBBBb...SSSS...........","..............LBBBBYYYYBBBb..SSSS...........",".............KLBBBBBYYYbBBBbSSSSS...........",".............KLBBBBYBBBYBBBSSSSSs...........","............KKLBBBBBBBBBbBBSSSs.............","............KkLBBBBBBBBBBbSSSSs.............","...........KKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"],"long":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","...........JHHHHHJhHHHJHHHHHJ...............","...........JHHHHJHHhHJHHJHHHHJ..............","...........JHHHJHSJHHJSSJHJHHJ..............","...........JHHJSSSSJSSSSSSJHJ...............","...........HJHHsSSSSSSSSSSSJ................","...........HJHsSlsSSSSSSSSSS................","..........XXHsSssSSSESSSSESS................","..........XxXsSSSSSSESSSSESSs...............","...........XXXsSSSSSSSSSSSSS................","...........HXxsSSSSMWWWWMSSS................","...........HHXXsSSSSMMMMSSS.................","...........HHHGGGssSSSSSS...................","...........HHHBBBBssssBBBb..................","...........HHHLBBBBBBBBBBb..................","...........HHHLBBBBBBBBBBb..................","...........HHHLBBBBBBYBBBb...SSSS...........","..........HHHHLBBBBYYYYBBBb..SSSS...........","..........HHHKLBBBBBYYYbBBBbSSSSS...........","..........HHHKLBBBBYBBBYBBBSSSSSs...........","..........HHKKLBBBBBBBBBbBBSSSs.............","..........HHKkLBBBBBBBBBBbSSSSs.............","..........JKKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"],"long_g":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","...........JHHHHHJhHHHJHHHHHJ...............","...........JHHHHJHHhHJHHJHHHHJ..............","...........JHHHJHSJHHJSSJHJHHJ..............","...........JHHJSSSSJSSSSSSJHJ...............","...........HJHHsSSSSSSSSSSSJ................","...........HJHsSlsSNNNSSNNNS................","..........XXHsSssSNSESNNSESN................","..........XxXsSSSSSSESSSSESSs...............","...........XXXsSSSSNNNSSNNNS................","...........HXxsSSSSMWWWWMSSS................","...........HHXXsSSSSMMMMSSS.................","...........HHHGGGssSSSSSS...................","...........HHHBBBBssssBBBb..................","...........HHHLBBBBBBBBBBb..................","...........HHHLBBBBBBBBBBb..................","...........HHHLBBBBBBYBBBb...SSSS...........","..........HHHHLBBBBYYYYBBBb..SSSS...........","..........HHHKLBBBBBYYYbBBBbSSSSS...........","..........HHHKLBBBBYBBBYBBBSSSSSs...........","..........HHKKLBBBBBBBBBbBBSSSs.............","..........HHKkLBBBBBBBBBBbSSSSs.............","..........JKKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"],"ponytail":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","..........HJHHHHHJhHHHJHHHHHJ...............",".........HHJHHHHJHHhHJHHJHHHHJ..............",".........HHJHHHJHSJHHJSSJHJHHJ..............","........HHHJHHJSSSSJSSSSSSJHJ...............","........HHHHJHHsSSSSSSSSSSSJ................",".......HHHHHJHsSlsSSSSSSSSSS................","......HHHJXX.sSssSSSESSSSESS................","......HHHJXxXsSSSSSSESSSSESSs...............","......HHHJJXXXsSSSSSSSSSSSSS................","......JHHJ..XxsSSSSMWWWWMSSS................",".......HHHJ..XXsSSSSMMMMSSS.................",".......JHHJ...GGGssSSSSSS...................","........HHJ...BBBBssssBBBb..................","........HHJ...LBBBBBBBBBBb..................","........HHJ...LBBBBBBBBBBb..................","........JJJ...LBBBBBBYBBBb...SSSS...........","..............LBBBBYYYYBBBb..SSSS...........",".............KLBBBBBYYYbBBBbSSSSS...........",".............KLBBBBYBBBYBBBSSSSSs...........","............KKLBBBBBBBBBbBBSSSs.............","............KkLBBBBBBBBBBbSSSSs.............","...........KKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"],"ponytail_g":["............................................",".................JJHHHJ.....................","...............JHHHhhHHHJJ..................","..............JHHhhHHHHhHHJ.................",".............JHHHHHHHhhHHHHJ................","............JHHhHHJHHHHHHhHHJ...............","..........HJHHHHHJhHHHJHHHHHJ...............",".........HHJHHHHJHHhHJHHJHHHHJ..............",".........HHJHHHJHSJHHJSSJHJHHJ..............","........HHHJHHJSSSSJSSSSSSJHJ...............","........HHHHJHHsSSSSSSSSSSSJ................",".......HHHHHJHsSlsSNNNSSNNNS................","......HHHJXX.sSssSNSESNNSESN................","......HHHJXxXsSSSSSSESSSSESSs...............","......HHHJJXXXsSSSSNNNSSNNNS................","......JHHJ..XxsSSSSMWWWWMSSS................",".......HHHJ..XXsSSSSMMMMSSS.................",".......JHHJ...GGGssSSSSSS...................","........HHJ...BBBBssssBBBb..................","........HHJ...LBBBBBBBBBBb..................","........HHJ...LBBBBBBBBBBb..................","........JJJ...LBBBBBBYBBBb...SSSS...........","..............LBBBBYYYYBBBb..SSSS...........",".............KLBBBBBYYYbBBBbSSSSS...........",".............KLBBBBYBBBYBBBSSSSSs...........","............KKLBBBBBBBBBbBBSSSs.............","............KkLBBBBBBBBBBbSSSSs.............","...........KKkBBBBBBBBBBbbSSSs..............","...........Kk.BBBBBBBBBBbbsss...............","..........KKk.bbbbbbbbbbbb..................","..........Kk..PPPPPPPPPppp..................",".........KKk..PPPPPPPPPppp..................",".........Kk...PPPPPPPPPppp..................","........KKk...ppppppPPPPPp..................","........Kk......sss.PPPPP...................","........kk......sss.PPPPP...................","........G.......sss..SSSs...................","...............ssss..SSSs...................","...............ssss..sSSs...................","...............sss....SSs...................","...............sss....SSs...................","...............sss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............ssss....SSs...................","..............sss.....SSs...................",".............tttttt..TTTTTT.................",".............ttttttt.TTTTTTT................",".............ttttttt.TTTTTTt................",".............RRRRRRR.RRRRRRR................","............................................","............................................"]},"pal":{"J":"#462620","H":"#70402a","h":"#9c623a","S":"#ecaa7c","s":"#cc8460","l":"#f8c49c","E":"#1c1420","W":"#ffffff","M":"#ba343e","m":"#781e2c","B":"#3674e2","b":"#2650ac","L":"#68a2f4","Y":"#fcd040","y":"#d6a028","P":"#42465c","p":"#2e3042","T":"#f0f0f4","t":"#babece","R":"#ce3a3e","K":"#ac2634","k":"#781828","G":"#f0c446","X":"#24202c","x":"#d2d2dc","V":"#e2eaf6","v":"#a0acc4","N":"#282430"},"skins":{"clara":["#f6c49e","#dc9c7a","#fcd8ba"],"media":["#ecaa7c","#cc8460","#f8c49c"],"morena":["#d69c70","#b27854","#e8b68c"],"oscura":["#966446","#764c34","#b27e5c"]}};
+const WHATSAPP = ""; // número para recibir pedidos, ej. "56912345678"
+
+/* ---------- vista previa del héroe ---------- */
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const toHex = c => "#" + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+const shade = (c, k) => c.map(v => v * k);
+const light = (c, k, add) => c.map(v => Math.min(255, v * k + add));
+function heroPalette() {
+  const P = Object.fromEntries(Object.entries(HERO_PREVIEW.pal).map(([k, v]) => [k, v]));
+  const hc = hex(val("h_hair_color")); P.J = toHex(shade(hc, .66)); P.H = toHex(hc); P.h = toHex(light(hc, 1.3, 10));
+  const sk = HERO_PREVIEW.skins[val("h_skin")]; if (sk) { P.S = sk[0]; P.s = sk[1]; P.l = sk[2]; }
+  const sc = hex(val("h_shirt")); P.B = toHex(sc); P.b = toHex(shade(sc, .72)); P.L = toHex(light(sc, 1.25, 10));
+  return P;
+}
+function drawHero() {
+  const key = val("h_hair") + (document.getElementById("h_glasses").checked ? "_g" : "");
+  const rows = HERO_PREVIEW.rows[key], P = heroPalette();
+  for (const id of ["heroBig", "heroSmall"]) {
+    const cv = document.getElementById(id), g = cv.getContext("2d"); g.clearRect(0, 0, 44, 52);
+    rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = r[x]; if (c !== "." && P[c]) { g.fillStyle = P[c]; g.fillRect(x, y, 1, 1); } } });
+  }
+}
+function val(id) { return document.getElementById(id).value; }
+
+/* nieve suave en el escenario */
+(function snow() {
+  const cv = document.getElementById("snow"); if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const g = cv.getContext("2d"); let W, H; const flakes = [];
+  function size() { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; }
+  size(); addEventListener("resize", size);
+  for (let i = 0; i < 40; i++) flakes.push({ x: Math.random(), y: Math.random(), s: 2 + Math.random() * 3, v: .02 + Math.random() * .04 });
+  let last = performance.now();
+  (function tick(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; g.clearRect(0, 0, W, H); g.fillStyle = "rgba(255,255,255,.8)";
+    for (const f of flakes) { f.y += f.v * dt * 3; if (f.y > 1) { f.y = 0; f.x = Math.random(); } g.fillRect(Math.round(f.x * W), Math.round(f.y * H), f.s, f.s); }
+    requestAnimationFrame(tick); })(last);
+})();
+
+/* ---------- ayudantes ---------- */
+const GOLPES = {
+  nino: [["rayo", "Rayo Arcoíris"], ["grito", "Grito Espanta-Monstruos"], ["escudo", "Escudo Lunar (protege)"], ["salto", "Salto Turbo (marea)"], ["juguetes", "Lanza camioncitos"]],
+  perro: [["mordisco", "Mordisco valiente"], ["ladrido", "Ladrido que asusta"], ["empujon", "Empujón perruno"]],
+  gato: [["cura", "Arañazo y ratoncito que cura"]],
+};
+const PELAJES = { perro: [["cafe", "Café"], ["dorado", "Dorado"], ["negro", "Negro"], ["blanco", "Blanco"], ["rottweiler", "Negro y fuego (rottweiler)"], ["pastor", "Pastor alemán"], ["manchado", "Blanco con manchas"]],
+  gato: [["atigrado", "Gris atigrado"], ["naranjo", "Naranjo"], ["negro", "Negro"], ["blanco", "Blanco"], ["gris", "Gris"]] };
+const PEINADOS = [["short", "Corto"], ["spiky", "Parado"], ["wavy", "Ondulado"], ["curly", "Crespo"], ["long", "Largo"], ["bob", "Melena corta"], ["tails", "Una cola"], ["pigtails", "Dos coletas"], ["buns", "Dos moños"]];
+const TAMANOS = [["chico", "Más chico (3 a 4 años)"], ["mediano", "Mediano (5 a 8)"], ["grande", "Grande (9 a 12)"], ["adolescente", "Adolescente"], ["adulto", "Adulto"]];
+let helperSeq = 0;
+const opts = list => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+function addHelper(data) {
+  const box = document.getElementById("helpers"); if (box.children.length >= 4) return;
+  const id = "a" + (helperSeq++); const el = document.createElement("div"); el.className = "helper"; el.dataset.id = id;
+  el.innerHTML = `<div class="row"><h3>Ayudante</h3><button type="button" class="x" aria-label="Quitar ayudante">Quitar ✕</button></div>
+    <div class="grid">
+      <label>Nombre<input type="text" id="${id}_nombre" maxlength="18"></label>
+      <label>Es<select id="${id}_tipo"><option value="nino">Niño o niña</option><option value="perro">Perro</option><option value="gato">Gato</option></select></label>
+      <label>Golpe especial<select id="${id}_golpe"></select></label>
+    </div>
+    <div class="grid" data-k="nino">
+      <label>Tamaño<select id="${id}_tamano">${opts(TAMANOS)}</select></label>
+      <label>Peinado<select id="${id}_peinado">${opts(PEINADOS)}</select></label>
+      <label>Color de pelo<input type="color" id="${id}_color_pelo" value="#6b4228"></label>
+      <label>Piel<select id="${id}_piel"><option value="clara">Clara</option><option value="media">Media</option><option value="morena">Morena</option><option value="oscura">Oscura</option></select></label>
+      <label>Polera<input type="color" id="${id}_color_polera" value="#3a7bd5"></label>
+      <label>Abajo<select id="${id}_abajo"><option value="shorts">Short</option><option value="pants">Pantalón</option><option value="skirt">Falda</option><option value="dress">Vestido</option></select></label>
+      <label class="check" style="align-self:end"><input type="checkbox" id="${id}_lentes"> Lentes</label>
+    </div>
+    <div class="grid" data-k="pet" hidden><label>Pelaje<select id="${id}_pelaje"></select></label></div>
+    <div class="photo" id="${id}_photo"></div>`;
+  box.append(el);
+  const tipo = el.querySelector(`#${id}_tipo`);
+  function sync() {
+    const t = tipo.value; el.querySelector(`#${id}_golpe`).innerHTML = opts(GOLPES[t]);
+    el.querySelector('[data-k="nino"]').hidden = t !== "nino"; el.querySelector('[data-k="pet"]').hidden = t === "nino";
+    if (t !== "nino") el.querySelector(`#${id}_pelaje`).innerHTML = opts(PELAJES[t]);
+    el.querySelector("h3").textContent = t === "nino" ? "Ayudante" : t === "perro" ? "Perro ayudante" : "Gato ayudante";
+  }
+  tipo.addEventListener("change", () => { sync(); setupHelperPhoto(); }); sync();
+  function setupHelperPhoto() {
+    const box = el.querySelector(`#${id}_photo`), g = k => el.querySelector(`#${id}_${k}`);
+    if (tipo.value === "nino") photoPicker(box, [
+      ["Pelo", c => { g("color_pelo").value = toHex(c); }],
+      ["Piel", c => { g("piel").value = nearestSkin(c); }],
+      ["Polera", c => { g("color_polera").value = toHex(c); }]]);
+    else photoPicker(box, [["Pelaje", c => { g("pelaje").value = nearest(PELAJE_RGB[tipo.value], c); }]]);
+  }
+  setupHelperPhoto();
+  if (data) for (const [k, v] of Object.entries(data)) { const f = el.querySelector(`#${id}_${k}`); if (!f) continue; if (k === "tipo") { f.value = v; sync(); } else if (f.type === "checkbox") f.checked = !!v; else f.value = v; }
+  el.querySelector(".x").onclick = () => { el.remove(); syncAdd(); };
+  syncAdd();
+}
+function syncAdd() { document.getElementById("addHelper").hidden = document.getElementById("helpers").children.length >= 4; }
+document.getElementById("addHelper").onclick = () => addHelper();
+
+/* ---------- foto opcional: se abre solo en este teléfono y nunca se envía ---------- */
+const SKIN_RGB = { clara: [246, 196, 158], media: [236, 170, 124], morena: [214, 156, 112], oscura: [150, 100, 70] };
+const PELAJE_RGB = { perro: { cafe: [128, 82, 48], dorado: [226, 176, 96], negro: [44, 40, 42], blanco: [240, 238, 232], rottweiler: [40, 34, 36], pastor: [200, 140, 74], manchado: [230, 228, 222] },
+  gato: { atigrado: [152, 152, 160], naranjo: [232, 140, 60], negro: [46, 44, 54], blanco: [244, 244, 246], gris: [120, 122, 132] } };
+const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+const nearest = (table, c) => Object.entries(table).reduce((best, [k, v]) => dist(v, c) < dist(table[best], c) ? k : best, Object.keys(table)[0]);
+const nearestSkin = c => nearest(SKIN_RGB, c);
+function photoPicker(box, targets) {
+  box.innerHTML = "";
+  const head = document.createElement("div"); head.className = "row";
+  const pick = document.createElement("label"); pick.className = "pick"; pick.textContent = "📷 Usar una foto (opcional)";
+  const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; pick.append(file);
+  const info = document.createElement("span"); info.className = "muted"; info.style.fontSize = ".85rem"; info.textContent = "La foto se abre solo en tu teléfono. No se envía ni se guarda.";
+  head.append(pick, info); box.append(head);
+  const work = document.createElement("div"); work.hidden = true; work.style.display = "grid"; work.style.gap = ".6rem"; box.append(work);
+  let mode = 0;
+  file.addEventListener("change", () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 480 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); file.value = "";
+      work.innerHTML = ""; work.hidden = false;
+      const bar = document.createElement("div"); bar.className = "row";
+      const tip = document.createElement("span"); tip.className = "muted"; tip.style.fontSize = ".85rem";
+      const btns = targets.map(([label], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pick"; b.textContent = label;
+        b.onclick = () => { mode = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); tip.textContent = `Toca ${label.toLowerCase()} en la foto`; }; return b; });
+      const del = document.createElement("button"); del.type = "button"; del.className = "pick"; del.textContent = "Quitar foto";
+      del.onclick = () => { const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height); cv.width = 0; work.innerHTML = ""; work.hidden = true; };
+      bar.append(...btns, del); btns[0].click();
+      const note = document.createElement("div"); note.className = "note";
+      cv.addEventListener("click", e => {
+        const r = cv.getBoundingClientRect(), x = Math.round((e.clientX - r.left) * cv.width / r.width), y = Math.round((e.clientY - r.top) * cv.height / r.height);
+        const d = cv.getContext("2d").getImageData(Math.max(0, x - 3), Math.max(0, y - 3), 7, 7).data; const c = [0, 0, 0];
+        for (let i = 0; i < d.length; i += 4) { c[0] += d[i]; c[1] += d[i + 1]; c[2] += d[i + 2]; }
+        const n = d.length / 4, rgb = c.map(v => v / n);
+        targets[mode][1](rgb); drawHero();
+        note.innerHTML = ""; const sw = document.createElement("span"); sw.className = "sw"; sw.style.background = toHex(rgb);
+        note.append(sw, document.createTextNode(` Listo: ${targets[mode][0].toLowerCase()} tomado de la foto.`));
+        if (mode < targets.length - 1) btns[mode + 1].click();
+      });
+      work.append(bar, tip, cv, note);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); info.textContent = "No pudimos abrir esa imagen. Prueba con otra o elige los colores a mano."; };
+    img.src = url;
+  });
+}
+photoPicker(document.getElementById("heroPhoto"), [
+  ["Pelo", c => { document.getElementById("h_hair_color").value = toHex(c); }],
+  ["Piel", c => { document.getElementById("h_skin").value = nearestSkin(c); }],
+  ["Polera", c => { document.getElementById("h_shirt").value = toHex(c); }]]);
+
+/* ---------- a quién rescatar: peluche o mascota ---------- */
+const PELAJE_PELUCHE = [["cafe", "Café"], ["miel", "Miel"], ["blanco", "Blanco"], ["gris", "Gris"], ["rosado", "Rosado"], ["celeste", "Celeste"]];
+const PELUCHE_RGB = { cafe: [196, 150, 108], miel: [214, 158, 88], blanco: [250, 250, 252], gris: [176, 178, 188], rosado: [246, 196, 210], celeste: [170, 206, 240] };
+function syncRescate(pelaje) {
+  const t = val("r_tipo"), sel = document.getElementById("r_pelaje"), prev = pelaje || sel.value;
+  const lista = t === "perro" || t === "gato" ? PELAJES[t] : PELAJE_PELUCHE;
+  sel.innerHTML = opts(lista);
+  sel.value = lista.some(([v]) => v === prev) ? prev : lista[0][0];
+  document.getElementById("r_ropa_l").hidden = t === "perro" || t === "gato";
+}
+document.getElementById("r_tipo").addEventListener("change", () => syncRescate());
+syncRescate("cafe");
+photoPicker(document.getElementById("rescPhoto"), [["Pelaje", c => {
+  const t = val("r_tipo"); document.getElementById("r_pelaje").value = nearest(t === "perro" || t === "gato" ? PELAJE_RGB[t] : PELUCHE_RGB, c);
+}]]);
+
+/* ---------- lugares ---------- */
+const LUGARES = [["casa", "Casa o condominio"], ["plaza", "Plaza o parque"], ["campo", "Campo o casa de los abuelos"], ["mall", "Mall o sala de juegos (de noche)"]];
+const defaults = [["casa", "la casa"], ["plaza", "la plaza"], ["mall", "el mall"]];
+document.getElementById("places").innerHTML = defaults.map(([t, n], i) => `
+  <label>Nivel ${i + 1}<select id="p${i}_tipo">${opts(LUGARES)}</select></label>
+  <label>Cómo lo llaman en tu casa<input type="text" id="p${i}_nombre" maxlength="28" value="${n}"></label>`).join("");
+defaults.forEach(([t], i) => document.getElementById(`p${i}_tipo`).value = t);
+
+/* ---------- pedido ---------- */
+function ficha() {
+  const H = { nombre: val("h_nombre").trim(), genero: val("h_genero"), edad: +val("h_edad"), hair: val("h_hair"), hair_color: val("h_hair_color"),
+    skin: val("h_skin"), shirt: val("h_shirt"), glasses: document.getElementById("h_glasses").checked };
+  const ay = [...document.querySelectorAll(".helper")].map(el => { const id = el.dataset.id, g = k => document.getElementById(`${id}_${k}`);
+    const a = { nombre: g("nombre").value.trim(), tipo: g("tipo").value, golpe: g("golpe").value };
+    if (a.tipo === "nino") Object.assign(a, { tamano: g("tamano").value, peinado: g("peinado").value, color_pelo: g("color_pelo").value, piel: g("piel").value, color_polera: g("color_polera").value, abajo: g("abajo").value, lentes: g("lentes").checked });
+    else a.pelaje = g("pelaje").value;
+    return a; });
+  return { idioma: val("idioma"), heroe: H, de: val("d_de").trim(), dedicatoria: val("d_texto").trim(),
+    rescate: { nombre: val("r_nombre").trim(), tipo: val("r_tipo"), pelaje: val("r_pelaje"), color_ropa: val("r_ropa") },
+    jefe_final: { nombre: val("b_nombre").trim(), color: val("b_color") }, ayudantes: ay,
+    lugares: [0, 1, 2].map(i => ({ tipo: val(`p${i}_tipo`), nombre: val(`p${i}_nombre`).trim() })) };
+}
+function problems(f) {
+  const p = [];
+  if (!f.heroe.nombre) p.push("Falta el nombre del héroe.");
+  if (!f.rescate.nombre) p.push("Falta a quién hay que rescatar.");
+  if (!f.jefe_final.nombre) p.push("Falta el nombre del jefe final.");
+  if (f.ayudantes.some(a => !a.nombre)) p.push("Un ayudante no tiene nombre.");
+  const gs = f.ayudantes.map(a => a.golpe); if (new Set(gs).size !== gs.length) p.push("Dos ayudantes tienen el mismo golpe especial: elige uno distinto para cada uno.");
+  if (f.lugares.some(l => !l.nombre)) p.push("Falta el nombre de un lugar.");
+  if (!f.dedicatoria) p.push("Falta la dedicatoria.");
+  return p;
+}
+
+["h_hair", "h_hair_color", "h_skin", "h_shirt", "h_glasses"].forEach(id => document.getElementById(id).addEventListener("input", drawHero));
+document.getElementById("h_glasses").addEventListener("change", drawHero);
+addHelper({ nombre: "Emilia", tipo: "nino", golpe: "rayo", tamano: "grande", peinado: "long", color_pelo: "#c9a060", color_polera: "#9b6ad6", abajo: "skirt" });
+addHelper({ nombre: "Canela", tipo: "perro", golpe: "mordisco", pelaje: "dorado" });
+drawHero();
+</script>
+
+<script type="module">
+import { auth, call, pedirLogin, mostrarJuego, mensajeError } from "/app.js";
+const status = document.getElementById("status"), err = document.getElementById("err");
+const say = (t, bad) => { if (bad) { err.textContent = t; err.hidden = false; status.textContent = ""; } else { err.hidden = true; status.textContent = t; } };
+// borrador: si entra con login por redirección, no pierde lo que llenó
+const KEY = "heroe-pixel-borrador";
+function guardar() { try { localStorage.setItem(KEY, JSON.stringify({ f: ficha(), c: { n: val("c_nombre"), t: val("c_fono") } })); } catch (e) {} }
+function restaurar() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (!d) return; const f = d.f, h = f.heroe;
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) { if (el.type === "checkbox") el.checked = !!v; else el.value = v; } };
+    set("h_nombre", h.nombre); set("h_genero", h.genero); set("h_edad", h.edad); set("h_hair", h.hair); set("h_hair_color", h.hair_color); set("h_skin", h.skin); set("h_shirt", h.shirt); set("h_glasses", h.glasses);
+    set("r_nombre", f.rescate.nombre); set("r_tipo", f.rescate.tipo || "conejo"); syncRescate(f.rescate.pelaje); set("r_ropa", f.rescate.color_ropa);
+    set("b_nombre", f.jefe_final.nombre); set("b_color", f.jefe_final.color); set("d_texto", f.dedicatoria); set("d_de", f.de); set("idioma", f.idioma);
+    f.lugares.forEach((l, i) => { set(`p${i}_tipo`, l.tipo); set(`p${i}_nombre`, l.nombre); });
+    document.getElementById("helpers").innerHTML = ""; f.ayudantes.forEach(a => addHelper(a));
+    set("c_nombre", d.c.n); set("c_fono", d.c.t); drawHero();
+  } catch (e) {}
+}
+restaurar();
+document.getElementById("f").addEventListener("input", guardar); document.getElementById("f").addEventListener("change", guardar);
+
+document.getElementById("btnPreview").onclick = async e => {
+  const f = ficha(), p = problems(f); if (p.length) return say(p.join(" "), true);
+  const b = e.currentTarget; b.classList.add("busy"); say("Dibujando a tus personajes… (unos segundos)");
+  try { const r = await call("vista_previa", { ficha: f }); say(""); mostrarJuego(r.html, "Vista previa · nivel 1"); }
+  catch (x) { say(mensajeError(x), true); } finally { b.classList.remove("busy"); }
+};
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = ficha(), p = problems(f);
+  if (!document.getElementById("consent").checked) p.push("Marca la casilla de autorización.");
+  if (p.length) return say(p.join(" "), true);
+  guardar();
+  if (!auth.currentUser && !(await pedirLogin())) return say("Para pedir el juego necesitas entrar con Google, Apple o Facebook.", true);
+  const b = document.getElementById("btnPedir"); b.classList.add("busy"); say("Creando tu pedido…");
+  try {
+    const r = await call("crear_pedido", { ficha: f, consentimiento: true, contacto: { nombre: val("c_nombre"), telefono: val("c_fono") } });
+    try { localStorage.removeItem(KEY); } catch (x) {}
+    say("Te llevamos al pago…"); location.href = r.url_pago;
+  } catch (x) { say(mensajeError(x), true); b.classList.remove("busy"); }
+});
+</script>
+</body>
+</html>
