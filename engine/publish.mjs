@@ -113,6 +113,20 @@ async function youtube(file, meta) {
 
 const NETS = { instagram, tiktok, youtube };
 
+// Los tokens de Instagram duran 60 días; renovarlo en cada corrida los mantiene vivos.
+async function refreshInstagram() {
+  const token = env('IG_<APP>_TOKEN');
+  if (!token || !token.startsWith('IG')) return;
+  try {
+    const r = await json(await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`));
+    const days = Math.round((r.expires_in || 0) / 86400);
+    console.log(`Instagram: token renovado, vence en ${days} días${r.access_token !== token ? ' (OJO: Meta entregó un token distinto; hay que actualizar el secreto)' : ''}.`);
+  } catch (e) {
+    console.log(`Instagram: no se pudo renovar el token: ${e.message}`);
+  }
+}
+await refreshInstagram();
+
 // --check: solo comprueba que las credenciales funcionan, sin publicar nada.
 if (args.includes('--check')) {
   const user = env('IG_<APP>_USER_ID');
