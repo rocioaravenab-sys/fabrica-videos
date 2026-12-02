@@ -80,6 +80,15 @@ const HOSTS = {
     const r = await json(await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: f }));
     return r.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
   },
+  async x0(blob, name) {
+    const f = new FormData();
+    f.set('file', blob, name);
+    f.set('expires', '1');
+    const r = await fetch('https://0x0.st', { method: 'POST', body: f, headers: { 'user-agent': 'fabrica-videos/1.0' } });
+    const t = (await r.text()).trim();
+    if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
+    return t;
+  },
   async uguu(blob, name) {
     const f = new FormData();
     f.set('files[]', blob, name);
@@ -246,7 +255,8 @@ if (args.includes('--check')) {
           try {
             const url = await up(new Blob([readFileSync(join(ROOT, 'apps/metalchile/assets/icon.png'))]), 'prueba.png');
             const r = await fetch(url);
-            console.log(`  Enlace ${name}: ${url} → ${r.status} ${r.headers.get('content-type')}`);
+            const body = r.headers.get('content-type')?.startsWith('text') ? (await r.text()).replace(/\s+/g, ' ').slice(0, 400) : '';
+            console.log(`  Enlace ${name}: ${url} → ${r.status} ${r.headers.get('content-type')} ${body}`);
           } catch (e) {
             console.log(`  Enlace ${name}: falla ${e.message.slice(0, 150)}`);
           }
