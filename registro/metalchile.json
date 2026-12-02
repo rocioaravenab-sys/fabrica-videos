@@ -12,5 +12,12 @@
     "ok": true,
     "result": "publicado (17914484856308677) https://www.instagram.com/reel/Dgcyyhws6wr/",
     "at": "2026-12-02T14:42:22.835Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-02-show-decessus-1d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+    "at": "2026-12-02T15:07:44.620Z"
   }
 ]
