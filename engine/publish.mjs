@@ -79,7 +79,9 @@ const HOSTS = {
     const t = (await r.text()).trim();
     if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
     return t;
-  },};
+  },
+};
+
 async function tempUrl(file) {
   const blob = new Blob([readFileSync(file)], { type: file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' });
   const errs = [];
