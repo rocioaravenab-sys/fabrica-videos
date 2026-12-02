@@ -39,7 +39,11 @@ const slot = opt('--slot'); // solo los videos de ese turno del día (1 = 12:00,
 
 const mod = await import(pathToFileURL(join(ROOT, 'apps', app, 'app.mjs')).href);
 const brand = { app, ...mod.brand, icon: `/apps/${app}/assets/icon.png`, shots: `/apps/${app}/shots` };
-let jobs = await mod.plan({ date: today, days, root: join(ROOT, 'apps', app) });
+// --reel NOMBRE: un video especial que la app exporta con ese nombre (p. ej. RECORRIDO), fuera del plan diario.
+const special = opt('--reel');
+let jobs = special
+  ? [{ date: today, slot: 0, ...mod[special], reel: { scenes: mod[special].scenes }, caption: mod[special].caption }]
+  : await mod.plan({ date: today, days, root: join(ROOT, 'apps', app) });
 if (only) jobs = jobs.filter((j) => j.id.includes(only));
 if (slot) jobs = jobs.filter((j) => String(j.slot || 1) === slot);
 if (!jobs.length) {

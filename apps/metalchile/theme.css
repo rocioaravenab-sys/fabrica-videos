@@ -15,3 +15,10 @@
 .label { line-height: 1.05; }
 .brandbar { font-family: Inter; }
 .cta .name { text-transform: none; font-family: Inter; font-weight: 800; letter-spacing: -3px; }
+
+/* Recorrido por la app (grabación de pantalla en un teléfono). */
+.phonevid .pvlabel { position: absolute; left: 70px; right: 70px; top: 260px; text-align: center; font-family: Anton, sans-serif; font-size: 82px; line-height: 1.05; text-transform: uppercase; color: #fff; text-wrap: balance; }
+.phonevid .pvlabel .em { color: var(--accent, #e0262f); font-style: normal; }
+.phonevid .pvphone { position: absolute; left: 50%; top: 500px; width: 628px; height: 1353px; margin-left: -314px; border-radius: 80px; background: #1b1b1e; padding: 14px; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.12) inset, 0 0 120px rgba(224,38,47,.18); }
+.phonevid .pvphone video { width: 600px; height: 1325px; border-radius: 68px; object-fit: cover; display: block; background: #000; }
+.phonevid .brandbar { display: none; }

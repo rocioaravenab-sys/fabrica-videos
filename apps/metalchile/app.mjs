@@ -86,6 +86,39 @@ const R = {
 };
 const phone = (shot, label, o = {}) => ({ type: 'phone', shot, label, dur: 4.2, ...o });
 
+// Recorrido largo por la app con la grabación de pantalla real (apps/metalchile/video/recorrido.webm).
+const REC = '/apps/metalchile/video/recorrido.webm';
+const pv = (from, dur, label, o = {}) => ({ type: 'phonevid', src: REC, from, dur, label, ...o });
+export const RECORRIDO = {
+  id: 'app-recorrido',
+  title: 'Así funciona MetalChile',
+  caption: [
+    'Así funciona MetalChile 🤘',
+    '',
+    '🔥 Entérate primero de los conciertos y festivales de metal en todo Chile',
+    '🎟️ Entradas con precio a la vista y el link directo a la ticketera',
+    '📍 Cómo llegar al recinto en un toque',
+    '🔖 Guarda tus shows y te avisamos la víspera y el mismo día',
+    '🔔 Avisos de shows nuevos en tu región',
+    '📲 Guarda tus entradas y tenlas siempre a mano, incluso sin señal',
+    '',
+    'Gratis en App Store y Google Play (link en la bio).',
+  ].join('\n'),
+  scenes: [
+    hook('Entérate *primero* de cada concierto de metal en Chile', 'Así funciona MetalChile 🤘', 3.2),
+    pv(2, 5, 'Toda la *cartelera* de metal de Chile', { rate: 1.25 }),
+    pv(9.4, 1.5, 'Toda la info del *show*', { cont: true }),
+    pv(12, 3, 'Compra tus *entradas* directo', { cont: true }),
+    pv(19, 2.6, '*Cómo llegar* en un toque', { cont: true }),
+    pv(25.3, 2.8, 'Toca *Voy a ir* y lo guardas', { cont: true }),
+    pv(29.8, 1.8, 'Tus shows en *Mis shows*', { cont: true }),
+    pv(35, 3.6, 'Avisos de shows *nuevos* en tu región', { cont: true }),
+    pv(41.3, 2.4, 'Y te avisamos *al tiro*', { cont: true }),
+    hook('Tus *entradas* siempre a mano', 'Sube el PDF de la ticketera y el día del show te mostramos el QR en grande, incluso *sin señal*.', 4.6),
+    cta({ tagline: 'Entérate primero. Guarda tus entradas.' }),
+  ],
+};
+
 // Videos de funciones de la app (rotan los días sin show destacado).
 const FEATURES = [
   {

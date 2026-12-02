@@ -5,6 +5,31 @@ import { brandbar } from '/engine/scenes.js';
 const titleSize = (t) => (t.length <= 10 ? 190 : t.length <= 16 ? 150 : t.length <= 24 ? 120 : t.length <= 34 ? 100 : 84);
 
 export const SCENES = {
+  // La app funcionando de verdad: un trozo de la grabación de pantalla dentro de un teléfono.
+  // s.from: segundo de la grabación donde empieza; s.rate: velocidad; s.cont: sigue el teléfono de la escena anterior.
+  phonevid(root, s, brand) {
+    root.classList.add('dark', 'phonevid');
+    brandbar(root, brand);
+    const label = el('div', 'pvlabel', root, rich(s.label));
+    const phone = el('div', 'pvphone', root);
+    const video = el('video', '', phone);
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.src = s.src;
+    return (t) => {
+      appear(label, t, s.first ? -0.3 : 0.05, 0.4, 26);
+      if (!s.cont) appear(phone, t, s.first ? -0.3 : 0.1, 0.5, 80);
+      const want = Math.max(0, (s.from || 0) + t * (s.rate || 1));
+      if (Math.abs(video.currentTime - want) < 0.001) return null;
+      return new Promise((ok) => {
+        video.addEventListener('seeked', ok, { once: true });
+        video.currentTime = want;
+      });
+    };
+  },
+
+
   // Un show: foto de fondo, nombre gigante, fecha, recinto y la cuenta regresiva.
   poster(root, s, brand) {
     root.classList.add('dark', 'poster');
