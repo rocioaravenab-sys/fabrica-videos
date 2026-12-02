@@ -327,7 +327,7 @@ let failed = false;
 for (const v of videos) {
   const name = v.replace(/\.mp4$/, '');
   const meta = JSON.parse(readFileSync(join(outDir, `${name}.json`), 'utf8'));
-  if (slot && String(meta.slot || 1) !== slot) continue;
+  if (slot && String(meta.slot ?? 1) !== slot) continue;
   if (!ap.auto && !ap.aprobados.includes(name)) {
     console.log(`${name}: no está aprobado todavía; no se publica.`);
     continue;
@@ -344,7 +344,7 @@ for (const v of videos) {
     try {
       const r = await fn(join(outDir, v), meta);
       console.log(`${net}: ${name} → ${r}`);
-      if (r !== 'sin credenciales') log.push({ net, video: name, slot: meta.slot || 1, ok: true, result: r, at: new Date().toISOString() });
+      if (r !== 'sin credenciales') log.push({ net, video: name, slot: meta.slot ?? 1, ok: true, result: r, at: new Date().toISOString() });
     } catch (e) {
       failed = true;
       console.error(`${net}: ${name} falló: ${e.message}`);

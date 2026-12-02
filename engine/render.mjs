@@ -42,7 +42,7 @@ const brand = { app, ...mod.brand, icon: `/apps/${app}/assets/icon.png`, shots: 
 // --reel NOMBRE: un video especial que la app exporta con ese nombre (p. ej. RECORRIDO), fuera del plan diario.
 const special = opt('--reel');
 let jobs = special
-  ? [{ date: today, slot: 0, ...mod[special], reel: { scenes: mod[special].scenes }, caption: mod[special].caption }]
+  ? !mod[special] ? [] : [{ date: today, slot: 0, ...mod[special], reel: { scenes: mod[special].scenes }, caption: mod[special].caption }]
   : await mod.plan({ date: today, days, root: join(ROOT, 'apps', app) });
 if (only) jobs = jobs.filter((j) => j.id.includes(only));
 if (slot) jobs = jobs.filter((j) => String(j.slot || 1) === slot);
@@ -114,7 +114,7 @@ mkdirSync(outDir, { recursive: true });
 for (const job of jobs) {
   const name = `${job.date}-${job.id}`;
   const reel = await localizeDeep(job.reel);
-  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, slot: job.slot || 1, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, slot: job.slot ?? 1, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('Error en la página:', e.message));
   await page.goto(base, { waitUntil: 'load' });

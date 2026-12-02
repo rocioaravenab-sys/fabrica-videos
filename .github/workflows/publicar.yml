@@ -14,6 +14,9 @@ on:
       fecha:
         description: "Fecha (AAAA-MM-DD). Vacío = hoy en Chile"
         required: false
+      reel:
+        description: "Opcional: video especial a publicar ahora (p. ej. RECORRIDO)"
+        required: false
       turno:
         description: "1 = mediodía, 2 = tarde, vacío = los dos"
         required: false
@@ -65,7 +68,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
-        run: node engine/render.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ env.TURNO && format('--slot {0}', env.TURNO) || '' }}
+        run: node engine/render.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ inputs.reel && format('--reel {0}', inputs.reel) || (env.TURNO && format('--slot {0}', env.TURNO)) || '' }}
       - name: Instalar cloudflared (túnel para que Instagram baje el video)
         if: steps.gate.outputs.run == 'true'
         run: sudo curl -sL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && sudo chmod +x /usr/local/bin/cloudflared && cloudflared --version
@@ -100,7 +103,7 @@ jobs:
           YT_FRANCO_CLIENT_ID: ${{ secrets.YT_FRANCO_CLIENT_ID }}
           YT_FRANCO_CLIENT_SECRET: ${{ secrets.YT_FRANCO_CLIENT_SECRET }}
           YT_FRANCO_REFRESH_TOKEN: ${{ secrets.YT_FRANCO_REFRESH_TOKEN }}
-        run: node engine/publish.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ env.TURNO && format('--slot {0}', env.TURNO) || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node engine/publish.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ inputs.reel && '--slot 0' || (env.TURNO && format('--slot {0}', env.TURNO)) || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
