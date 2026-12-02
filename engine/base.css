@@ -78,3 +78,5 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
 .clipframe { position: absolute; left: 30px; right: 30px; top: 700px; aspect-ratio: 5 / 3; border-radius: 28px; overflow: hidden; border: 8px solid rgba(0,0,0,.6); box-shadow: 0 30px 80px rgba(0,0,0,.5); background: #000; }
 .clipframe video { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .clipnote { position: absolute; left: 80px; right: 80px; top: 1390px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.2; color: var(--on-dark-soft); text-wrap: balance; }
+.clipframe.tall { left: 50%; right: auto; width: 540px; margin-left: -270px; top: 560px; aspect-ratio: 390 / 844; border-radius: 44px; border: 14px solid #0b0d18; box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.55); }
+.clipscene .clipframe.tall + .clipnote { display: none; }
