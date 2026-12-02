@@ -4,27 +4,31 @@
     "video": "2026-12-02-show-surround-sessions-0d",
     "ok": true,
     "result": "publicado (17962620666258651)",
-    "at": "2026-12-02T12:16:53.905Z"
+    "at": "2026-12-02T12:16:53.905Z",
+    "slot": 1
   },
   {
     "net": "instagram",
     "video": "2026-12-02-show-babymetal-1d",
     "ok": true,
     "result": "publicado (17914484856308677) https://www.instagram.com/reel/Dgcyyhws6wr/",
-    "at": "2026-12-02T14:42:22.835Z"
+    "at": "2026-12-02T14:42:22.835Z",
+    "slot": 1
   },
   {
     "net": "instagram",
     "video": "2026-12-02-show-decessus-1d",
     "ok": false,
     "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
-    "at": "2026-12-02T15:07:44.620Z"
+    "at": "2026-12-02T15:07:44.620Z",
+    "slot": 2
   },
   {
     "net": "instagram",
     "video": "2026-12-02-show-decessus-1d",
     "ok": true,
     "result": "publicado (17956164651344232) https://www.instagram.com/reel/Dgc2RtHjFCP/",
-    "at": "2026-12-02T15:13:01.078Z"
+    "at": "2026-12-02T15:13:01.078Z",
+    "slot": 2
   }
 ]

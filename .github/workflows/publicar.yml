@@ -42,22 +42,38 @@ jobs:
         app: [metalchile, midosis, lameno, franco]
     steps:
       - uses: actions/checkout@v4
+      - name: ¿Hay algo que publicar?
+        id: gate
+        env:
+          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'franco' && (secrets.IG_FRANCO_TOKEN || secrets.TIKTOK_FRANCO_TOKEN)) || '' }}
+        # Sin cuentas conectadas, o con el turno ya publicado (reintento programado), no se gasta tiempo en generar.
+        run: |
+          run=true
+          if [ -z "$HAS_CREDS" ] && [ "${{ inputs.dry_run }}" != "true" ]; then run=false; echo "Sin cuentas conectadas para ${{ matrix.app }}."; fi
+          if [ -n "$TURNO" ] && [ -z "${{ inputs.fecha }}" ] && node engine/publish.mjs ${{ matrix.app }} --slot "$TURNO" --ya-publicado; then run=false; echo "El turno $TURNO ya se publicó."; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version: 22
           cache: npm
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
-      - run: npm ci
+      - if: steps.gate.outputs.run == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - if: steps.gate.outputs.run == 'true'
+        run: npm ci
       - name: Generar
+        if: steps.gate.outputs.run == 'true'
         env:
           METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
         run: node engine/render.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ env.TURNO && format('--slot {0}', env.TURNO) || '' }}
       - name: Instalar cloudflared (túnel para que Instagram baje el video)
+        if: steps.gate.outputs.run == 'true'
         run: sudo curl -sL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && sudo chmod +x /usr/local/bin/cloudflared && cloudflared --version
       - name: Publicar
+        if: steps.gate.outputs.run == 'true'
         env:
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
-          # Video a Instagram por enlace temporal (Litterbox, 1 h) para que aplique la música (Rocio lo aprobó 2026-12-02).
+          # Video a Instagram por enlace (túnel propio desde este runner) para que aplique la música.
           IG_VIA_URL: "1"
           IG_TUNNEL: "1"
           IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}

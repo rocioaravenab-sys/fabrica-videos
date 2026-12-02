@@ -257,6 +257,9 @@ async function youtube(file, meta) {
 
 const NETS = { instagram, tiktok, youtube };
 
+// --ya-publicado: sale con 0 si el turno de hoy ya quedó publicado (para que los reintentos no hagan nada).
+if (args.includes('--ya-publicado')) process.exit(log.some((l) => l.ok && l.video.startsWith(date) && String(l.slot) === slot) ? 0 : 1);
+
 // Los tokens de Instagram duran 60 días; renovarlo en cada corrida los mantiene vivos.
 async function refreshInstagram() {
   const token = env('IG_<APP>_TOKEN');
@@ -341,7 +344,7 @@ for (const v of videos) {
     try {
       const r = await fn(join(outDir, v), meta);
       console.log(`${net}: ${name} → ${r}`);
-      if (r !== 'sin credenciales') log.push({ net, video: name, ok: true, result: r, at: new Date().toISOString() });
+      if (r !== 'sin credenciales') log.push({ net, video: name, slot: meta.slot || 1, ok: true, result: r, at: new Date().toISOString() });
     } catch (e) {
       failed = true;
       console.error(`${net}: ${name} falló: ${e.message}`);
