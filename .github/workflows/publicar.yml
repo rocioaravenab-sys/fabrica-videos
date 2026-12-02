@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: [metalchile, midosis]
+        app: [metalchile, midosis, lameno, franco]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,6 +54,21 @@ jobs:
           IG_MIDOSIS_USER_ID: ${{ secrets.IG_MIDOSIS_USER_ID }}
           IG_MIDOSIS_TOKEN: ${{ secrets.IG_MIDOSIS_TOKEN }}
           TIKTOK_MIDOSIS_TOKEN: ${{ secrets.TIKTOK_MIDOSIS_TOKEN }}
+          YT_MIDOSIS_CLIENT_ID: ${{ secrets.YT_MIDOSIS_CLIENT_ID }}
+          YT_MIDOSIS_CLIENT_SECRET: ${{ secrets.YT_MIDOSIS_CLIENT_SECRET }}
+          YT_MIDOSIS_REFRESH_TOKEN: ${{ secrets.YT_MIDOSIS_REFRESH_TOKEN }}
+          IG_LAMENO_USER_ID: ${{ secrets.IG_LAMENO_USER_ID }}
+          IG_LAMENO_TOKEN: ${{ secrets.IG_LAMENO_TOKEN }}
+          TIKTOK_LAMENO_TOKEN: ${{ secrets.TIKTOK_LAMENO_TOKEN }}
+          YT_LAMENO_CLIENT_ID: ${{ secrets.YT_LAMENO_CLIENT_ID }}
+          YT_LAMENO_CLIENT_SECRET: ${{ secrets.YT_LAMENO_CLIENT_SECRET }}
+          YT_LAMENO_REFRESH_TOKEN: ${{ secrets.YT_LAMENO_REFRESH_TOKEN }}
+          IG_FRANCO_USER_ID: ${{ secrets.IG_FRANCO_USER_ID }}
+          IG_FRANCO_TOKEN: ${{ secrets.IG_FRANCO_TOKEN }}
+          TIKTOK_FRANCO_TOKEN: ${{ secrets.TIKTOK_FRANCO_TOKEN }}
+          YT_FRANCO_CLIENT_ID: ${{ secrets.YT_FRANCO_CLIENT_ID }}
+          YT_FRANCO_CLIENT_SECRET: ${{ secrets.YT_FRANCO_CLIENT_SECRET }}
+          YT_FRANCO_REFRESH_TOKEN: ${{ secrets.YT_FRANCO_REFRESH_TOKEN }}
         run: node engine/publish.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()

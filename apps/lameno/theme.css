@@ -1,0 +1,14 @@
+@font-face { font-family: Inter; font-weight: 400; src: url('fonts/inter-latin-400-normal.woff'); }
+@font-face { font-family: Inter; font-weight: 500 900; src: url('fonts/inter-latin-700-normal.woff'); }
+:root {
+  --font: Inter, sans-serif; --font-display: Inter, sans-serif; --display-weight: 800; --display-track: -2.5px;
+  --dark-bg: radial-gradient(1200px 900px at 78% 12%, #B3588F 0%, rgba(179,88,143,0) 60%), linear-gradient(165deg, #8E3B6F 0%, #6A2953 55%, #4A1D3A 100%);
+  --light-bg: radial-gradient(1000px 800px at 85% 100%, #F2DDE9 0%, rgba(242,221,233,0) 62%), #FBF7F9;
+  --on-dark: #fff; --on-dark-soft: rgba(255,255,255,.88); --on-light: #2A1F2D; --on-light-soft: #6E6172;
+  --accent: #8E3B6F; --accent-ink: #fff; --accent-soft: #F2DDE9; --em-dark: #F6C6DF; --em-light: #8E3B6F;
+  --ok: #3E7C83; --ok-100: #DCEDEE; --ring-dark: rgba(255,255,255,.08); --ring-light: rgba(142,59,111,.07); --phone: #2A1F2D;
+}
+.hl { border-color: #3E7C83; box-shadow: 0 0 0 4000px rgba(42,31,45,.40); }
+.screen { background: #FBF7F9; }
+.scene.dark .tag, .scene.dark .check, .scene.dark .num { background: #F6C6DF; color: #4A1D3A; }
+.check { background: #3E7C83; }

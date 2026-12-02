@@ -40,7 +40,7 @@ export const SCENES = {
     const phone = el('div', 'phone', root);
     const screen = el('div', 'screen', phone);
     const img = el('img', '', screen);
-    img.src = `${brand.shots}/${s.shot}.png`;
+    img.src = `${brand.shots}/${s.shot}.${brand.shotExt || 'png'}`;
     // Rectángulos que tapan algo de la captura (p. ej. un nombre de marca), del color de fondo.
     const masks = (s.masks || []).map((m) => {
       const node = el('div', 'mask', screen);
@@ -134,6 +134,34 @@ export const SCENES = {
       const p = easeOut((t - 0.75) / 0.55);
       card.style.opacity = p;
       card.style.transform = `translateY(${(1 - p) * -70}px) scale(${0.96 + 0.04 * p})`;
+    };
+  },
+
+  // Video (p. ej. una partida grabada) en un marco, con título arriba y texto abajo.
+  // Devuelve una promesa al buscar el instante, para que el cuadro se grabe ya dibujado.
+  clip(root, s, brand) {
+    root.classList.add('dark', 'clipscene');
+    brandbar(root, brand);
+    const top = el('div', 'top', root);
+    const label = el('div', 'label', top, rich(s.label));
+    label.style.fontSize = `${s.size || labelSize(s.label)}px`;
+    const frame = el('div', 'clipframe', root);
+    const video = el('video', '', frame);
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.src = s.src;
+    const note = s.note ? el('div', 'clipnote', root, rich(s.note)) : null;
+    return (t) => {
+      appear(label, t, s.first ? -0.3 : 0.1, 0.45, 30);
+      appear(frame, t, s.first ? -0.3 : 0.15, 0.5, 60);
+      if (note) appear(note, t, 0.8, 0.45, 24);
+      const want = Math.max(0, (s.from || 0) + t);
+      if (Math.abs(video.currentTime - want) < 0.001) return null;
+      return new Promise((ok) => {
+        video.addEventListener('seeked', ok, { once: true });
+        video.currentTime = want;
+      });
     };
   },
 

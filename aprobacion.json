@@ -6,5 +6,13 @@
   "midosis": {
     "auto": false,
     "aprobados": []
+  },
+  "lameno": {
+    "auto": false,
+    "aprobados": []
+  },
+  "franco": {
+    "auto": false,
+    "aprobados": []
   }
 }

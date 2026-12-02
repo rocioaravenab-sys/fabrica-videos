@@ -26,19 +26,23 @@ window.load = async (reel, brand) => {
   });
   window.duration = start;
   window.seek = (T) => {
+    const waits = [];
     timeline.forEach((sc, i) => {
       const t = T - sc.start;
       const visible = t >= 0 && T < sc.start + sc.dur + FADE;
       sc.root.style.display = visible ? 'block' : 'none';
       if (!visible) return;
       sc.root.style.opacity = i === 0 ? 1 : clamp(t / FADE);
-      sc.update(t, sc.dur);
+      const w = sc.update(t, sc.dur);
+      if (w) waits.push(w);
     });
+    return waits.length ? Promise.all(waits).then(() => null) : null;
   };
   await document.fonts.ready;
   await Promise.all((brand.fonts || []).map((f) => document.fonts.load(f)));
   await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
-  window.seek(0);
+  await Promise.all([...document.querySelectorAll('video')].map((v) => (v.readyState >= 2 ? null : new Promise((ok) => v.addEventListener('loadeddata', ok, { once: true })))));
+  await window.seek(0);
   return start;
 };
 
