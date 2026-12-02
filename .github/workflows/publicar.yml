@@ -50,11 +50,14 @@ jobs:
         env:
           METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
         run: node engine/render.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ env.TURNO && format('--slot {0}', env.TURNO) || '' }}
+      - name: Instalar cloudflared (túnel para que Instagram baje el video)
+        run: sudo curl -sL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && sudo chmod +x /usr/local/bin/cloudflared && cloudflared --version
       - name: Publicar
         env:
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
           # Video a Instagram por enlace temporal (Litterbox, 1 h) para que aplique la música (Rocio lo aprobó 2026-12-02).
           IG_VIA_URL: "1"
+          IG_TUNNEL: "1"
           IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
           IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
           TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}

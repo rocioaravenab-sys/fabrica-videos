@@ -10,6 +10,9 @@
 //                                                       (sirve sin auditoría); direct: se publica solo (requiere auditoría)
 //   YT_METALCHILE_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN → YouTube Shorts (opcional)
 // Deja constancia en registro/<app>.json para no publicar dos veces lo mismo.
+import { spawn } from 'node:child_process';
+import { createReadStream } from 'node:fs';
+import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,7 +85,65 @@ const HOSTS = {
   },
 };
 
+// Túnel propio: un servidor en el mismo runner de GitHub, expuesto con un túnel rápido de Cloudflare (gratis,
+// sin cuenta). El video no se guarda en ningún servicio externo y el enlace muere al terminar.
+let tunnel = null;
+async function tunnelUrl(file) {
+  if (!tunnel) {
+    const served = new Map();
+    const server = createServer((req, res) => {
+      const f = served.get(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      if (!f) return res.writeHead(404).end();
+      const size = statSync(f).size;
+      const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      if (m) {
+        const start = m[1] ? Number(m[1]) : 0;
+        const end = m[2] ? Number(m[2]) : size - 1;
+        res.writeHead(206, { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+        return req.method === 'HEAD' ? res.end() : createReadStream(f, { start, end }).pipe(res);
+      }
+      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Length': size });
+      return req.method === 'HEAD' ? res.end() : createReadStream(f).pipe(res);
+    });
+    await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+    const cf = spawn('cloudflared', ['tunnel', '--no-autoupdate', '--url', `http://127.0.0.1:${server.address().port}`], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const base = await new Promise((ok, fail) => {
+      const t = setTimeout(() => fail(new Error('el túnel no respondió')), 60000);
+      const look = (d) => {
+        const m = /https:\/\/[a-z0-9-]+\.trycloudflare\.com/.exec(String(d));
+        if (m) {
+          clearTimeout(t);
+          ok(m[0]);
+        }
+      };
+      cf.stdout.on('data', look);
+      cf.stderr.on('data', look);
+      cf.on('error', (e) => fail(e));
+    });
+    // El nombre nuevo tarda unos segundos en existir.
+    for (let i = 0; i < 20; i++) {
+      try {
+        if ((await fetch(`${base}/x`)).status === 404) break;
+      } catch {}
+      await sleep(3000);
+    }
+    tunnel = { base, served, close: () => (cf.kill(), server.close()) };
+  }
+  const key = `/${Math.random().toString(36).slice(2)}/${file.split('/').pop()}`;
+  tunnel.served.set(key, file);
+  return tunnel.base + key;
+}
+
 async function tempUrl(file) {
+  if (process.env.IG_TUNNEL === '1') {
+    try {
+      const url = await tunnelUrl(file);
+      console.log('  Enlace temporal (túnel propio) listo.');
+      return url;
+    } catch (e) {
+      console.log(`  Túnel propio falló (${e.message}); pruebo servicios externos.`);
+    }
+  }
   const blob = new Blob([readFileSync(file)], { type: file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' });
   const errs = [];
   for (const [name, up] of Object.entries(HOSTS)) {
@@ -300,4 +361,5 @@ for (const v of videos) {
   }
 }
 if (!dry) save();
+tunnel?.close();
 process.exit(failed ? 1 : 0);
