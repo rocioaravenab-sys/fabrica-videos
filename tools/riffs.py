@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, fftconvolve, lfilter, sosfilt
 
 SR = 44100
 RNG = np.random.default_rng(7)
@@ -31,6 +31,99 @@ def bp(x, lo, hi):
 
 def saw(f, t, phase):
     return 2 * ((t * f + phase) % 1) - 1
+
+
+def peak(x, f, gain_db, q=1.0):
+    """Ecualizador de campana (RBJ)."""
+    a = 10 ** (gain_db / 40)
+    w = 2 * np.pi * f / SR
+    al = np.sin(w) / (2 * q)
+    b = [1 + al * a, -2 * np.cos(w), 1 - al * a]
+    den = [1 + al / a, -2 * np.cos(w), 1 - al / a]
+    return lfilter(np.array(b) / den[0], np.array(den) / den[0], x)
+
+
+def pluck(f, n, damp, bright):
+    """Cuerda pulsada (Karplus-Strong): ruido que recorre un retardo con pérdidas, como una cuerda real."""
+    N = max(2, int(round(SR / f)))
+    exc = RNG.normal(0, 1, N)
+    exc = lp(exc, bright, 1)
+    x = np.zeros(n)
+    x[:N] = exc
+    a = np.zeros(N + 2)
+    a[0] = 1
+    a[N] = -damp / 2
+    a[N + 1] = -damp / 2
+    return lfilter([1], a, x)
+
+
+def room(x, secs=1.1, wet=0.14):
+    n = int(secs * SR)
+    t = np.arange(n) / SR
+    ir = lp(RNG.normal(0, 1, n), 6000, 1) * np.exp(-t / (secs / 5))
+    ir[: int(0.012 * SR)] = 0
+    ir /= np.sqrt(np.sum(ir ** 2))
+    return (1 - wet) * x + wet * fftconvolve(x, ir)[: len(x)]
+
+
+def real_guitar_track(events, step, total, jitter, seed):
+    """Guitarra más natural: cada acorde son 3 cuerdas pulsadas con rasgueo, apagado con la palma,
+    amplificador con dos etapas de saturación asimétrica y gabinete 4x12 aproximado."""
+    rng = np.random.default_rng(seed)
+    di = np.zeros(total)
+    for start, length, semi, mute, kind in events:
+        f = D2 * 2 ** (semi / 12)
+        dur = length * step + (0.03 if mute else 0.35)
+        n = int(dur * SR)
+        ratios = {'5': [1, 1.4983, 2], '1': [1, 2], 'b5': [1, 1.4142, 2]}[kind]
+        vel = rng.uniform(0.8, 1.0)
+        note = np.zeros(n)
+        for k, r in enumerate(ratios):
+            c = 2 ** (rng.uniform(-4, 4) / 1200)
+            s_ = pluck(f * r * c, n, 0.986 if mute else 0.9985, 1800 if mute else 5000)
+            off = int(k * rng.uniform(0.002, 0.006) * SR)  # rasgueo: las cuerdas no suenan a la vez
+            note[off:] += s_[: n - off] * (1 - 0.15 * k)
+        if not mute:
+            t = np.arange(n) / SR
+            note *= np.clip((length * step + 0.04 - t) / 0.04, 0, 1)
+        i = int((start * step + rng.uniform(0, jitter)) * SR)
+        j = min(total, i + n)
+        di[i:j] += vel * note[: j - i]
+    di /= np.max(np.abs(di)) + 1e-9
+    x = hp(di, 110)  # "tight" antes del amplificador
+    x = peak(x, 800, 4, 0.8)
+    x = np.tanh(9 * x + 0.15) - np.tanh(0.15)  # válvula asimétrica
+    x = hp(x, 60)
+    x = np.tanh(2.5 * lp(x, 7000))
+    # Gabinete 4x12: cuerpo en graves, mitad algo hundida, presencia y caída fuerte arriba de 5 kHz.
+    x = peak(x, 110, 4, 1.2)
+    x = peak(x, 450, -4, 1.0)
+    x = peak(x, 2600, 3, 1.5)
+    x = lp(hp(x, 75), 5000, 6)
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def real_bass_track(events, step, total):
+    out = np.zeros(total)
+    for start, length, semi, mute, kind in events:
+        f = D2 / 2 * 2 ** (semi / 12)
+        n = int((length * step + 0.02) * SR)
+        s_ = pluck(f, n, 0.997, 1200)
+        t = np.arange(n) / SR
+        s_ *= np.clip((length * step + 0.02 - t) / 0.02, 0, 1)
+        i = int(start * step * SR)
+        j = min(total, i + n)
+        out[i:j] += s_[: j - i]
+    out /= np.max(np.abs(out)) + 1e-9
+    return lp(np.tanh(2.5 * out), 900)
+
+
+def real_kick(n=0.4):
+    t = np.arange(int(n * SR)) / SR
+    f = 48 + 90 * np.exp(-t / 0.025)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
+    click = bp(RNG.normal(0, 1, len(t)), 2500, 7000) * np.exp(-t / 0.004) * 0.5
+    return body + click
 
 
 def guitar_track(events, step, total, detune, jitter):
@@ -102,10 +195,10 @@ def crash(n=2.0):
     return hp(RNG.normal(0, 1, len(t)), 3500) * np.exp(-t / 0.7) * 0.4
 
 
-def drum_track(bars, step, total, steps_per_bar=16):
+def drum_track(bars, step, total, steps_per_bar=16, real=False):
     """bars: lista de dicts {'k': '...', 's': '...', 'h': '...', 'c': '...'} con 'x' en los pasos que suenan."""
     out = np.zeros(total)
-    sounds = {'k': kick(), 's': snare(), 'h': hat(), 'c': crash()}
+    sounds = {'k': real_kick() if real else kick(), 's': snare(), 'h': hat(), 'c': crash()}
     for b, bar in enumerate(bars):
         for key, pat in bar.items():
             for s, ch in enumerate(pat):
@@ -118,7 +211,7 @@ def drum_track(bars, step, total, steps_per_bar=16):
     return out
 
 
-def song(bpm, bars_events, drum_bars, repeat):
+def song(bpm, bars_events, drum_bars, repeat, real=False):
     step = 60 / bpm / 4
     events = []
     bar_len = 16
@@ -130,10 +223,19 @@ def song(bpm, bars_events, drum_bars, repeat):
     for r in range(repeat):
         drums += drum_bars(r)
     total = int((len(drums) * bar_len * step + 2.5) * SR)
-    gl = guitar_track(events, step, total, detune=6, jitter=0.006)
-    gr = guitar_track(events, step, total, detune=8, jitter=0.009)
-    bass = bass_track(events, step, total)
-    dr = drum_track(drums, step, total)
+    if real:
+        # Dos tomas distintas de guitarra (izquierda y derecha), como se graba en estudio.
+        gl = real_guitar_track(events, step, total, 0.008, 1)
+        gr = real_guitar_track(events, step, total, 0.010, 2)
+        bass = real_bass_track(events, step, total)
+        dr = drum_track(drums, step, total, real=True)
+        dr = room(dr / (np.max(np.abs(dr)) + 1e-9), 1.3, 0.22)
+        gl, gr = room(gl, 0.9, 0.10), room(gr, 0.9, 0.10)
+    else:
+        gl = guitar_track(events, step, total, detune=6, jitter=0.006)
+        gr = guitar_track(events, step, total, detune=8, jitter=0.009)
+        bass = bass_track(events, step, total)
+        dr = drum_track(drums, step, total)
     dr /= np.max(np.abs(dr)) + 1e-9
     left = 0.55 * gl + 0.15 * gr + 0.35 * bass + 0.6 * dr
     right = 0.15 * gl + 0.55 * gr + 0.35 * bass + 0.6 * dr
@@ -191,15 +293,18 @@ def doom():
     def drums(r):
         return [dict(beat, c='x...............'), beat]
 
-    return 84, [a, b], drums, 5
+    return 84, [a, b], drums, 5, True
 
 
 if __name__ == '__main__':
     out = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
     out.mkdir(parents=True, exist_ok=True)
+    only = sys.argv[2:]
     for name, fn in [('thrash', thrash), ('groove', groove), ('pesado', doom)]:
-        bpm, bars, drums, rep = fn()
-        st = song(bpm, bars, drums, rep)
+        if only and name not in only:
+            continue
+        bpm, bars, drums, rep, *real = fn()
+        st = song(bpm, bars, drums, rep, real=bool(real))
         wav = out / f'riff-{name}.wav'
         from scipy.io import wavfile
         wavfile.write(wav, SR, (st * 32767).astype(np.int16))

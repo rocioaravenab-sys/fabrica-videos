@@ -14,7 +14,7 @@ export const brand = {
   shotRatio: 2868 / 1320,
   extraScenes: true,
   // Riffs originales compuestos con tools/riffs.py (sin derechos de terceros); se rotan entre videos.
-  music: ['music/riff-thrash.m4a', 'music/riff-groove.m4a', 'music/riff-pesado.m4a'],
+  music: ['music/riff-pesado.m4a'], // Rocio eligió el pesado (2026-12-02); los otros quedan en music/ por si acaso
   fonts: ['400 40px Anton', '400 40px Inter', '700 40px Inter'],
 };
 
