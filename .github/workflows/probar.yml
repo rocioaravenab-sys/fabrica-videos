@@ -1,0 +1,33 @@
+# Comprueba que los secretos de una app funcionan, sin generar ni publicar nada.
+name: Probar credenciales
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "App"
+        default: metalchile
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
+          IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
+          TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}
+          IG_MIDOSIS_USER_ID: ${{ secrets.IG_MIDOSIS_USER_ID }}
+          IG_MIDOSIS_TOKEN: ${{ secrets.IG_MIDOSIS_TOKEN }}
+          TIKTOK_MIDOSIS_TOKEN: ${{ secrets.TIKTOK_MIDOSIS_TOKEN }}
+          IG_LAMENO_USER_ID: ${{ secrets.IG_LAMENO_USER_ID }}
+          IG_LAMENO_TOKEN: ${{ secrets.IG_LAMENO_TOKEN }}
+          TIKTOK_LAMENO_TOKEN: ${{ secrets.TIKTOK_LAMENO_TOKEN }}
+          IG_FRANCO_USER_ID: ${{ secrets.IG_FRANCO_USER_ID }}
+          IG_FRANCO_TOKEN: ${{ secrets.IG_FRANCO_TOKEN }}
+          TIKTOK_FRANCO_TOKEN: ${{ secrets.TIKTOK_FRANCO_TOKEN }}
+        run: node engine/publish.mjs ${{ inputs.app }} --check

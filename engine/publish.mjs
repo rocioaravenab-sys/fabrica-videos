@@ -112,6 +112,24 @@ async function youtube(file, meta) {
 }
 
 const NETS = { instagram, tiktok, youtube };
+
+// --check: solo comprueba que las credenciales funcionan, sin publicar nada.
+if (args.includes('--check')) {
+  const user = env('IG_<APP>_USER_ID');
+  const token = env('IG_<APP>_TOKEN');
+  if (!user || !token) console.log(`Instagram: faltan secretos (${!user ? 'IG_' + KEY + '_USER_ID ' : ''}${!token ? 'IG_' + KEY + '_TOKEN' : ''})`);
+  else {
+    try {
+      const me = await json(await fetch(`${graphFor(token)}/${user}?fields=username&access_token=${token}`));
+      console.log(`Instagram: token válido para @${me.username}`);
+    } catch (e) {
+      console.log(`Instagram: el token no funciona: ${e.message}`);
+      process.exit(1);
+    }
+  }
+  console.log(`TikTok: ${env('TIKTOK_<APP>_TOKEN') ? 'hay token' : 'sin token'}`);
+  process.exit(0);
+}
 // Aprobación: mientras "auto" sea false, solo se publica lo que esté en la lista de aprobados.
 const apFile = join(ROOT, 'aprobacion.json');
 const ap = (existsSync(apFile) ? JSON.parse(readFileSync(apFile, 'utf8')) : {})[app] || { auto: false, aprobados: [] };
