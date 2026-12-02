@@ -62,6 +62,17 @@ async function findSong(user, token, artist) {
   }) || null;
 }
 
+async function tempUrl(file) {
+  const form = new FormData();
+  form.set('reqtype', 'fileupload');
+  form.set('time', '1h');
+  form.set('fileToUpload', new Blob([readFileSync(file)], { type: 'video/mp4' }), file.split('/').pop());
+  const res = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: form });
+  const url = (await res.text()).trim();
+  if (!res.ok || !url.startsWith('https://')) throw new Error(`No pude subir el video a Litterbox: ${res.status} ${url.slice(0, 200)}`);
+  return url;
+}
+
 // Instagram: contenedor REELS con subida reanudable (no necesita una URL pública del video).
 async function instagram(file, meta) {
   const user = env('IG_<APP>_USER_ID');
@@ -88,15 +99,23 @@ async function instagram(file, meta) {
     // El video va sin música propia (regla de Rocio); la canción se agrega al publicar.
     q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100 }));
     console.log(`  Instagram: música "${song.title}" de ${song.display_artist}`);
-  } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va con el riff.`);
+  } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va sin música.`);
+  // Con música, Instagram solo la aplica si el video llega por un enlace público (subida directa la ignora).
+  // IG_VIA_URL=1: se deja el video 1 hora en Litterbox (gratis, se borra solo) y se publica desde ese enlace.
+  const viaUrl = song && process.env.IG_VIA_URL === '1';
+  if (viaUrl) {
+    q.delete('upload_type');
+    q.set('video_url', await tempUrl(file));
+  }
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
-  await json(
-    await fetch(box.uri, {
-      method: 'POST',
-      headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(size) },
-      body: readFileSync(file),
-    }),
-  );
+  if (!viaUrl)
+    await json(
+      await fetch(box.uri, {
+        method: 'POST',
+        headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(size) },
+        body: readFileSync(file),
+      }),
+    );
   for (let i = 0; i < 60; i++) {
     const st = await json(await fetch(`${GRAPH}/${box.id}?fields=status_code,status&access_token=${token}`));
     if (st.status_code === 'FINISHED') break;
