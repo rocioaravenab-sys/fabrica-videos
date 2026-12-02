@@ -1,0 +1,148 @@
+// Publica los videos del día de una app en sus redes, con las APIs oficiales (gratis).
+//
+//   node engine/publish.mjs metalchile [--date AAAA-MM-DD] [--dry-run]
+//
+// Lee out/<app>/<fecha>-*.mp4 y su .json (texto). Las credenciales van en variables de entorno
+// (secretos de GitHub Actions), con el nombre de la app en mayúsculas:
+//   IG_METALCHILE_USER_ID, IG_METALCHILE_TOKEN        → Instagram Reels (Graph API, subida directa)
+//   TIKTOK_METALCHILE_TOKEN                           → TikTok (Content Posting API)
+//   TIKTOK_MODE = inbox | direct                      → inbox: llega a la bandeja de TikTok y se publica con un toque
+//                                                       (sirve sin auditoría); direct: se publica solo (requiere auditoría)
+//   YT_METALCHILE_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN → YouTube Shorts (opcional)
+// Deja constancia en registro/<app>.json para no publicar dos veces lo mismo.
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const GRAPH = 'https://graph.facebook.com/v23.0';
+const args = process.argv.slice(2);
+const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
+const app = args[0];
+const date = opt('--date') || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
+const dry = args.includes('--dry-run');
+const KEY = app.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+const env = (n) => process.env[`${n.replace('<APP>', KEY)}`];
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+const logFile = join(ROOT, 'registro', `${app}.json`);
+const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, 'utf8')) : [];
+const done = (net, name) => log.some((l) => l.net === net && l.video === name && l.ok);
+const save = () => {
+  mkdirSync(dirname(logFile), { recursive: true });
+  writeFileSync(logFile, JSON.stringify(log, null, 2) + '\n');
+};
+
+async function json(res) {
+  const text = await res.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = { raw: text };
+  }
+  if (!res.ok) throw new Error(`${res.status} ${JSON.stringify(body).slice(0, 400)}`);
+  return body;
+}
+
+// Instagram: contenedor REELS con subida reanudable (no necesita una URL pública del video).
+async function instagram(file, meta) {
+  const user = env('IG_<APP>_USER_ID');
+  const token = env('IG_<APP>_TOKEN');
+  if (!user || !token) return 'sin credenciales';
+  const size = statSync(file).size;
+  const q = new URLSearchParams({ media_type: 'REELS', upload_type: 'resumable', caption: meta.caption, share_to_feed: 'true', access_token: token });
+  const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
+  await json(
+    await fetch(box.uri, {
+      method: 'POST',
+      headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(size) },
+      body: readFileSync(file),
+    }),
+  );
+  for (let i = 0; i < 60; i++) {
+    const st = await json(await fetch(`${GRAPH}/${box.id}?fields=status_code,status&access_token=${token}`));
+    if (st.status_code === 'FINISHED') break;
+    if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram no procesó el video: ${st.status}`);
+    await sleep(10000);
+  }
+  const pub = await json(await fetch(`${GRAPH}/${user}/media_publish?creation_id=${box.id}&access_token=${token}`, { method: 'POST' }));
+  return `publicado (${pub.id})`;
+}
+
+// TikTok: subida del archivo en un solo trozo (los videos pesan pocos MB).
+async function tiktok(file, meta) {
+  const token = env('TIKTOK_<APP>_TOKEN');
+  if (!token) return 'sin credenciales';
+  const direct = (process.env.TIKTOK_MODE || 'inbox') === 'direct';
+  const size = statSync(file).size;
+  const body = { source_info: { source: 'FILE_UPLOAD', video_size: size, chunk_size: size, total_chunk_count: 1 } };
+  if (direct) body.post_info = { title: meta.caption.slice(0, 2200), privacy_level: 'PUBLIC_TO_EVERYONE', disable_duet: false, disable_stitch: false, disable_comment: false };
+  const url = `https://open.tiktokapis.com/v2/post/publish/${direct ? '' : 'inbox/'}video/init/`;
+  const init = await json(await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify(body) }));
+  await json(
+    await fetch(init.data.upload_url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(size), 'Content-Range': `bytes 0-${size - 1}/${size}` },
+      body: readFileSync(file),
+    }),
+  );
+  return direct ? `publicado (${init.data.publish_id})` : `en la bandeja de TikTok (${init.data.publish_id})`;
+}
+
+// YouTube Shorts: subida reanudable con un token de actualización.
+async function youtube(file, meta) {
+  const id = env('YT_<APP>_CLIENT_ID');
+  const secret = env('YT_<APP>_CLIENT_SECRET');
+  const refresh = env('YT_<APP>_REFRESH_TOKEN');
+  if (!id || !secret || !refresh) return 'sin credenciales';
+  const tok = await json(await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: 'refresh_token' }) }));
+  const size = statSync(file).size;
+  const snippet = { title: `${meta.title} #Shorts`.slice(0, 100), description: meta.caption, categoryId: '10', defaultLanguage: 'es' };
+  const start = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${tok.access_token}`, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(size) },
+    body: JSON.stringify({ snippet, status: { privacyStatus: 'public', selfDeclaredMadeForKids: false } }),
+  });
+  if (!start.ok) throw new Error(`${start.status} ${await start.text()}`);
+  const up = await json(await fetch(start.headers.get('location'), { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: readFileSync(file) }));
+  return `publicado (${up.id})`;
+}
+
+const NETS = { instagram, tiktok, youtube };
+// Aprobación: mientras "auto" sea false, solo se publica lo que esté en la lista de aprobados.
+const apFile = join(ROOT, 'aprobacion.json');
+const ap = (existsSync(apFile) ? JSON.parse(readFileSync(apFile, 'utf8')) : {})[app] || { auto: false, aprobados: [] };
+const outDir = join(ROOT, 'out', app);
+const videos = existsSync(outDir) ? readdirSync(outDir).filter((f) => f.startsWith(date) && f.endsWith('.mp4')) : [];
+if (!videos.length) console.log(`No hay videos de ${app} para ${date}.`);
+let failed = false;
+for (const v of videos) {
+  const name = v.replace(/\.mp4$/, '');
+  const meta = JSON.parse(readFileSync(join(outDir, `${name}.json`), 'utf8'));
+  if (!ap.auto && !ap.aprobados.includes(name)) {
+    console.log(`${name}: no está aprobado todavía; no se publica.`);
+    continue;
+  }
+  for (const [net, fn] of Object.entries(NETS)) {
+    if (done(net, name)) {
+      console.log(`${net}: ${name} ya estaba publicado.`);
+      continue;
+    }
+    if (dry) {
+      console.log(`${net}: publicaría ${name}\n---\n${meta.caption}\n---`);
+      continue;
+    }
+    try {
+      const r = await fn(join(outDir, v), meta);
+      console.log(`${net}: ${name} → ${r}`);
+      if (r !== 'sin credenciales') log.push({ net, video: name, ok: true, result: r, at: new Date().toISOString() });
+    } catch (e) {
+      failed = true;
+      console.error(`${net}: ${name} falló: ${e.message}`);
+      log.push({ net, video: name, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
+    }
+  }
+}
+if (!dry) save();
+process.exit(failed ? 1 : 0);

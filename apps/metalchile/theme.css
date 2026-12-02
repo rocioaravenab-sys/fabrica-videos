@@ -1,0 +1,17 @@
+@font-face { font-family: Anton; font-weight: 400; src: url('fonts/anton-latin-400-normal.woff'); }
+@font-face { font-family: Inter; font-weight: 400; src: url('fonts/inter-latin-400-normal.woff'); }
+@font-face { font-family: Inter; font-weight: 500 900; src: url('fonts/inter-latin-700-normal.woff'); }
+
+:root {
+  --font: Inter, sans-serif; --font-display: Anton, Impact, sans-serif;
+  --display-weight: 400; --display-track: 0px; --display-case: uppercase;
+  --dark-bg: radial-gradient(1100px 900px at 80% 8%, rgba(224,38,47,.35) 0%, rgba(224,38,47,0) 60%), linear-gradient(170deg, #1a0b0d 0%, #0b0b0c 60%);
+  --light-bg: radial-gradient(1000px 800px at 85% 100%, rgba(224,38,47,.25) 0%, rgba(0,0,0,0) 62%), #141416;
+  --on-dark: #fff; --on-dark-soft: rgba(255,255,255,.82); --on-light: #fff; --on-light-soft: #9a9aa1;
+  --accent: #e0262f; --accent-ink: #fff; --em-dark: #ff6b6b; --em-light: #ff6b6b;
+  --ring-dark: rgba(224,38,47,.10); --ring-light: rgba(224,38,47,.08); --phone: #000;
+}
+.big { line-height: 1.02; }
+.label { line-height: 1.05; }
+.brandbar { font-family: Inter; }
+.cta .name { text-transform: none; font-family: Inter; font-weight: 800; letter-spacing: -3px; }

@@ -1,0 +1,12 @@
+{
+  "name": "fabrica-videos",
+  "private": true,
+  "type": "module",
+  "description": "Genera y publica reels/TikToks diarios de las apps.",
+  "scripts": {
+    "render": "node engine/render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

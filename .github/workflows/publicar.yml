@@ -1,0 +1,67 @@
+# Todos los días genera el video de cada app y lo publica en Instagram, TikTok y YouTube.
+# Corre a las 21:00 UTC = 18:00 en Chile (horario de verano).
+# Secretos: ver engine/publish.mjs (IG_<APP>_USER_ID, IG_<APP>_TOKEN, TIKTOK_<APP>_TOKEN, ...).
+name: Publicar videos del día
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha (AAAA-MM-DD). Vacío = hoy en Chile"
+        required: false
+      dry_run:
+        description: "Solo mostrar qué se publicaría"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: [metalchile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - run: npm ci
+      - name: Generar
+        env:
+          METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
+        run: node engine/render.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }}
+      - name: Publicar
+        env:
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+          IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
+          IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
+          TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}
+          YT_METALCHILE_CLIENT_ID: ${{ secrets.YT_METALCHILE_CLIENT_ID }}
+          YT_METALCHILE_CLIENT_SECRET: ${{ secrets.YT_METALCHILE_CLIENT_SECRET }}
+          YT_METALCHILE_REFRESH_TOKEN: ${{ secrets.YT_METALCHILE_REFRESH_TOKEN }}
+        run: node engine/publish.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: videos-${{ matrix.app }}
+          path: out/${{ matrix.app }}/
+          retention-days: 14
+      - name: Guardar registro
+        if: always()
+        run: |
+          git config user.name "fabrica-videos"
+          git config user.email "actions@users.noreply.github.com"
+          git add registro/ || true
+          git diff --cached --quiet || (git commit -m "Registro de publicaciones ${{ matrix.app }}" && git pull --rebase && git push)

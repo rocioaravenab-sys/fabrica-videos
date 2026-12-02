@@ -1,0 +1,1003 @@
+{
+  "generatedAt": "2026-11-07T21:45:42.672Z",
+  "count": 21,
+  "events": [
+    {
+      "title": "Saratoga",
+      "artists": [
+        "Saratoga"
+      ],
+      "date": "2026-11-21",
+      "venue": {
+        "name": "Sala Metrónomo",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/saratoga-chile-2026",
+          "currency": "CLP",
+          "priceMin": 25000,
+          "priceMax": 40000
+        }
+      ],
+      "genres": [
+        "Metal",
+        "heavy metal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/unnamed-11-e1792272229708-1000x563.jpg",
+      "description": "Saratoga regresa a Chile: tocarán en Santiago y Concepción\n\nSaratoga, una de las bandas fundamentales del heavy metal en español, se presentará el 21 de Noviembre de 2026 en Sala Metrónomo, Santiago, y el 22 de noviembre en La Bodeguita de Nicanor, Concepción. Con su gira “En estado puro 2026”, en un show especial dividido en tres actos que repasará canciones de su disco más reciente, temas que nunca creíste escuchar, además de sus grandes clásicos. Con el soporte de la banda chilena de heavy metal: Hefesto.\nSaratoga, uno de los nombres esenciales del heavy metal cantado en español, llegará a Chile el 21 de noviembre de 2026 para presentarse en Sala Metrónomo de Santiago, y el 22 de noviembre en un show en La Bodeguita de Nicanor, Concepción. La banda madrileña traerá un repertorio que recorre más de treinta años de carrera, con las canciones que m",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/saratoga-regresa-a-chile-tocaran-en-santiago-y-concepcion/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-11-21_saratoga",
+      "isFestival": false,
+      "metal": {
+        "score": 5,
+        "reasons": [
+          "género: Metal, heavy metal",
+          "descripción menciona metal (3)"
+        ]
+      }
+    },
+    {
+      "title": "Saratoga",
+      "artists": [
+        "Saratoga"
+      ],
+      "date": "2026-11-22",
+      "venue": {
+        "name": "La Bodeguita de Nicanor",
+        "city": "Concepción",
+        "region": "Biobío"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/saratoga-chile-2026",
+          "currency": "CLP",
+          "priceMin": 25000,
+          "priceMax": 40000
+        }
+      ],
+      "genres": [
+        "Metal",
+        "heavy metal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/unnamed-11-e1792272229708-1000x563.jpg",
+      "description": "Saratoga regresa a Chile: tocarán en Santiago y Concepción\n\nSaratoga, una de las bandas fundamentales del heavy metal en español, se presentará el 21 de Noviembre de 2026 en Sala Metrónomo, Santiago, y el 22 de noviembre en La Bodeguita de Nicanor, Concepción. Con su gira “En estado puro 2026”, en un show especial dividido en tres actos que repasará canciones de su disco más reciente, temas que nunca creíste escuchar, además de sus grandes clásicos. Con el soporte de la banda chilena de heavy metal: Hefesto.\nSaratoga, uno de los nombres esenciales del heavy metal cantado en español, llegará a Chile el 21 de noviembre de 2026 para presentarse en Sala Metrónomo de Santiago, y el 22 de noviembre en un show en La Bodeguita de Nicanor, Concepción. La banda madrileña traerá un repertorio que recorre más de treinta años de carrera, con las canciones que m",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/saratoga-regresa-a-chile-tocaran-en-santiago-y-concepcion/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-11-22_saratoga",
+      "isFestival": false,
+      "metal": {
+        "score": 5,
+        "reasons": [
+          "género: Metal, heavy metal",
+          "descripción menciona metal (3)"
+        ]
+      }
+    },
+    {
+      "title": "BABYMETAL",
+      "artists": [
+        "BABYMETAL"
+      ],
+      "date": "2026-12-03",
+      "time": "21:00",
+      "venue": {
+        "name": "Santander Arena",
+        "address": "Beaucheff 1204",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.4626961,
+        "lng": -70.66193
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/baby-metal-2026",
+          "priceMin": 40775,
+          "priceMax": 794566,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/chj012_rs.jpg",
+      "producer": "Comercial Jorge Hurtado E.I.R.L (RUT 77.524.395-3)",
+      "description": "Compra tus entradas para BABYMETAL en PuntoTicket.com BABYMETAL llega a Chile para presentarse en el Santander Arena este 3 de diciembre con su explosiva fusión de metal y pop japonés. Prepárate para un show único lleno de energía, coreografías y una puesta en escena impactante que ha conquistado escenarios en todo el mundo. Un concierto imperdible para los fans del metal y la cultura japonesa en Santiago. Asegura tu entrada ahora en Punto Ticket.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/baby-metal-2026",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-12-03_babymetal",
+      "isFestival": false,
+      "metal": {
+        "score": 8,
+        "reasons": [
+          "género: Metal",
+          "banda metal conocida: babymetal",
+          "descripción menciona metal (2)"
+        ]
+      }
+    },
+    {
+      "title": "Versailles - 2026 en Santiago Chile",
+      "artists": [
+        "Versailles"
+      ],
+      "date": "2026-12-03",
+      "time": "20:00",
+      "venue": {
+        "name": "Teatro Coliseo",
+        "address": "Nataniel Cox 59",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.44583,
+        "lng": -70.6540756
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/2026-versailles-en-santiago-de-chile",
+          "priceMin": 44850,
+          "priceMax": 182850,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/ncs013_rs.jpg",
+      "description": "Compra tus entradas para Versailles en PuntoTicket.com La reconocida banda japonesa Versailles llega a Santiago de Chile este 3 de diciembre para presentarse en el Teatro Coliseo. Vive una noche única junto a uno de los máximos exponentes del visual kei, con un espectáculo cargado de potencia, teatralidad y grandes éxitos que han marcado a sus fans en todo el mundo. Un concierto imperdible para los amantes del rock y la cultura japonesa en vivo. Asegura tu entrada ahora en Punto Ticket.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/2026-versailles-en-santiago-de-chile",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-12-03_versailles",
+      "isFestival": false,
+      "metal": {
+        "score": 3,
+        "reasons": [
+          "género: Metal"
+        ]
+      }
+    },
+    {
+      "title": "Doyle - Rockout-2026",
+      "artists": [
+        "Doyle"
+      ],
+      "date": "2026-12-06",
+      "time": "21:00",
+      "venue": {
+        "name": "Teatro Coliseo",
+        "address": "Nataniel Cox 59",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.44583,
+        "lng": -70.6540756
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/doyle-chile26",
+          "priceMin": 23750,
+          "priceMax": 28750,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/cco116_rs.jpg",
+      "producer": "Comercial Coliseo Limitada (RUT 77503709-1)",
+      "description": "*Evento para toda las edades, todo asistente debe tener su entrada Compra tu entrada para Doyle, domingo 06 de diciembre 2026 21:00 hrs. en Teatro Coliseo - Santiago Centro.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/doyle-chile26",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-12-06_doyle",
+      "isFestival": false,
+      "metal": {
+        "score": 6,
+        "reasons": [
+          "género: Metal",
+          "banda metal conocida: doyle"
+        ]
+      }
+    },
+    {
+      "title": "ELLENDE + THYRFING 2026 Chile",
+      "artists": [
+        "ELLENDE + THYRFING 2026 Chile"
+      ],
+      "date": "2026-12-17",
+      "time": "20:00",
+      "venue": {
+        "name": "Blondie",
+        "address": "Av. Libertador Bernardo O'Higgins 2879",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.44941,
+        "lng": -70.674
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/ellende-thyrfing-2026-chile-blondie-dic-2026",
+          "priceMin": 42550,
+          "priceMax": 42550,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Black Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/hvp015_rs.jpg",
+      "producer": "Live Crew SpA (RUT 76626953-2)",
+      "description": "Ellende y Thyrfing, dos íconos del metal extremo, debutarán juntos en Chile el próximo Jueves 17 de Diciembre de 2026 en Blondie Club Compra tu entrada para ELLENDE + THYRFING 2026 Chile, jueves 17 de diciembre 2026 20:00 hrs. en Blondie - Santiago Centro.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/ellende-thyrfing-2026-chile-blondie-dic-2026",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-12-17_ellende-thyrfing-2026-chile",
+      "isFestival": false,
+      "metal": {
+        "score": 7,
+        "reasons": [
+          "género: Black Metal",
+          "banda metal conocida: ellende, thyrfing",
+          "descripción menciona metal (1)"
+        ]
+      }
+    },
+    {
+      "title": "CRITICAL DEFIANCE + decessus + Dorso + INQUISICIÓN + mawiza + tridente",
+      "artists": [
+        "CRITICAL DEFIANCE",
+        "decessus",
+        "Dorso",
+        "INQUISICIÓN",
+        "mawiza",
+        "tridente"
+      ],
+      "date": "2026-12-18",
+      "venue": {
+        "name": "Teatro Cariola",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/cumbre-del-metal-chileno-2026?utm_source=Dark+Zone+%7C+Daniela+D%C3%ADaz+Pedreros&utm_campaign=86276a713c-APOCALYPTICA_CONFIRMA_SU_REGRESO_A_CHILE5_2026__CO&utm_medium=email&utm_term=0_965aeb4373-86276a713c-396486681",
+          "currency": "CLP",
+          "priceMin": 12000,
+          "priceMax": 25000
+        }
+      ],
+      "genres": [
+        "Metal",
+        "Metal chileno"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/11/unnamed-16-e1793660310119-1000x563.jpg",
+      "description": "La Cumbre del metal chileno reunirá a lo más destacado del género en el Teatro Cariola\n\nSeis bandas de distintas generaciones compartirán escenario el viernes 18 de diciembre en una jornada que reunirá más de cuatro décadas de metal nacional. El headliner será anunciado el 10 de noviembre. Entradas disponibles a través de Passline.\nEl viernes 18 de diciembre de 2026, el Teatro Cariola recibirá la Cumbre del Metal Chileno, encuentro que reunirá a Dorso, Inquisición, Decessus, Mawiza, Critical Defiance y Tridente. El cartel propone un recorrido por distintas vertientes del género; desde el heavy metal y el thrash hasta el death metal progresivo y el groove metal, con exponentes históricos y bandas que han ampliado su presencia internacional durante los últimos años.\nLa jornada pondrá en un mismo escenario a músicos que contribuyeron a formar la escena nacional y a una generació",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/la-cumbre-del-metal-chileno-reunira-a-lo-mas-destacado-del-genero-en-el-teatro-cariola/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2026-12-18_critical-defiance",
+      "isFestival": true,
+      "metal": {
+        "score": 8,
+        "reasons": [
+          "género: Metal, Metal chileno",
+          "banda metal conocida: mawiza, critical defiance",
+          "descripción menciona metal (6)"
+        ]
+      }
+    },
+    {
+      "title": "Metallica Sinfónico S&M",
+      "artists": [
+        "Metallica Sinfónico S&M"
+      ],
+      "date": "2027-01-09",
+      "time": "18:00",
+      "venue": {
+        "name": "Teatro Municipal de Valparaíso",
+        "address": "Uruguay 410",
+        "city": "Valparaíso",
+        "region": "Valparaíso",
+        "lat": -33.0475845,
+        "lng": -71.60835
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/metallica-sinfonico-teatro-municipal-valparaiso-ene-2026",
+          "priceMin": 23000,
+          "priceMax": 40250,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal Sinfónico"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/iep002_rs.jpg",
+      "producer": "IE Producciones (RUT 78097532-6)",
+      "description": "METALLICA SINFÓNICO S&MEl espectáculo que conquistó al público en Valparaíso, Santiago y Perú está de regreso Compra tu entrada para Metallica Sinfónico S&M, sábado 09 de enero 2027 18:00 hrs. en Teatro Municipal de Valparaíso - Valparaíso.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/metallica-sinfonico-teatro-municipal-valparaiso-ene-2026",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-01-09_metallica-sinfonico-s-y-m",
+      "isFestival": false,
+      "metal": {
+        "score": 6,
+        "reasons": [
+          "género: Metal Sinfónico",
+          "banda metal conocida: metallica"
+        ]
+      }
+    },
+    {
+      "title": "Epica - Rhapsody - The Final Shows",
+      "artists": [
+        "Epica - Rhapsody"
+      ],
+      "date": "2027-03-06",
+      "time": "20:00",
+      "venue": {
+        "name": "Santander Arena",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "address": "Beaucheff 1204",
+        "lat": -33.4626961,
+        "lng": -70.66193
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/epica-rhapsody",
+          "priceMin": 33350,
+          "priceMax": 90850,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Rock",
+        "Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/rec116_rs.jpg",
+      "description": "Compra tus entradas para Epica - Rhapsody en PuntoTicket.com Epica and Guests celebra sus 25 años con Rhapsody: The Final Shows en el Santander Arena, Santiago. Sábado 6 de marzo de 2027, 20:00 hrs. Compra tus entradas en Punto Ticket antes de que se agoten.\n\nJørgen Munkeb se suma como invitado al concierto de Epica y Rhapsody en Chile\n\nLos fanáticos del metal sinfónico en Chile vivirán una velada histórica el próximo 6 de marzo de 2027. El evento reunirá por primera vez en un mismo escenario a dos referentes fundamentales del género: los neerlandeses Epica y los italianos Rhapsody.\nLa cita contará con hitos trascendentales para ambas agrupaciones. Epica, liderados por Simone Simons y Mark Jansen, aterrizará en el país para celebrar 25 años de trayectoria con un espectáculo concebido para repasar los mayores éxitos de su discografía. Por su parte, Rhapsody se presentará en el marco de su gira de despedida reuniendo a su formación clásica —Fabio Lione, Luca Turilli, Patrice Guers, Dominique Leurquin y Alex Holzwarth— en lo que será una de las últimas oportunidades para presenciar en vivo el legado de los pioneros del power",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/epica-rhapsody",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        },
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/jorgen-munkeb-se-suma-como-invitado-al-concierto-de-epica-y-rhapsody-en-chile/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "producer": "The FanLab Producciones SpA (RUT 76059708-2)",
+      "id": "2027-03-06_epica-rhapsody",
+      "isFestival": false,
+      "metal": {
+        "score": 7,
+        "reasons": [
+          "género: Metal",
+          "banda metal conocida: epica, rhapsody",
+          "descripción menciona metal (1)"
+        ]
+      }
+    },
+    {
+      "title": "Motionless In White - The Come To Latin America Tour",
+      "artists": [
+        "Motionless In White"
+      ],
+      "date": "2027-03-07",
+      "time": "21:00",
+      "venue": {
+        "name": "Teatro Caupolicán",
+        "address": "San Diego 850",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.4562836,
+        "lng": -70.6496353
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/motionless-in-white",
+          "priceMin": 57500,
+          "priceMax": 103500,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metalcore"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/eff033_rs.jpg",
+      "producer": "Productora de Eventos Free Fall LTDA. (RUT 76234701-6)",
+      "description": "Compra tus entradas para Motionless In White en PuntoTicket.com Entradas para Motionless In White en Teatro Caupolicán, Santiago. 7 de marzo 2027, 21:00 hrs. Compra en Punto Ticket.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/motionless-in-white",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-07_motionless-in-white",
+      "isFestival": false,
+      "metal": {
+        "score": 6,
+        "reasons": [
+          "género: Metalcore",
+          "banda metal conocida: motionless in white"
+        ]
+      }
+    },
+    {
+      "title": "Overkill",
+      "artists": [
+        "Overkill"
+      ],
+      "date": "2027-03-09",
+      "venue": {
+        "name": "Teatro San Martín",
+        "city": "Rancagua",
+        "region": "O'Higgins"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/overkill",
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal",
+        "thrashmetal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/overkill-1000x563.jpg",
+      "description": "Overkill regresa a Chile con tres conciertos: Rancagua, Valparaíso y Santiago\n\nLa legendaria agrupación estadounidense de thrash metal Overkill volverá a Chile en marzo de 2027 con su “Burning Up Latin American Tour 2027”, una gira que contempla tres presentaciones en el país. A tres años de su última visita, la banda recorrerá Rancagua, Valparaíso y Santiago, llevando la potencia de su histórico repertorio a los fanáticos nacionales.\nEl recorrido comenzará el martes 9 de marzo en el Teatro San Martín de Rancagua, continuará el jueves 11 de marzo en Trotamundos de Valparaíso y finalizará el viernes 12 de marzo en el Teatro Cariola de Santiago. De esta manera, Overkill extenderá su regreso más allá de la capital, permitiendo que seguidores de distintas regiones puedan disfrutar de uno de los nombres fundamentales del thrash metal estadounidense.\nFormada en Nueva Jerse",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/overkill-regresa-a-chile-con-tres-conciertos-rancagua-valparaiso-y-santiago/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-09_overkill",
+      "isFestival": false,
+      "metal": {
+        "score": 8,
+        "reasons": [
+          "género: Metal, thrashmetal",
+          "banda metal conocida: overkill",
+          "descripción menciona metal (2)"
+        ]
+      }
+    },
+    {
+      "title": "Overkill",
+      "artists": [
+        "Overkill"
+      ],
+      "date": "2027-03-11",
+      "venue": {
+        "name": "Trotamundos",
+        "city": "Valparaíso",
+        "region": "Valparaíso"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/overkill",
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal",
+        "thrashmetal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/overkill-1000x563.jpg",
+      "description": "Overkill regresa a Chile con tres conciertos: Rancagua, Valparaíso y Santiago\n\nLa legendaria agrupación estadounidense de thrash metal Overkill volverá a Chile en marzo de 2027 con su “Burning Up Latin American Tour 2027”, una gira que contempla tres presentaciones en el país. A tres años de su última visita, la banda recorrerá Rancagua, Valparaíso y Santiago, llevando la potencia de su histórico repertorio a los fanáticos nacionales.\nEl recorrido comenzará el martes 9 de marzo en el Teatro San Martín de Rancagua, continuará el jueves 11 de marzo en Trotamundos de Valparaíso y finalizará el viernes 12 de marzo en el Teatro Cariola de Santiago. De esta manera, Overkill extenderá su regreso más allá de la capital, permitiendo que seguidores de distintas regiones puedan disfrutar de uno de los nombres fundamentales del thrash metal estadounidense.\nFormada en Nueva Jerse",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/overkill-regresa-a-chile-con-tres-conciertos-rancagua-valparaiso-y-santiago/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-11_overkill",
+      "isFestival": false,
+      "metal": {
+        "score": 8,
+        "reasons": [
+          "género: Metal, thrashmetal",
+          "banda metal conocida: overkill",
+          "descripción menciona metal (2)"
+        ]
+      }
+    },
+    {
+      "title": "Overkill",
+      "artists": [
+        "Overkill"
+      ],
+      "date": "2027-03-12",
+      "venue": {
+        "name": "Teatro Cariola",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/overkill",
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal",
+        "thrashmetal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/overkill-1000x563.jpg",
+      "description": "Overkill regresa a Chile con tres conciertos: Rancagua, Valparaíso y Santiago\n\nLa legendaria agrupación estadounidense de thrash metal Overkill volverá a Chile en marzo de 2027 con su “Burning Up Latin American Tour 2027”, una gira que contempla tres presentaciones en el país. A tres años de su última visita, la banda recorrerá Rancagua, Valparaíso y Santiago, llevando la potencia de su histórico repertorio a los fanáticos nacionales.\nEl recorrido comenzará el martes 9 de marzo en el Teatro San Martín de Rancagua, continuará el jueves 11 de marzo en Trotamundos de Valparaíso y finalizará el viernes 12 de marzo en el Teatro Cariola de Santiago. De esta manera, Overkill extenderá su regreso más allá de la capital, permitiendo que seguidores de distintas regiones puedan disfrutar de uno de los nombres fundamentales del thrash metal estadounidense.\nFormada en Nueva Jerse",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/overkill-regresa-a-chile-con-tres-conciertos-rancagua-valparaiso-y-santiago/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-12_overkill",
+      "isFestival": false,
+      "metal": {
+        "score": 8,
+        "reasons": [
+          "género: Metal, thrashmetal",
+          "banda metal conocida: overkill",
+          "descripción menciona metal (2)"
+        ]
+      }
+    },
+    {
+      "title": "Sabïre",
+      "artists": [
+        "Sabïre"
+      ],
+      "date": "2027-03-14",
+      "venue": {
+        "name": "Sala RBX",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/sabire",
+          "currency": "CLP",
+          "priceMin": 28000,
+          "priceMax": 38000
+        }
+      ],
+      "genres": [
+        "Metal",
+        "heavy metal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/unnamed-7-e1792189335283-1000x563.jpg",
+      "description": "El heavy metal de Sabïre llegará por primera vez a Chile en marzo\n\nLa banda liderada por Scarlett Monastyrski llegará por primera vez a Santiago con una propuesta que cruza heavy metal, hard rock y velocidad ochentera.\nSABÏRE se presentará por primera vez en Chile el 14 de marzo de 2027 en Sala RBX, Santiago. La agrupación liderada por el vocalista, guitarrista y compositor Scarlett Monastyrski llegará con una propuesta que recupera la energía y la actitud del heavy metal, bajo un estilo que la propia banda denomina acid metal.\nFormada en Canadá en 2010 y desarrollada posteriormente en Australia, SABÏRE nació como el vehículo creativo de Monastyrski, figura central de la banda y responsable de sus composiciones y su identidad artística. Desde sus primeros registros, el proyecto se propuso recuperar el espíritu del heavy y speed metal de los ochenta con ri",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/el-heavy-metal-de-sabire-llegara-por-primera-vez-a-chile-en-marzo/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-14_sabire",
+      "isFestival": false,
+      "metal": {
+        "score": 5,
+        "reasons": [
+          "género: Metal, heavy metal",
+          "descripción menciona metal (5)"
+        ]
+      }
+    },
+    {
+      "title": "Mago de Oz",
+      "artists": [
+        "Mago de Oz"
+      ],
+      "date": "2027-03-19",
+      "endDate": "2027-03-20",
+      "venue": {
+        "name": "Teatro Caupolicán",
+        "address": "San Diego 850",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.4562836,
+        "lng": -70.6496353
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/mago-de-oz-teatro-caupolican-mar-2027",
+          "priceMin": 40250,
+          "priceMax": 55000,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Conciertos"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/div314_rs.jpg",
+      "producer": "Divisiones SpA (RUT 78398037-1)",
+      "description": "¡La magia, el rock y la fantasía se toman el Teatro Caupolicán!La legendaria banda española Mägo de Oz regresa a los escenarios chilenos para ofrecer una noche inolvidable, cargada de energía, emoción y toda la fuerza de su inconfundible estilo musical Compra tu entrada para Mago de Oz, viernes 19 de marzo 2027 al sábado 20 de marzo 2027 en Teatro Caupolicán - Santiago Centro.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/mago-de-oz-teatro-caupolican-mar-2027",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-19_mago-de-oz",
+      "isFestival": false,
+      "metal": {
+        "score": 3,
+        "reasons": [
+          "banda metal conocida: mago de oz"
+        ]
+      }
+    },
+    {
+      "title": "Vomitory",
+      "artists": [
+        "Vomitory"
+      ],
+      "date": "2027-03-26",
+      "venue": {
+        "name": "Sala RBX",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "url": "https://www.passline.com/eventos/vomitory",
+          "currency": "CLP",
+          "priceMin": 35000,
+          "priceMax": 35000
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/10/unnamed-1000x563.jpg",
+      "description": "Vomitory vuelve a Chile en marzo de 2027 con su nuevo álbum “In Death Throes”\n\nLa agrupación sueca de death metal Vomitory confirmó su regreso a Chile para el viernes 26 de marzo de 2027, fecha en la que se presentará en Sala RBX, en Santiago. El concierto será parte de una nueva visita del cuarteto europeo, que llegará con material de su más reciente producción, In Death Throes, publicada en 2026 bajo el sello Metal Blade Records.\nDesde su formación en 1989, Vomitory se ha consolidado como uno de los nombres representativos del death metal sueco, combinando la agresividad del género con la velocidad del thrash y elementos propios del grindcore. Su sonido, marcado por guitarras contundentes, voces guturales y una batería demoledora, ha permanecido como una de sus principales características a lo largo de su trayectoria.\nLa banda inició su discografía con Raped in The",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/vomitory-vuelve-a-chile-en-marzo-de-2027-con-su-nuevo-album-in-death-throes/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-03-26_vomitory",
+      "isFestival": false,
+      "metal": {
+        "score": 5,
+        "reasons": [
+          "género: Metal",
+          "descripción menciona metal (3)"
+        ]
+      }
+    },
+    {
+      "title": "Saurom - XXX Aniversario En Chile",
+      "artists": [
+        "Saurom"
+      ],
+      "date": "2027-04-17",
+      "time": "20:00",
+      "venue": {
+        "name": "Teatro Coliseo",
+        "address": "Nataniel Cox 59",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.44583,
+        "lng": -70.6540756
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/saurom-2026",
+          "priceMin": 34500,
+          "priceMax": 46000,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Folk Rock"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/jug002_rs.jpg",
+      "producer": "Productora De Espectaculos Juglarpro Ltda (RUT 77536007-0)",
+      "description": "30 años de historia, magia y leyenda llegan a Chile Hay bandas que hacen música y hay bandas que crean mundos Compra tu entrada para Saurom, sábado 17 de abril 2027 20:00 hrs. en Teatro Coliseo - Santiago Centro.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/saurom-2026",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-04-17_saurom",
+      "isFestival": false,
+      "metal": {
+        "score": 3,
+        "reasons": [
+          "banda metal conocida: saurom"
+        ]
+      }
+    },
+    {
+      "title": "Floor Jansen",
+      "artists": [
+        "Floor Jansen"
+      ],
+      "date": "2027-04-22",
+      "time": "20:00",
+      "venue": {
+        "name": "Teatro Coliseo",
+        "address": "Nataniel Cox 59",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.44583,
+        "lng": -70.6540756
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/floor-jansen",
+          "priceMin": 51750,
+          "priceMax": 62100,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal Progresivo"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/rec114_rs.jpg",
+      "producer": "The FanLab Producciones SpA (RUT 76.059.708-2)",
+      "description": "Compra tus entradas para Floor Jansen en PuntoTicket.com Floor Jansen llega a Chile para presentarse en el Teatro Coliseo este 22 de abril de 2027 a las 20:00 hrs. Vive una noche inolvidable junto a una de las voces más destacadas del metal sinfónico y el rock internacional, en un concierto que promete emoción, potencia y una interpretación única de sus grandes canciones. Un espectáculo imperdible para los fanáticos de la música en vivo en Santiago. Asegura tu entrada ahora en Punto Ticket.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/floor-jansen",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-04-22_floor-jansen",
+      "isFestival": false,
+      "metal": {
+        "score": 7,
+        "reasons": [
+          "género: Metal Progresivo",
+          "banda metal conocida: floor jansen",
+          "descripción menciona metal (1)"
+        ]
+      }
+    },
+    {
+      "title": "Emperor",
+      "artists": [
+        "Emperor"
+      ],
+      "date": "2027-04-23",
+      "time": "21:00",
+      "venue": {
+        "name": "Teatro Caupolicán",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "address": "San Diego 850",
+        "lat": -33.4562836,
+        "lng": -70.6496353
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/emperor",
+          "priceMin": 51750,
+          "priceMax": 90850,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/cau005_rs.jpg",
+      "description": "Compra tus entradas para Emperor en PuntoTicket.com Emperor en Santiago: 23 de abril 2027, 21:00 hrs en Teatro Caupolicán junto a Faust y Mortiis. Compra entradas y revisa precios en Punto Ticket.\n\nNox Terror abrirá concierto de Emperor en Chile\n\nUna de las bandas fundamentales e indispensables del black metal noruego está de regreso en nuestro país. Emperor se presentará el próximo 23 de abril de 2027 en el Teatro Caupolicán, en lo que promete ser un concierto hito para la escena nacional, ya que contará con la participación especial de Faust y Mortiis, dos de sus miembros fundadores.\nLa jornada marcará un hito inédito para la fanaticada local: será la primera y exclusiva vez que el conjunto nórdico se presente en Chile reuniendo en un mismo escenario a sus integrantes históricos con su alineación actual, compuesta por Ihsahn (voz y guitarra), Samoth (guitarra) y Trym Torson (batería).\nPara esta cita especial, Emperor repasará distintas etapas de su trayectoria con un repertorio enfocado en In the Nightside Eclipse, su influyente ",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/emperor",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        },
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/nox-terror-abrira-concierto-de-emperor-en-chile/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "producer": "Cultura Austral SpA. (RUT 77843016-9)",
+      "id": "2027-04-23_emperor",
+      "isFestival": false,
+      "metal": {
+        "score": 7,
+        "reasons": [
+          "género: Metal",
+          "banda metal conocida: emperor",
+          "descripción menciona metal (1)"
+        ]
+      }
+    },
+    {
+      "title": "KK’s Priest - Latin American Tour 2027",
+      "artists": [
+        "KK’s Priest"
+      ],
+      "date": "2027-04-28",
+      "time": "20:00",
+      "venue": {
+        "name": "Teatro Caupolicán",
+        "address": "San Diego 850",
+        "city": "Santiago",
+        "region": "Metropolitana",
+        "lat": -33.4562836,
+        "lng": -70.6496353
+      },
+      "tickets": [
+        {
+          "provider": "Puntoticket",
+          "url": "https://www.puntoticket.com/evento/kks-priest-teatro-caupolican-abr-2027",
+          "priceMin": 56350,
+          "priceMax": 80500,
+          "currency": "CLP"
+        }
+      ],
+      "genres": [
+        "Heavy Metal"
+      ],
+      "imageUrl": "https://static.ptocdn.net/images/eventos/chj013_rs.jpg",
+      "producer": "Comercial Jorge Hurtado E.I.R.L (RUT 77.524.395-3)",
+      "description": "KK’S PRIEST DEBUTA EN CHILEKK’s Priest, la banda liderada por K Compra tu entrada para KK’s Priest, miércoles 28 de abril 2027 20:00 hrs. en Teatro Caupolicán - Santiago Centro.",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "puntoticket",
+          "url": "https://www.puntoticket.com/evento/kks-priest-teatro-caupolican-abr-2027",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-04-28_kk-s-priest",
+      "isFestival": false,
+      "metal": {
+        "score": 6,
+        "reasons": [
+          "género: Heavy Metal",
+          "banda metal conocida: kk's priest"
+        ]
+      }
+    },
+    {
+      "title": "Equilibrium",
+      "artists": [
+        "Equilibrium"
+      ],
+      "date": "2027-06-11",
+      "venue": {
+        "name": "Sala RBX",
+        "city": "Santiago",
+        "region": "Metropolitana"
+      },
+      "tickets": [
+        {
+          "provider": "Passline",
+          "currency": "CLP",
+          "priceMin": 29000,
+          "priceMax": 35000
+        }
+      ],
+      "genres": [
+        "Metal"
+      ],
+      "imageUrl": "https://www.irock.cl/wp-content/uploads/2026/11/EQUILIBRIUM-1000x563.jpg",
+      "description": "Equilibrium debutará en Chile en junio de 2027\n\nLa banda alemana llegará por primera vez al país como parte de su “Latin America Tour 2027”, con un concierto que recorrerá más de dos décadas de folk metal y épica sinfónica. Clásicos como “Blut im Auge”, “Unbesiegt” y “Met” se sumarán al material de Equinox (2025). Las entradas estarán disponibles a través de Passline, sin cargo por servicio.\nEquilibrium se presentará por primera vez en Chile el viernes 11 de junio de 2027 en Sala RBX de Santiago, en el marco de su “Latin America Tour 2027”. La agrupación bávara llegará con un repertorio que reunirá los clásicos de su discografía y material de Equinox (2025), acercando al público nacional una propuesta reconocida por sus melodías folclóricas, orquestaciones de carácter cinematográfico y voces extremas.\nFormada en Baviera, Alemania, en 20",
+      "status": "scheduled",
+      "sources": [
+        {
+          "source": "irock",
+          "url": "https://www.irock.cl/equilibrium-debutara-en-chile-en-junio-de-2027/",
+          "fetchedAt": "2026-11-07T21:43:48.994Z"
+        }
+      ],
+      "id": "2027-06-11_equilibrium",
+      "isFestival": false,
+      "metal": {
+        "score": 7,
+        "reasons": [
+          "género: Metal",
+          "banda metal conocida: equilibrium",
+          "descripción menciona metal (1)"
+        ]
+      }
+    }
+  ],
+  "warnings": {
+    "puntoticket": [],
+    "irock": [
+      "Sin fecha futura en: Motionless In White regresa a Chile con la potencia de su nuevo álbum “Decades”"
+    ],
+    "ticketmaster": [
+      "Falta TICKETMASTER_API_KEY: se omitió Ticketmaster."
+    ],
+    "passline": [
+      "Passline no disponible (https://www.passline.com/: el sitio bloquea bots (Cloudflare)). Sus shows se cubren vía iRock hasta tener un feed oficial."
+    ]
+  }
+}

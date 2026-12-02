@@ -1,0 +1,206 @@
+// MetalChile: un video por día armado con la cartelera real.
+//   - Lunes: agenda de los shows de la semana.
+//   - Si un show cae justo a 30, 14, 7, 3 o 1 día(s), o es hoy: afiche con cuenta regresiva.
+//   - Si no: una función de la app (rotan).
+// Cartelera: METALCHILE_EVENTS_URL (p. ej. https://metalchile.cl/api/events) o, si no está, events-muestra.json.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const brand = {
+  name: 'MetalChile',
+  tagline: 'Todos los conciertos de metal en Chile',
+  url: 'metalchile.cl',
+  stores: ['appstore', 'googleplay'],
+  shotRatio: 2868 / 1320,
+  extraScenes: true,
+  fonts: ['400 40px Anton', '400 40px Inter', '700 40px Inter'],
+};
+
+const DOW = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+const DOW_LARGO = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+const MES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+const D = (s) => new Date(`${s}T12:00:00Z`);
+const addDays = (s, n) => new Date(D(s).getTime() + n * 864e5).toISOString().slice(0, 10);
+const diffDays = (a, b) => Math.round((D(b) - D(a)) / 864e5);
+const clp = (n) => `$${n.toLocaleString('es-CL')}`;
+const tag = (s) => '#' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
+
+/** Nombre corto para pantalla: artistas (máx. 3) sin "2026 Chile", "Tour", etc. */
+export function showName(e) {
+  const clean = (s) => s.replace(/\s*-\s.*$/, '').replace(/\b20\d\d\b/g, '').replace(/\bchile\b/gi, '').replace(/\s+/g, ' ').trim();
+  const a = (e.artists?.length ? e.artists : [e.title]).map(clean).filter(Boolean);
+  return a.length > 3 ? `${a.slice(0, 3).join(' + ')} y más` : a.join(' + ');
+}
+const fechaLarga = (e) => {
+  const d = D(e.date);
+  return `${DOW_LARGO[d.getUTCDay()]} ${d.getUTCDate()} de ${MES_LARGO[d.getUTCMonth()]}${e.time ? `, ${e.time}` : ''}`;
+};
+const lugar = (e) => `${e.venue?.name ?? ''}${e.venue?.city ? `, ${e.venue.city}` : ''}`;
+const precio = (e) => {
+  const mins = (e.tickets || []).map((t) => t.priceMin).filter((n) => n > 0);
+  return mins.length ? `Desde ${clp(Math.min(...mins))}` : null;
+};
+const ticketera = (e) => (e.tickets || []).find((t) => t.provider)?.provider;
+
+async function loadEvents(root) {
+  const url = process.env.METALCHILE_EVENTS_URL;
+  if (url) {
+    const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`La cartelera respondió ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data) ? data : data.events;
+  }
+  return JSON.parse(readFileSync(join(root, 'events-muestra.json'), 'utf8')).events;
+}
+
+const cta = (o = {}) => ({ type: 'cta', dur: 3.4, ...o });
+const hook = (text, sub, dur = 2.8) => ({ type: 'hook', text, sub, dur });
+
+// Zonas de las capturas (fracciones de ancho y alto).
+const R = {
+  filtros: { x: 0.02, y: 0.128, w: 1.0, h: 0.039 },
+  primera: { x: 0.03, y: 0.217, w: 0.94, h: 0.108 },
+  entradas: { x: 0.03, y: 0.586, w: 0.94, h: 0.064 },
+  fecha: { x: 0.03, y: 0.418, w: 0.94, h: 0.152 },
+  setlist: { x: 0.02, y: 0.715, w: 0.96, h: 0.08 },
+  guardados: { x: 0.03, y: 0.113, w: 0.94, h: 0.297 },
+  avisos: { x: 0.03, y: 0.083, w: 0.94, h: 0.16 },
+  regiones: { x: 0.02, y: 0.255, w: 0.96, h: 0.135 },
+};
+const phone = (shot, label, o = {}) => ({ type: 'phone', shot, label, dur: 4.2, ...o });
+
+// Videos de funciones de la app (rotan los días sin show destacado).
+const FEATURES = [
+  {
+    id: 'app-cartelera',
+    title: 'Toda la cartelera de metal en un lugar',
+    caption: '¿Te enteraste tarde de un show otra vez? 🤘 En MetalChile está toda la cartelera de metal del país, actualizada todos los días. Descárgala gratis (link en la bio).',
+    scenes: [
+      hook('¿Te enteraste *tarde* de un show otra vez?', 'Nunca más.'),
+      phone('1-cartelera', 'Todos los conciertos de metal de Chile', { from: { y: 0.1 }, to: { y: 0.2, z: 1.04 }, hl: R.primera }),
+      phone('1-cartelera', 'Filtra por *tu región*', { cont: true, from: { y: 0.2, z: 1.04 }, to: { y: 0.08, z: 1.25, x: 0 }, hl: { ...R.filtros, at: 1.2 } }),
+      cta(),
+    ],
+  },
+  {
+    id: 'app-ficha',
+    title: 'Todo del show en una pantalla',
+    caption: 'Fecha, recinto, cómo llegar, precio de las entradas y el setlist después del show. Todo en una pantalla 🎟️🤘 MetalChile, gratis en App Store y Google Play.',
+    scenes: [
+      hook('Todo lo que necesitas *antes del show*'),
+      phone('2-ficha-show', 'Fecha, hora y *cómo llegar*', { from: { y: 0.3 }, to: { y: 0.34, z: 1.04 }, hl: R.fecha }),
+      phone('2-ficha-show', 'Entradas con el *precio* a la vista', { cont: true, from: { y: 0.34, z: 1.04 }, to: { y: 0.42, z: 1.06 }, hl: { ...R.entradas, at: 1.2 } }),
+      phone('2-ficha-show', 'Y el *setlist* después del show', { cont: true, from: { y: 0.42, z: 1.06 }, to: { y: 0.55, z: 1.06 }, hl: { ...R.setlist, at: 1.2 } }),
+      cta(),
+    ],
+  },
+  {
+    id: 'app-mis-shows',
+    title: 'Guarda tus shows',
+    caption: 'Guarda los conciertos a los que vas y MetalChile te avisa la víspera y el mismo día 🔔🤘 Descárgala gratis.',
+    scenes: [
+      hook('¿A cuántos shows *vas este año*?'),
+      phone('3-mis-shows', 'Guarda los tuyos en *Mis shows*', { from: { y: 0.04 }, to: { y: 0.06, z: 1.06 }, hl: R.guardados }),
+      { type: 'notif', time: '12:00', label: 'Y te avisamos *la víspera*', title: 'Mañana: BABYMETAL 🤘', body: 'Santander Arena, 21:00. ¿Tienes tu entrada?', dur: 4.4 },
+      cta(),
+    ],
+  },
+  {
+    id: 'app-avisos',
+    title: 'Que no se te pase ningún anuncio',
+    caption: 'Cuando se anuncia un show de metal en tu región, te llega el aviso al tiro 🔔 Elige Santiago, Valparaíso, Biobío, O’Higgins… MetalChile, gratis.',
+    scenes: [
+      hook('Anunciaron a *tu banda* y te enteraste cuando ya no quedaban entradas', null, 3.2),
+      { type: 'notif', time: '19:42', label: 'Con MetalChile te llega *al tiro*', title: 'Nuevo show en Santiago 🔥', body: 'Emperor, jueves 23 de abril en el Teatro Caupolicán.', dur: 4.4 },
+      phone('4-avisos', 'Elige *tus regiones*', { from: { y: 0.04 }, to: { y: 0.08, z: 1.06 }, hl: { ...R.regiones, at: 1.2 } }),
+      cta(),
+    ],
+  },
+];
+
+function agendaReel(events, date, until, title) {
+  const list = events.filter((e) => e.date >= date && e.date <= until).slice(0, 6);
+  if (!list.length) return null;
+  const total = events.filter((e) => e.date >= date && e.date <= until).length;
+  const items = list.map((e) => {
+    const d = D(e.date);
+    return { dow: DOW[d.getUTCDay()], day: d.getUTCDate(), mon: MES[d.getUTCMonth()], title: showName(e), where: lugar(e) };
+  });
+  const lines = list.map((e) => `📅 ${fechaLarga(e)}: ${showName(e)} en ${lugar(e)}`).join('\n');
+  return {
+    title,
+    caption: `${title} 🤘\n\n${lines}\n\nToda la cartelera, con entradas y avisos, en la app MetalChile (link en la bio).`,
+    tags: list.map((e) => tag(showName(e).split(' + ')[0])),
+    scenes: [
+      { type: 'agenda', title, items, more: total > list.length ? `+${total - list.length} más en la app` : null, dur: 3 + items.length * 1.2 },
+      cta(),
+    ],
+  };
+}
+
+function posterReel(e, n) {
+  const name = showName(e);
+  const kicker = n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : `Faltan ${n} días`;
+  const rows = [['📅', fechaLarga(e)], ['📍', lugar(e)]];
+  if (precio(e)) rows.push(['🎟️', `${precio(e)}${ticketera(e) ? ` en ${ticketera(e)}` : ''}`]);
+  const caption = [
+    `${n === 0 ? `¡Hoy toca ${name}!` : n === 1 ? `Mañana toca ${name} 🔥` : `Faltan ${n} días para ${name} 🤘`}`,
+    '',
+    `📅 ${fechaLarga(e)}`,
+    `📍 ${lugar(e)}`,
+    precio(e) ? `🎟️ ${precio(e)}${ticketera(e) ? ` en ${ticketera(e)}` : ''}` : null,
+    '',
+    n <= 1 ? '¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.' : '¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).',
+  ].filter((x) => x != null).join('\n');
+  return {
+    title: `${kicker}: ${name}`,
+    caption,
+    tags: [tag(name.split(' + ')[0]), tag(e.venue?.city || 'Chile')],
+    scenes: [
+      { type: 'poster', kicker, title: name, rows, image: e.imageUrl || null, stamp: n <= 1 ? (n === 0 ? '¡Hoy!' : '¡Mañana!') : null, dur: 6.5 },
+      cta({ tagline: n <= 1 ? 'Guarda el show y te avisamos' : brand.tagline }),
+    ],
+  };
+}
+
+export async function plan({ date, days, root }) {
+  const events = (await loadEvents(root))
+    .filter((e) => e.status !== 'cancelled' && e.date)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+  const jobs = [];
+  let feature = Math.floor(D(date).getTime() / 864e5);
+  const used = new Set();
+  for (let i = 0; i < days; i++) {
+    const day = addDays(date, i);
+    const dow = D(day).getUTCDay();
+    let r = null;
+    let id;
+    if (dow === 1) {
+      r = agendaReel(events, day, addDays(day, 6), 'Esta semana en Chile') || agendaReel(events, day, addDays(day, 45), 'Lo que viene');
+      id = 'agenda';
+    }
+    if (!r) {
+      for (const n of [0, 1, 3, 7, 14, 30]) {
+        const e = events
+          .filter((x) => diffDays(day, x.date) === n && !used.has(`${x.id}:${n}`))
+          .sort((a, b) => (b.metal?.score ?? 0) - (a.metal?.score ?? 0))[0];
+        if (e) {
+          used.add(`${e.id}:${n}`);
+          r = posterReel(e, n);
+          id = `show-${e.id.replace(/^\d{4}-\d\d-\d\d_/, '')}-${n}d`;
+          break;
+        }
+      }
+    }
+    if (!r) {
+      const f = FEATURES[feature++ % FEATURES.length];
+      r = { ...f, tags: [] };
+      id = f.id;
+    }
+    const hashtags = [...new Set([...(r.tags || []), '#metalchile', '#metal', '#conciertoschile', '#metalhead', '#heavymetal'])].slice(0, 6).join(' ');
+    jobs.push({ date: day, id, title: r.title, caption: `${r.caption}\n\n${hashtags}`, reel: { scenes: r.scenes } });
+  }
+  return jobs;
+}

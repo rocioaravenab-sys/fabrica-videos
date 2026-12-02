@@ -1,0 +1,166 @@
+// Genera los videos de una app: pide el plan a apps/<app>/app.mjs, abre player.html en Chrome
+// sin ventana, avanza cuadro a cuadro y pasa cada cuadro a ffmpeg.
+//
+//   node engine/render.mjs metalchile                      → videos de hoy
+//   node engine/render.mjs metalchile --date 2026-12-02 --days 7
+//   node engine/render.mjs metalchile --only agenda --still 3   → un cuadro suelto (PNG) para revisar
+//   node engine/render.mjs metalchile --sheet                    → hoja de contacto por video (JPG)
+//
+// Deja en out/<app>/: <fecha>-<id>.mp4, <fecha>-<id>.json (texto de la publicación) y una portada .jpg.
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import puppeteer from 'puppeteer-core';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const FPS = 30;
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const CHROMES = [
+  process.env.CHROME,
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].filter(Boolean);
+
+const args = process.argv.slice(2);
+const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+const app = args[0];
+if (!app || app.startsWith('--')) throw new Error('Uso: node engine/render.mjs <app> [--date AAAA-MM-DD] [--days N] [--only id]');
+const today = opt('--date') || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
+const days = Number(opt('--days') || 1);
+const only = opt('--only');
+const stillAt = opt('--still') != null ? Number(opt('--still')) : null;
+const sheet = args.includes('--sheet');
+
+const mod = await import(pathToFileURL(join(ROOT, 'apps', app, 'app.mjs')).href);
+const brand = { app, ...mod.brand, icon: `/apps/${app}/assets/icon.png`, shots: `/apps/${app}/shots` };
+let jobs = await mod.plan({ date: today, days, root: join(ROOT, 'apps', app) });
+if (only) jobs = jobs.filter((j) => j.id.includes(only));
+if (!jobs.length) {
+  console.log('No hay videos que generar.');
+  process.exit(0);
+}
+
+// Imágenes remotas (afiches de conciertos, etc.): se bajan a cache/ para que el video no dependa de la red.
+const cacheDir = join(ROOT, 'cache');
+mkdirSync(cacheDir, { recursive: true });
+async function localize(url) {
+  const file = join(cacheDir, createHash('sha1').update(url).digest('hex').slice(0, 16) + '.img');
+  if (!existsSync(file)) {
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (fabrica-videos)' }, signal: AbortSignal.timeout(15000) });
+      if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image/')) throw new Error(String(res.status));
+      writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+    } catch (e) {
+      console.warn(`  No pude bajar la imagen ${url} (${e.message}); va sin foto.`);
+      return null;
+    }
+  }
+  return `/cache/${file.split('/').pop()}`;
+}
+async function localizeDeep(x) {
+  if (Array.isArray(x)) return Promise.all(x.map(localizeDeep));
+  if (x && typeof x === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(x)) out[k] = k === 'image' && typeof v === 'string' && /^https?:/.test(v) ? await localize(v) : await localizeDeep(v);
+    return out;
+  }
+  return x;
+}
+
+const server = createServer((req, res) => {
+  const file = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  if (!file.startsWith(ROOT) || !existsSync(file) || !statSync(file).isFile()) {
+    res.writeHead(404).end();
+    return;
+  }
+  const type = file.endsWith('.img') ? 'image/jpeg' : MIME[extname(file)] || 'application/octet-stream';
+  res.writeHead(200, { 'Content-Type': type });
+  createReadStream(file).pipe(res);
+});
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const base = `http://127.0.0.1:${server.address().port}/engine/player.html`;
+
+const browser = await puppeteer.launch({
+  executablePath: CHROMES.find((p) => existsSync(p)),
+  headless: true,
+  args: ['--no-sandbox', '--hide-scrollbars', '--force-color-profile=srgb', '--font-render-hinting=none'],
+  defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
+});
+
+const outDir = join(ROOT, 'out', app);
+mkdirSync(outDir, { recursive: true });
+
+for (const job of jobs) {
+  const name = `${job.date}-${job.id}`;
+  const reel = await localizeDeep(job.reel);
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, id: job.id, caption: job.caption, title: job.title, reel, brand }, null, 2));
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.error('Error en la página:', e.message));
+  await page.goto(base, { waitUntil: 'load' });
+  const duration = await page.evaluate((r, b) => window.load(r, b), reel, brand);
+
+  if (stillAt != null) {
+    await page.evaluate((t) => window.seek(t), stillAt);
+    const file = join(outDir, `${name}-${String(stillAt).replace('.', '_')}s.png`);
+    writeFileSync(file, await page.screenshot({ type: 'png' }));
+    console.log(file);
+    await page.close();
+    continue;
+  }
+
+  // Portada: el primer cuadro (la frase gancho ya está visible).
+  await page.evaluate(() => window.seek(0.5));
+  writeFileSync(join(outDir, `${name}.jpg`), await page.screenshot({ type: 'jpeg', quality: 88 }));
+
+  if (sheet) {
+    const file = join(outDir, 'hojas', `${name}.jpg`);
+    mkdirSync(dirname(file), { recursive: true });
+    const tile = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', 'pipe:0', '-vf', `scale=270:-1,tile=${reel.scenes.length}x1`, '-frames:v', '1', '-q:v', '3', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const closed = new Promise((ok) => tile.on('close', ok));
+    let at = 0;
+    for (const scene of reel.scenes) {
+      at += scene.dur;
+      await page.evaluate((t) => window.seek(t), at - 0.35);
+      tile.stdin.write(await page.screenshot({ type: 'jpeg', quality: 85 }));
+    }
+    tile.stdin.end();
+    await closed;
+    console.log(file);
+    await page.close();
+    continue;
+  }
+
+  const file = join(outDir, `${name}.mp4`);
+  const ffmpeg = spawn(
+    'ffmpeg',
+    [
+      '-loglevel', 'error', '-y',
+      '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', 'pipe:0',
+      // Pista en silencio: algunas redes rechazan videos sin audio.
+      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+      '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', file,
+    ],
+    { stdio: ['pipe', 'inherit', 'inherit'] },
+  );
+  const done = new Promise((ok, fail) => ffmpeg.on('close', (code) => (code === 0 ? ok() : fail(new Error(`ffmpeg salió con ${code}`)))));
+  const frames = Math.round(duration * FPS);
+  const t0 = Date.now();
+  for (let f = 0; f < frames; f++) {
+    await page.evaluate((t) => window.seek(t), f / FPS);
+    const shot = await page.screenshot({ type: 'jpeg', quality: 92, optimizeForSpeed: true });
+    if (!ffmpeg.stdin.write(shot)) await new Promise((ok) => ffmpeg.stdin.once('drain', ok));
+  }
+  ffmpeg.stdin.end();
+  await done;
+  await page.close();
+  console.log(`${name}: ${duration.toFixed(1)} s, ${frames} cuadros en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+
+await browser.close();
+server.close();
