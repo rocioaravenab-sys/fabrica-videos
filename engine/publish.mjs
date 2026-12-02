@@ -62,9 +62,14 @@ async function findSong(user, token, artist) {
   }) || null;
 }
 
-// Sube el video a un servicio gratuito que lo borra solo y devuelve el enlace directo. Prueba varios por si uno falla.
+// Sube el video a un servicio gratuito que lo borra solo (uguu.se: 3 horas; Litterbox: 1 hora) y devuelve el enlace directo. Prueba varios por si uno falla.
 const HOSTS = {
-  async litterbox(blob, name) {
+  async uguu(blob, name) {
+    const f = new FormData();
+    f.set('files[]', blob, name);
+    const r = await json(await fetch('https://uguu.se/upload', { method: 'POST', body: f }));
+    return r.files[0].url;
+  },  async litterbox(blob, name) {
     const f = new FormData();
     f.set('reqtype', 'fileupload');
     f.set('time', '1h');
@@ -73,45 +78,7 @@ const HOSTS = {
     const t = (await r.text()).trim();
     if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
     return t;
-  },
-  async tmpfiles(blob, name) {
-    const f = new FormData();
-    f.set('file', blob, name);
-    const r = await json(await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: f }));
-    return r.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
-  },
-  async catbox(blob, name) {
-    const f = new FormData();
-    f.set('reqtype', 'fileupload');
-    f.set('fileToUpload', blob, name);
-    const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: f });
-    const t = (await r.text()).trim();
-    if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
-    return t;
-  },
-  async bashupload(blob, name) {
-    const r = await fetch(`https://bashupload.com/${name}`, { method: 'PUT', body: blob });
-    const t = await r.text();
-    const m = /https?:\/\/bashupload\.com\/\S+/.exec(t);
-    if (!r.ok || !m) throw new Error(`${r.status} ${t.slice(0, 80)}`);
-    return m[0].replace('http://', 'https://') + '?download=1';
-  },
-  async x0(blob, name) {
-    const f = new FormData();
-    f.set('file', blob, name);
-    f.set('expires', '1');
-    const r = await fetch('https://0x0.st', { method: 'POST', body: f, headers: { 'user-agent': 'fabrica-videos/1.0' } });
-    const t = (await r.text()).trim();
-    if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
-    return t;
-  },
-  async uguu(blob, name) {
-    const f = new FormData();
-    f.set('files[]', blob, name);
-    const r = await json(await fetch('https://uguu.se/upload', { method: 'POST', body: f }));
-    return r.files[0].url;
-  },
-};
+  },};
 async function tempUrl(file) {
   const blob = new Blob([readFileSync(file)], { type: file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' });
   const errs = [];
