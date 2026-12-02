@@ -185,7 +185,8 @@ async function instagram(file, meta) {
     q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100 }));
     console.log(`  Instagram: música "${song.title}" de ${song.display_artist}`);
   } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va sin música.`);
-  // Con música, Instagram solo la aplica si el video llega por un enlace público (subida directa la ignora).
+  // Con música, Instagram solo la aplica si el video llega por un enlace público (con subida directa la ignoró;
+  // comprobado el 2026-12-02: el Reel de Decessus por enlace sí sonó).
   // IG_VIA_URL=1: se deja el video 1 hora en Litterbox (gratis, se borra solo) y se publica desde ese enlace.
   const viaUrl = song && process.env.IG_VIA_URL === '1';
   if (viaUrl) {
@@ -212,13 +213,6 @@ async function instagram(file, meta) {
   try {
     link = ' ' + (await json(await fetch(`${GRAPH}/${pub.id}?fields=permalink&access_token=${token}`))).permalink;
   } catch {}
-  // Instagram omite media_url en los videos con música de su biblioteca: así se comprueba que quedó puesta.
-  if (song) {
-    try {
-      const m = await json(await fetch(`${GRAPH}/${pub.id}?fields=media_url&access_token=${token}`));
-      console.log(m.media_url ? '  Instagram: OJO, la música NO quedó puesta en el Reel.' : '  Instagram: música puesta en el Reel.');
-    } catch {}
-  }
   return `publicado (${pub.id})${link}`;
 }
 
@@ -291,11 +285,6 @@ if (args.includes('--check')) {
         const q = new URLSearchParams({ audio_type: 'music', search_query: term, user_id: user, access_token: token });
         const r = await json(await fetch(`https://graph.facebook.com/v26.0/ig_audio?${q}`));
         for (const a of r.audio || []) console.log(`  [${term}] ${a.audio_id} | ${a.display_artist} - ${a.title} | ${Math.round(a.duration_in_ms / 1000)} s | ${a.on_platform_audio_preview_link || 'sin vista previa'}`);
-      }
-      // --media <id>: ¿tiene música de la biblioteca? (Instagram omite media_url si la tiene)
-      if (opt('--media')) {
-        const m = await json(await fetch(`${graphFor(token)}/${opt('--media')}?fields=media_type,media_product_type,permalink,media_url&access_token=${token}`));
-        console.log(`  Media ${opt('--media')}: ${m.permalink} | ${m.media_url ? 'SIN música de biblioteca' : 'con música de biblioteca'}`);
       }
       if (args.includes('--probar-enlace')) {
         for (const [name, up] of Object.entries(HOSTS)) {
