@@ -182,44 +182,56 @@ function posterReel(e, n) {
   };
 }
 
+// Conciertos "masivos": recintos grandes o festivales. Se publican todos los días desde una semana antes.
+const MASIVOS = /movistar arena|santander arena|arena monticello|caupolic[aá]n|estadio|parque o.?higgins|club h[ií]pico|hip[oó]dromo|espacio riesco|vel[oó]dromo|medialuna|bicentenario/i;
+export const esMasivo = (e) => !!e.isFestival || MASIVOS.test(e.venue?.name || '');
+
+// Publicaciones por día (Rocio pidió 2 el 2026-12-02): 1 = 12:00, 2 = 19:00 hora de Chile.
+export const SLOTS = 2;
+
 export async function plan({ date, days, root }) {
   const events = (await loadEvents(root))
     .filter((e) => e.status !== 'cancelled' && e.date)
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
   const jobs = [];
-  let feature = Math.floor(D(date).getTime() / 864e5);
-  const used = new Set();
+  let feature = Math.floor(D(date).getTime() / 864e5) * SLOTS;
+  const score = (e) => (e.metal?.score ?? 0) + (esMasivo(e) ? 10 : 0);
   for (let i = 0; i < days; i++) {
     const day = addDays(date, i);
     const dow = D(day).getUTCDay();
-    let r = null;
-    let id;
-    if (dow === 1) {
-      r = agendaReel(events, day, addDays(day, 6), 'Esta semana en Chile') || agendaReel(events, day, addDays(day, 45), 'Lo que viene');
-      id = 'agenda';
-    }
-    if (!r) {
-      for (const n of [0, 1, 3, 7, 14, 30]) {
-        const e = events
-          .filter((x) => diffDays(day, x.date) === n && !used.has(`${x.id}:${n}`))
-          .sort((a, b) => (b.metal?.score ?? 0) - (a.metal?.score ?? 0))[0];
-        if (e) {
-          used.add(`${e.id}:${n}`);
-          r = posterReel(e, n);
-          id = `show-${e.id.replace(/^\d{4}-\d\d-\d\d_/, '')}-${n}d`;
-          break;
-        }
+    // Candidatos del día, de más a menos importante.
+    const cands = [];
+    const shows = events.map((e) => ({ e, n: diffDays(day, e.date) })).filter(({ n }) => n >= 0 && n <= 30);
+    const pick = (list, prio) => list.sort((a, b) => score(b.e) - score(a.e)).forEach(({ e, n }) => cands.push({ prio, e, n }));
+    pick(shows.filter(({ e, n }) => n === 0), 0); // hoy
+    pick(shows.filter(({ e, n }) => esMasivo(e) && n >= 1 && n <= 7), 1); // masivos: cuenta regresiva diaria de 7 días
+    if (dow === 1) cands.push({ prio: 2, agenda: true });
+    pick(shows.filter(({ e, n }) => [1, 3, 7, 14, 30].includes(n) && !(esMasivo(e) && n <= 7)), 3);
+    cands.sort((a, b) => a.prio - b.prio);
+    const chosen = [];
+    const seen = new Set();
+    for (const c of cands) {
+      if (chosen.length >= SLOTS) break;
+      if (c.agenda) {
+        const r = agendaReel(events, day, addDays(day, 6), 'Esta semana en Chile') || agendaReel(events, day, addDays(day, 45), 'Lo que viene');
+        if (r) chosen.push({ r, id: 'agenda' });
+        continue;
       }
+      if (seen.has(c.e.id)) continue;
+      seen.add(c.e.id);
+      chosen.push({ r: posterReel(c.e, c.n), id: `show-${c.e.id.replace(/^\d{4}-\d\d-\d\d_/, '')}-${c.n}d` });
     }
-    if (!r) {
+    while (chosen.length < SLOTS) {
       const f = FEATURES[feature++ % FEATURES.length];
-      const next = events.filter((x) => x.date >= day && diffDays(day, x.date) <= 60).sort((a, b) => (b.metal?.score ?? 0) - (a.metal?.score ?? 0))[0];
-      r = { ...f, tags: [], artist: next ? showName(next).split(' + ')[0] : null };
-      id = f.id;
+      if (chosen.some((c) => c.id === f.id)) continue;
+      const next = events.filter((x) => x.date >= day && diffDays(day, x.date) <= 60).sort((a, b) => score(b) - score(a))[0];
+      chosen.push({ r: { ...f, tags: [], artist: next ? showName(next).split(' + ')[0] : null }, id: f.id });
     }
-    const hashtags = [...new Set([...(r.tags || []), '#metalchile', '#metal', '#conciertoschile', '#metalhead', '#heavymetal'])].slice(0, 6).join(' ');
-    // artist: banda cuya canción más conocida se le pone al Reel desde la biblioteca de música de Instagram.
-    jobs.push({ date: day, id, artist: r.artist || null, title: r.title, caption: `${r.caption}\n\n${hashtags}`, reel: { scenes: r.scenes } });
+    chosen.forEach(({ r, id }, k) => {
+      const hashtags = [...new Set([...(r.tags || []), '#metalchile', '#metal', '#conciertoschile', '#metalhead', '#heavymetal'])].slice(0, 6).join(' ');
+      // artist: banda cuya canción se busca en la biblioteca de música de Instagram.
+      jobs.push({ date: day, slot: k + 1, id, artist: r.artist || null, title: r.title, caption: `${r.caption}\n\n${hashtags}`, reel: { scenes: r.scenes } });
+    });
   }
   return jobs;
 }

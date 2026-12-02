@@ -35,11 +35,13 @@ const days = Number(opt('--days') || 1);
 const only = opt('--only');
 const stillAt = opt('--still') != null ? Number(opt('--still')) : null;
 const sheet = args.includes('--sheet');
+const slot = opt('--slot'); // solo los videos de ese turno del día (1 = 12:00, 2 = 19:00)
 
 const mod = await import(pathToFileURL(join(ROOT, 'apps', app, 'app.mjs')).href);
 const brand = { app, ...mod.brand, icon: `/apps/${app}/assets/icon.png`, shots: `/apps/${app}/shots` };
 let jobs = await mod.plan({ date: today, days, root: join(ROOT, 'apps', app) });
 if (only) jobs = jobs.filter((j) => j.id.includes(only));
+if (slot) jobs = jobs.filter((j) => String(j.slot || 1) === slot);
 if (!jobs.length) {
   console.log('No hay videos que generar.');
   process.exit(0);
@@ -108,7 +110,7 @@ mkdirSync(outDir, { recursive: true });
 for (const job of jobs) {
   const name = `${job.date}-${job.id}`;
   const reel = await localizeDeep(job.reel);
-  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, slot: job.slot || 1, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('Error en la página:', e.message));
   await page.goto(base, { waitUntil: 'load' });

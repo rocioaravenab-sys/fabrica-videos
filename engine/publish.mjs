@@ -22,6 +22,7 @@ const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const app = args[0];
 const date = opt('--date') || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
 const dry = args.includes('--dry-run');
+const slot = opt('--slot'); // solo el turno indicado (1 = 12:00, 2 = 19:00); sin esto, todos los del día
 const KEY = app.toUpperCase().replace(/[^A-Z0-9]/g, '_');
 const env = (n) => process.env[`${n.replace('<APP>', KEY)}`];
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -103,7 +104,11 @@ async function instagram(file, meta) {
     await sleep(10000);
   }
   const pub = await json(await fetch(`${GRAPH}/${user}/media_publish?creation_id=${box.id}&access_token=${token}`, { method: 'POST' }));
-  return `publicado (${pub.id})`;
+  let link = '';
+  try {
+    link = ' ' + (await json(await fetch(`${GRAPH}/${pub.id}?fields=permalink&access_token=${token}`))).permalink;
+  } catch {}
+  return `publicado (${pub.id})${link}`;
 }
 
 // TikTok: subida del archivo en un solo trozo (los videos pesan pocos MB).
@@ -202,6 +207,7 @@ let failed = false;
 for (const v of videos) {
   const name = v.replace(/\.mp4$/, '');
   const meta = JSON.parse(readFileSync(join(outDir, `${name}.json`), 'utf8'));
+  if (slot && String(meta.slot || 1) !== slot) continue;
   if (!ap.auto && !ap.aprobados.includes(name)) {
     console.log(`${name}: no está aprobado todavía; no se publica.`);
     continue;
