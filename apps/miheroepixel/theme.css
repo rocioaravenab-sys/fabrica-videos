@@ -12,3 +12,5 @@
 .cta .name { font-size: 104px; }
 .cta .badges { display: none; }
 .brandbar img { image-rendering: pixelated; }
+/* Precio de lanzamiento visible en todas las escenas, junto al nombre. */
+.brandbar span::after { content: " · $14.990"; color: var(--em-dark); }

@@ -156,9 +156,9 @@ const TAGS = '#regalopersonalizado #regalodenavidad #pixelart #videojuego #regal
 function urgency(day) {
   const left = Math.round((D(CIERRE) - D(day)) / 864e5);
   if (left < 0) return null;
-  if (left === 0) return { pill: '¡Hoy es el *último día* para pedir!', line: '⏰ Hoy es el último día para pedirlo para Navidad.' };
-  if (left === 1) return { pill: 'Queda *1 día* para pedir para Navidad', line: '⏰ Queda 1 día para pedirlo para Navidad (hasta el 15 de diciembre).' };
-  return { pill: `Pide hasta el *15 de diciembre*`, line: `⏰ Para Navidad se pide hasta el 15 de diciembre (quedan ${left} días).` };
+  if (left === 0) return { pill: `*${PRECIO}* · ¡hoy es el último día!`, line: '⏰ Hoy es el último día para pedirlo para Navidad.' };
+  if (left === 1) return { pill: `*${PRECIO}* · queda 1 día para pedir`, line: '⏰ Queda 1 día para pedirlo para Navidad (hasta el 15 de diciembre).' };
+  return { pill: `*${PRECIO}* · pide hasta el 15 de diciembre`, line: `⏰ Para Navidad se pide hasta el 15 de diciembre (quedan ${left} días).` };
 }
 
 export async function plan({ date, days }) {
@@ -174,7 +174,7 @@ export async function plan({ date, days }) {
       id: r.id,
       title: r.title,
       music: MUSIC[r.music],
-      caption: `${r.text}\n\n${u ? `${u.line}\n` : ''}👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n${TAGS}`,
+      caption: `${r.text}\n\n💰 Precio de lanzamiento ${PRECIO}: pagas la mitad al pedir y el resto cuando esté listo.\n${u ? `${u.line}\n` : ''}👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n${TAGS}`,
       reel: { scenes: [...r.scenes, { type: 'cta', dur: 3.6, pill: u?.pill || `Precio de lanzamiento *${PRECIO}*` }] },
     });
   }
