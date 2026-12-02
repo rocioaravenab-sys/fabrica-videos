@@ -26,7 +26,8 @@ export const brand = {
     ['2239669959441483', 'Austin Woodward, Zack Ledbetter - Doom Over Sarnath'],
     ['888166387285417', 'The Sonic Hijackers - Thunder Train'],
   ],
-  music: ['music/riff-pesado.m4a'], // Rocio eligió el pesado (2026-12-02); los otros quedan en music/ por si acaso
+  // Sin música propia (regla de Rocio, 2026-12-02): el video va en silencio y la música se pone al publicar.
+  music: [], // Rocio eligió el pesado (2026-12-02); los otros quedan en music/ por si acaso
   fonts: ['400 40px Anton', '400 40px Inter', '700 40px Inter'],
 };
 

@@ -12,6 +12,8 @@ Acordadas con Rocio el 2 de diciembre de 2026. El código que las aplica está e
    4. Cuenta regresiva del resto a 1, 3, 7, 14 y 30 días.
    5. Si sobra un turno, un video que muestra la app.
    Un mismo concierto aparece una sola vez por día. Entre conciertos de igual prioridad gana el más metalero.
-3. **Música**: en Instagram, un tema de metal de la biblioteca libre de Instagram (`brand.igMusic`, rotando); el
-   video trae además el riff "pesado" propio, que queda casi mudo en Instagram y es el que se oye en TikTok.
+3. **Música**: el video va **sin música** (pista en silencio). La música se agrega **al publicar**: en Instagram,
+   un tema de metal de la biblioteca libre de Instagram (`brand.igMusic`, rotando) vía `audio_configuration`;
+   en TikTok (modo bandeja) se elige en la app antes de publicar. Las canciones de las bandas reales no están
+   disponibles por la API.
 4. **Aprobación**: mientras `auto` sea `false` en `aprobacion.json`, solo se publica lo aprobado por Rocio.

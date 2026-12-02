@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Los tokens de "inicio de sesión con Instagram" (empiezan con IG) van a graph.instagram.com; los de Facebook, a graph.facebook.com.
-const graphFor = (token) => (token.startsWith('IG') ? 'https://graph.instagram.com/v23.0' : 'https://graph.facebook.com/v23.0');
+const graphFor = (token) => (token.startsWith('IG') ? 'https://graph.instagram.com/v26.0' : 'https://graph.facebook.com/v26.0');
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const app = args[0];
@@ -54,7 +54,7 @@ const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/
 async function findSong(user, token, artist) {
   if (!artist || token.startsWith('IG')) return null;
   const q = new URLSearchParams({ audio_type: 'music', search_query: artist, user_id: user, access_token: token });
-  const r = await json(await fetch(`https://graph.facebook.com/v23.0/ig_audio?${q}`));
+  const r = await json(await fetch(`https://graph.facebook.com/v26.0/ig_audio?${q}`));
   const want = norm(artist);
   return (r.audio || []).find((a) => {
     const got = norm(a.display_artist);
@@ -85,8 +85,8 @@ async function instagram(file, meta) {
     song = { audio_id, title: label, display_artist: 'biblioteca de Instagram' };
   }
   if (song) {
-    // La pista del video (el riff) queda casi muda (1 es el mínimo que acepta la API); suena la canción.
-    q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100, video_volume: 1 }));
+    // El video va sin música propia (regla de Rocio); la canción se agrega al publicar.
+    q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100 }));
     console.log(`  Instagram: música "${song.title}" de ${song.display_artist}`);
   } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va con el riff.`);
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
@@ -108,6 +108,13 @@ async function instagram(file, meta) {
   try {
     link = ' ' + (await json(await fetch(`${GRAPH}/${pub.id}?fields=permalink&access_token=${token}`))).permalink;
   } catch {}
+  // Instagram omite media_url en los videos con música de su biblioteca: así se comprueba que quedó puesta.
+  if (song) {
+    try {
+      const m = await json(await fetch(`${GRAPH}/${pub.id}?fields=media_url&access_token=${token}`));
+      console.log(m.media_url ? '  Instagram: OJO, la música NO quedó puesta en el Reel.' : '  Instagram: música puesta en el Reel.');
+    } catch {}
+  }
   return `publicado (${pub.id})${link}`;
 }
 
@@ -178,8 +185,13 @@ if (args.includes('--check')) {
       // --buscar "metal,hard rock": lista temas de la biblioteca de Instagram para elegir a mano.
       for (const term of (opt('--buscar') || '').split(',').map((x) => x.trim()).filter(Boolean)) {
         const q = new URLSearchParams({ audio_type: 'music', search_query: term, user_id: user, access_token: token });
-        const r = await json(await fetch(`https://graph.facebook.com/v23.0/ig_audio?${q}`));
+        const r = await json(await fetch(`https://graph.facebook.com/v26.0/ig_audio?${q}`));
         for (const a of r.audio || []) console.log(`  [${term}] ${a.audio_id} | ${a.display_artist} - ${a.title} | ${Math.round(a.duration_in_ms / 1000)} s | ${a.on_platform_audio_preview_link || 'sin vista previa'}`);
+      }
+      // --media <id>: ¿tiene música de la biblioteca? (Instagram omite media_url si la tiene)
+      if (opt('--media')) {
+        const m = await json(await fetch(`${graphFor(token)}/${opt('--media')}?fields=media_type,media_product_type,permalink,media_url&access_token=${token}`));
+        console.log(`  Media ${opt('--media')}: ${m.permalink} | ${m.media_url ? 'SIN música de biblioteca' : 'con música de biblioteca'}`);
       }
       for (const artist of ['BABYMETAL']) {
         try {
