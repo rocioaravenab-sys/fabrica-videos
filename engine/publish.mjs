@@ -80,6 +80,22 @@ const HOSTS = {
     const r = await json(await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: f }));
     return r.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
   },
+  async catbox(blob, name) {
+    const f = new FormData();
+    f.set('reqtype', 'fileupload');
+    f.set('fileToUpload', blob, name);
+    const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: f });
+    const t = (await r.text()).trim();
+    if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
+    return t;
+  },
+  async bashupload(blob, name) {
+    const r = await fetch(`https://bashupload.com/${name}`, { method: 'PUT', body: blob });
+    const t = await r.text();
+    const m = /https?:\/\/bashupload\.com\/\S+/.exec(t);
+    if (!r.ok || !m) throw new Error(`${r.status} ${t.slice(0, 80)}`);
+    return m[0].replace('http://', 'https://') + '?download=1';
+  },
   async x0(blob, name) {
     const f = new FormData();
     f.set('file', blob, name);
