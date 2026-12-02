@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap');
+:root {
+  --font: "Pixelify Sans", "Courier New", monospace; --font-display: "Pixelify Sans", "Courier New", monospace;
+  --display-weight: 700; --display-track: 0px;
+  --dark-bg: radial-gradient(1100px 900px at 80% 8%, rgba(226,72,61,.38) 0%, rgba(226,72,61,0) 60%), linear-gradient(170deg, #1e2648 0%, #141a33 65%);
+  --light-bg: #1e2648;
+  --on-dark: #f3efe2; --on-dark-soft: #aab1d6; --on-light: #f3efe2; --on-light-soft: #aab1d6;
+  --accent: #e2483d; --accent-ink: #fff; --em-dark: #f6c945; --em-light: #f6c945;
+  --ring-dark: rgba(246,201,69,.08); --ring-light: rgba(246,201,69,.08);
+}
+.cta .icon { image-rendering: pixelated; border-radius: 40px; }
+.cta .name { font-size: 104px; }
+.cta .badges { display: none; }
+.brandbar img { image-rendering: pixelated; }
