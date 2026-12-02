@@ -1,0 +1,26 @@
+# Baja una copia de miheroepixel.cl (la página y el juego de ejemplo) a apps/miheroepixel/sitio/
+# para grabar los videos sin depender de la red. Corre al empujar este archivo a una rama claude/.
+name: Traer sitio miheroepixel
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/traer-sitio.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p apps/miheroepixel/sitio
+          cd apps/miheroepixel/sitio
+          curl -sfL -A 'Mozilla/5.0 (fabrica-videos)' -o index.html https://miheroepixel.cl/
+          curl -sfL -A 'Mozilla/5.0 (fabrica-videos)' -o ejemplo.html https://miheroepixel.cl/ejemplo.html
+          ls -la
+          git add .
+          git -c user.name="fabrica-videos" -c user.email="actions@users.noreply.github.com" commit -qm "Copia de miheroepixel.cl" && git push -q || echo "sin cambios"
