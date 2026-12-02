@@ -7,6 +7,9 @@ on:
       app:
         description: "App"
         default: metalchile
+      buscar:
+        description: "Opcional: buscar música en la biblioteca de Instagram (términos separados por coma)"
+        required: false
 
 jobs:
   probar:
@@ -30,4 +33,4 @@ jobs:
           IG_FRANCO_USER_ID: ${{ secrets.IG_FRANCO_USER_ID }}
           IG_FRANCO_TOKEN: ${{ secrets.IG_FRANCO_TOKEN }}
           TIKTOK_FRANCO_TOKEN: ${{ secrets.TIKTOK_FRANCO_TOKEN }}
-        run: node engine/publish.mjs ${{ inputs.app }} --check
+        run: node engine/publish.mjs ${{ inputs.app }} --check --buscar "${{ inputs.buscar }}"

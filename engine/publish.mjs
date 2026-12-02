@@ -162,7 +162,13 @@ if (args.includes('--check')) {
     try {
       const me = await json(await fetch(`${graphFor(token)}/${user}?fields=username&access_token=${token}`));
       console.log(`Instagram: token válido para @${me.username}`);
-      for (const artist of ['BABYMETAL', 'Metallica', 'Saratoga']) {
+      // --buscar "metal,hard rock": lista temas de la biblioteca de Instagram para elegir a mano.
+      for (const term of (opt('--buscar') || '').split(',').map((x) => x.trim()).filter(Boolean)) {
+        const q = new URLSearchParams({ audio_type: 'music', search_query: term, user_id: user, access_token: token });
+        const r = await json(await fetch(`https://graph.facebook.com/v23.0/ig_audio?${q}`));
+        for (const a of r.audio || []) console.log(`  [${term}] ${a.audio_id} | ${a.display_artist} - ${a.title} | ${Math.round(a.duration_in_ms / 1000)} s | ${a.on_platform_audio_preview_link || 'sin vista previa'}`);
+      }
+      for (const artist of ['BABYMETAL']) {
         try {
           const song = await findSong(user, token, artist);
           console.log(`  Música de ${artist}: ${song ? `"${song.title}" de ${song.display_artist}` : 'sin resultados'}`);
