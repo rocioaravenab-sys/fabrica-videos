@@ -212,6 +212,10 @@ if (args.includes('--check')) {
         const m = await json(await fetch(`${graphFor(token)}/${opt('--media')}?fields=media_type,media_product_type,permalink,media_url&access_token=${token}`));
         console.log(`  Media ${opt('--media')}: ${m.permalink} | ${m.media_url ? 'SIN música de biblioteca' : 'con música de biblioteca'}`);
       }
+      if (args.includes('--probar-enlace')) {
+        const url = await tempUrl(join(ROOT, 'apps/metalchile/assets/icon.png'));
+        console.log(`  Enlace temporal: ${url} → ${(await fetch(url, { method: 'HEAD' })).status}`);
+      }
       for (const artist of ['BABYMETAL']) {
         try {
           const song = await findSong(user, token, artist);
