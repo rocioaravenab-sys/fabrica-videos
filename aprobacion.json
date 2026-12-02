@@ -1,3 +1,10 @@
 {
-  "metalchile": { "auto": false, "aprobados": [] }
+  "metalchile": {
+    "auto": false,
+    "aprobados": []
+  },
+  "midosis": {
+    "auto": false,
+    "aprobados": []
+  }
 }

@@ -44,7 +44,7 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
 .answer { margin: 34px auto 0; max-width: 880px; padding: 30px 38px; border-radius: 36px; background: var(--ok-100); color: var(--on-light); font-weight: 600; font-size: 48px; line-height: 1.22; letter-spacing: -.6px; }
 .phone { position: absolute; left: 150px; width: 780px; height: 1700px; border-radius: 96px; background: var(--phone); padding: 16px; box-shadow: 0 40px 90px rgba(0,0,0,.4), 0 0 0 2px rgba(255,255,255,.1) inset; }
 .screen { position: relative; width: 748px; height: 1668px; border-radius: 80px; overflow: hidden; background: #000; }
-.screen img, .hl { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.screen img, .mask, .hl { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .hl { border: 7px solid var(--accent); border-radius: 30px; box-shadow: 0 0 0 4000px rgba(0,0,0,.45); }
 
 .list { position: absolute; left: 100px; right: 100px; top: 380px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
@@ -73,3 +73,5 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
 .cta .badge b { font-size: 46px; font-weight: 700; letter-spacing: -.5px; }
 .cta .url { margin-top: 34px; font-weight: 600; font-size: 44px; color: var(--on-dark-soft); }
 .cta .legal { margin-top: 40px; max-width: 800px; font-weight: 500; font-size: 30px; line-height: 1.3; color: rgba(255,255,255,.62); }
+.actions { display: flex; gap: 20px; margin-top: 30px; }
+.actions div { flex: 1; text-align: center; padding: 22px 10px; border-radius: 28px; background: var(--accent-soft, #eee); color: var(--em-light); font-weight: 700; font-size: 38px; }

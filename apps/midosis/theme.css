@@ -1,0 +1,21 @@
+@font-face { font-family: Jakarta; font-weight: 400; src: url('fonts/PlusJakartaSans_400Regular.ttf'); }
+@font-face { font-family: Jakarta; font-weight: 500; src: url('fonts/PlusJakartaSans_500Medium.ttf'); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url('fonts/PlusJakartaSans_600SemiBold.ttf'); }
+@font-face { font-family: Jakarta; font-weight: 700; src: url('fonts/PlusJakartaSans_700Bold.ttf'); }
+@font-face { font-family: Jakarta; font-weight: 800; src: url('fonts/PlusJakartaSans_800ExtraBold.ttf'); }
+:root {
+  --font: Jakarta, sans-serif; --font-display: Jakarta, sans-serif;
+  --display-weight: 800; --display-track: -2.5px;
+  --dark-bg: radial-gradient(1200px 900px at 78% 12%, #7A4BC4 0%, rgba(122,75,196,0) 60%), linear-gradient(165deg, #5B2A9E 0%, #3B1C73 55%, #2A1747 100%);
+  --light-bg: radial-gradient(1000px 800px at 85% 100%, #E4D8F6 0%, rgba(228,216,246,0) 62%), #F7F4FC;
+  --on-dark: #fff; --on-dark-soft: rgba(255,255,255,.86); --on-light: #2A1747; --on-light-soft: #6B6480;
+  --accent: #5B2A9E; --accent-ink: #fff; --accent-soft: #EDE6F7; --em-dark: #7FE0AE; --em-light: #5B2A9E;
+  --ok: #2FA86B; --ok-100: #E1F4EA; --ring-dark: rgba(255,255,255,.07); --ring-light: rgba(91,42,158,.06); --phone: #1B1030;
+}
+.scene.dark .tag { background: #7FE0AE; color: #2A1747; }
+.scene.dark .check, .scene.dark .num { background: #7FE0AE; color: #2A1747; }
+.check { background: var(--ok); }
+.hl { border-color: var(--ok); box-shadow: 0 0 0 4000px rgba(42,23,71,.42); }
+.screen { background: #F7F4FC; }
+.label { letter-spacing: -1.6px; }
+.cta .pill { background: #7FE0AE; color: #2A1747; }

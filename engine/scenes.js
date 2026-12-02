@@ -41,6 +41,12 @@ export const SCENES = {
     const screen = el('div', 'screen', phone);
     const img = el('img', '', screen);
     img.src = `${brand.shots}/${s.shot}.png`;
+    // Rectángulos que tapan algo de la captura (p. ej. un nombre de marca), del color de fondo.
+    const masks = (s.masks || []).map((m) => {
+      const node = el('div', 'mask', screen);
+      node.style.background = m.color;
+      return [node, m];
+    });
     const hl = s.hl ? el('div', 'hl', screen) : null;
     const ratio = brand.shotRatio;
     const from = { y: 0, z: 1, x: 0.5, ...s.from };
@@ -73,6 +79,7 @@ export const SCENES = {
         node.style.height = `${r.h * h}px`;
       };
       place(img, { x: 0, y: 0, w: 1, h: 1 });
+      masks.forEach(([node, m]) => place(node, m));
       if (hl) {
         place(hl, s.hl);
         const a = easeOut((t - (s.hl.at ?? 1.0)) / 0.5);
@@ -118,7 +125,9 @@ export const SCENES = {
     el('div', 'row', card, `<img src="${brand.icon}" alt=""><span>${brand.name}</span><span>${s.now || 'ahora'}</span>`);
     el('h3', '', card, rich(s.title));
     if (s.body) el('p', '', card, rich(s.body));
+    const actions = s.actions ? el('div', 'actions', card, s.actions.map((a) => `<div>${a}</div>`).join('')) : null;
     return (t) => {
+      if (actions) appear(actions, t, 1.7, 0.4, 16);
       if (tag) appear(tag, t, 0.05, 0.4, 20);
       appear(label, t, 0.12, 0.45, 30);
       appear(clock, t, 0.2, 0.5, 20);
