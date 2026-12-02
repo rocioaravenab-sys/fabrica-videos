@@ -15,7 +15,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const GRAPH = 'https://graph.facebook.com/v23.0';
+// Los tokens de "inicio de sesión con Instagram" (empiezan con IG) van a graph.instagram.com; los de Facebook, a graph.facebook.com.
+const graphFor = (token) => (token.startsWith('IG') ? 'https://graph.instagram.com/v23.0' : 'https://graph.facebook.com/v23.0');
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const app = args[0];
@@ -50,6 +51,7 @@ async function instagram(file, meta) {
   const user = env('IG_<APP>_USER_ID');
   const token = env('IG_<APP>_TOKEN');
   if (!user || !token) return 'sin credenciales';
+  const GRAPH = graphFor(token);
   const size = statSync(file).size;
   const q = new URLSearchParams({ media_type: 'REELS', upload_type: 'resumable', caption: meta.caption, share_to_feed: 'true', access_token: token });
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
