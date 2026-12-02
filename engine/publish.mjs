@@ -69,7 +69,8 @@ const HOSTS = {
     f.set('files[]', blob, name);
     const r = await json(await fetch('https://uguu.se/upload', { method: 'POST', body: f }));
     return r.files[0].url;
-  },  async litterbox(blob, name) {
+  },
+  async litterbox(blob, name) {
     const f = new FormData();
     f.set('reqtype', 'fileupload');
     f.set('time', '1h');
