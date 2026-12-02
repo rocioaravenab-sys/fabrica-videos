@@ -1,0 +1,38 @@
+# Genera los videos de una app y fecha y los deja en la rama "vistas" para revisarlos antes de aprobar.
+name: Vista previa
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        default: metalchile
+      fecha:
+        description: "AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+      dias:
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  vista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - run: npm ci
+      - env:
+          METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
+        run: node engine/render.mjs ${{ inputs.app }} --days ${{ inputs.dias }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }}
+      - name: Subir a la rama vistas
+        run: |
+          mkdir /tmp/v && cp -r out/${{ inputs.app }} /tmp/v/
+          cd /tmp/v && git init -q -b vistas && git add -A
+          git -c user.name="fabrica-videos" -c user.email="actions@users.noreply.github.com" commit -qm "Vista previa ${{ inputs.app }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vistas
