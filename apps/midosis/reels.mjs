@@ -146,7 +146,7 @@ export function build(lang) {
         hook(T.r09.hook, T.r09.sub, 3.2),
         phone('2-inyeccion', T.r09.s1, { from: { y: 0.24 }, to: { y: 0.26, z: 1.05 }, hl: R.dosisFuentes, dur: 4.8 }),
         phone('2-inyeccion', T.r09.s2, { cont: true, from: { y: 0.26, z: 1.05 }, to: { y: 0.36, z: 1.5, x: 0 }, hl: { ...R.verFuentes, at: 1.2 }, dur: 4 }),
-        phone('6-fuentes', T.r09.s3, { from: { y: 0.12 }, to: { y: 0.2, z: 1.05 }, hl: R.fichas, dur: 5 }),
+        phone('6-fuentes-generico', T.r09.s3, { from: { y: 0.12 }, to: { y: 0.2, z: 1.05 }, hl: R.fichas, dur: 5 }),
         phone('7-fuentes-nutricion', T.r09.s4, { from: { y: 0.08 }, to: { y: 0.1, z: 1.05 }, hl: R.fuenteProteina, dur: 5 }),
         phone('7-fuentes-nutricion', T.r09.s5, { cont: true, from: { y: 0.1, z: 1.05 }, to: { y: 0.3, z: 1.08 }, hl: { ...R.fuenteAgua, at: 1.4 }, dur: 4.6 }),
         list(T.r09.title, T.r09.items, { dark: true, dur: 7 }),
