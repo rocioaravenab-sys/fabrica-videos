@@ -14,6 +14,18 @@ export const brand = {
   shotRatio: 2868 / 1320,
   extraScenes: true,
   // Riffs originales compuestos con tools/riffs.py (sin derechos de terceros); se rotan entre videos.
+  // En Instagram se reemplaza el riff por un tema de la biblioteca libre de Instagram (Rocio lo eligió el 2026-12-02).
+  // Elegidos de búsquedas "heavy metal", "thrash metal", "metalcore" y "doom"; se rotan entre videos.
+  igMusic: [
+    ['862962901451127', 'Destroyer Creator - Never Surrender (Instrumental)'],
+    ['445066181081931', 'Golden Braid Productions - Before The Battle'],
+    ['226013133431322', 'Heavy Gravel Guild - UnderTow (Instrumental)'],
+    ['384416965751165', 'Austin Woodward - Goretopia'],
+    ['834278615859633', 'Ella Joy Meir - The End Is Near (Instrumental)'],
+    ['553116465393380', 'Golden Braid Productions - Grenadier'],
+    ['2239669959441483', 'Austin Woodward, Zack Ledbetter - Doom Over Sarnath'],
+    ['888166387285417', 'The Sonic Hijackers - Thunder Train'],
+  ],
   music: ['music/riff-pesado.m4a'], // Rocio eligió el pesado (2026-12-02); los otros quedan en music/ por si acaso
   fonts: ['400 40px Anton', '400 40px Inter', '700 40px Inter'],
 };

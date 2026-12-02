@@ -75,6 +75,14 @@ async function instagram(file, meta) {
   } catch (e) {
     console.log(`  Instagram: no pude buscar música de ${meta.artist}: ${e.message}`);
   }
+  // Si la banda no está en la biblioteca (lo normal), va un tema de la lista de la app, rotando por nombre.
+  const pool = meta.brand?.igMusic || [];
+  if (!song && pool.length && !token.startsWith('IG')) {
+    let h = 0;
+    for (const c of `${meta.date}-${meta.id}`) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const [audio_id, label] = pool[h % pool.length];
+    song = { audio_id, title: label, display_artist: 'biblioteca de Instagram' };
+  }
   if (song) {
     // La pista del video (el riff) queda casi muda (1 es el mínimo que acepta la API); suena la canción.
     q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100, video_volume: 1 }));
