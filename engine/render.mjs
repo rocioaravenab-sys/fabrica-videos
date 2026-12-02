@@ -108,7 +108,7 @@ mkdirSync(outDir, { recursive: true });
 for (const job of jobs) {
   const name = `${job.date}-${job.id}`;
   const reel = await localizeDeep(job.reel);
-  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, id: job.id, caption: job.caption, title: job.title, reel, brand }, null, 2));
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('Error en la página:', e.message));
   await page.goto(base, { waitUntil: 'load' });

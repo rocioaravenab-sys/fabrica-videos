@@ -46,6 +46,21 @@ async function json(res) {
   return body;
 }
 
+// Música de la biblioteca de Instagram (Audio API, solo con tokens de inicio de sesión con Facebook/unificado).
+// Busca la banda y toma el primer tema cuyo artista coincida; la API no ordena por popularidad, pero el primer
+// resultado de la búsqueda suele ser el tema más conocido.
+const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+async function findSong(user, token, artist) {
+  if (!artist || token.startsWith('IG')) return null;
+  const q = new URLSearchParams({ audio_type: 'music', search_query: artist, user_id: user, access_token: token });
+  const r = await json(await fetch(`https://graph.facebook.com/v23.0/ig_audio?${q}`));
+  const want = norm(artist);
+  return (r.audio || []).find((a) => {
+    const got = norm(a.display_artist);
+    return got && (got === want || got.includes(want) || want.includes(got));
+  }) || null;
+}
+
 // Instagram: contenedor REELS con subida reanudable (no necesita una URL pública del video).
 async function instagram(file, meta) {
   const user = env('IG_<APP>_USER_ID');
@@ -54,6 +69,17 @@ async function instagram(file, meta) {
   const GRAPH = graphFor(token);
   const size = statSync(file).size;
   const q = new URLSearchParams({ media_type: 'REELS', upload_type: 'resumable', caption: meta.caption, share_to_feed: 'true', access_token: token });
+  let song = null;
+  try {
+    song = await findSong(user, token, meta.artist);
+  } catch (e) {
+    console.log(`  Instagram: no pude buscar música de ${meta.artist}: ${e.message}`);
+  }
+  if (song) {
+    // La pista del video (el riff) queda casi muda (1 es el mínimo que acepta la API); suena la canción.
+    q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100, video_volume: 1 }));
+    console.log(`  Instagram: música "${song.title}" de ${song.display_artist}`);
+  } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va con el riff.`);
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
   await json(
     await fetch(box.uri, {
@@ -136,6 +162,14 @@ if (args.includes('--check')) {
     try {
       const me = await json(await fetch(`${graphFor(token)}/${user}?fields=username&access_token=${token}`));
       console.log(`Instagram: token válido para @${me.username}`);
+      for (const artist of ['BABYMETAL', 'Metallica', 'Saratoga']) {
+        try {
+          const song = await findSong(user, token, artist);
+          console.log(`  Música de ${artist}: ${song ? `"${song.title}" de ${song.display_artist}` : 'sin resultados'}`);
+        } catch (e) {
+          console.log(`  Música de ${artist}: error ${e.message}`);
+        }
+      }
     } catch (e) {
       console.log(`Instagram: el token no funciona: ${e.message}`);
       process.exit(1);

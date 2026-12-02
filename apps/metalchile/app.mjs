@@ -130,8 +130,10 @@ function agendaReel(events, date, until, title) {
     const d = D(e.date);
     return { dow: DOW[d.getUTCDay()], day: d.getUTCDate(), mon: MES[d.getUTCMonth()], title: showName(e), where: lugar(e) };
   });
+  const top = [...list].sort((a, b) => (b.metal?.score ?? 0) - (a.metal?.score ?? 0))[0];
   const lines = list.map((e) => `📅 ${fechaLarga(e)}: ${showName(e)} en ${lugar(e)}`).join('\n');
   return {
+    artist: showName(top).split(' + ')[0],
     title,
     caption: `${title} 🤘\n\n${lines}\n\nToda la cartelera, con entradas y avisos, en la app MetalChile (link en la bio).`,
     tags: list.map((e) => tag(showName(e).split(' + ')[0])),
@@ -157,6 +159,7 @@ function posterReel(e, n) {
     n <= 1 ? '¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.' : '¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).',
   ].filter((x) => x != null).join('\n');
   return {
+    artist: name.split(' + ')[0],
     title: `${kicker}: ${name}`,
     caption,
     tags: [tag(name.split(' + ')[0]), tag(e.venue?.city || 'Chile')],
@@ -198,11 +201,13 @@ export async function plan({ date, days, root }) {
     }
     if (!r) {
       const f = FEATURES[feature++ % FEATURES.length];
-      r = { ...f, tags: [] };
+      const next = events.filter((x) => x.date >= day && diffDays(day, x.date) <= 60).sort((a, b) => (b.metal?.score ?? 0) - (a.metal?.score ?? 0))[0];
+      r = { ...f, tags: [], artist: next ? showName(next).split(' + ')[0] : null };
       id = f.id;
     }
     const hashtags = [...new Set([...(r.tags || []), '#metalchile', '#metal', '#conciertoschile', '#metalhead', '#heavymetal'])].slice(0, 6).join(' ');
-    jobs.push({ date: day, id, title: r.title, caption: `${r.caption}\n\n${hashtags}`, reel: { scenes: r.scenes } });
+    // artist: banda cuya canción más conocida se le pone al Reel desde la biblioteca de música de Instagram.
+    jobs.push({ date: day, id, artist: r.artist || null, title: r.title, caption: `${r.caption}\n\n${hashtags}`, reel: { scenes: r.scenes } });
   }
   return jobs;
 }
