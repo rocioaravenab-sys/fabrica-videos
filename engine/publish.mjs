@@ -162,6 +162,12 @@ if (args.includes('--check')) {
     try {
       const me = await json(await fetch(`${graphFor(token)}/${user}?fields=username&access_token=${token}`));
       console.log(`Instagram: token válido para @${me.username}`);
+      {
+        const q = new URLSearchParams({ audio_type: 'music', search_query: 'Metallica', user_id: user, access_token: token });
+        const res = await fetch(`https://graph.facebook.com/v23.0/ig_audio?${q}`);
+        const txt = await res.text();
+        console.log(`  Búsqueda cruda (${res.status}): ${txt.replaceAll(token, '***').slice(0, 600)}`);
+      }
       for (const artist of ['BABYMETAL', 'Metallica', 'Saratoga']) {
         try {
           const song = await findSong(user, token, artist);
