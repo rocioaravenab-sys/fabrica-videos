@@ -72,6 +72,7 @@ const REELS = [
       phoneClip('foto', 'Abres una foto *en tu teléfono*', 1.2, 4),
       phoneClip('foto', 'Tocas el pelo, la piel y *la polera*', 5.2, 5.2),
       phoneClip('foto', '¡Y el héroe toma *sus colores*!', 10.4, 2.7),
+      clip('antes-despues', 'De la foto a *su héroe pixel*', 'Ejemplo con un dibujo', { from: 0, dur: 4.5 }),
       { type: 'hook', light: false, text: 'La foto *nunca se envía*: se queda en tu teléfono.', dur: 2.8 },
     ],
   },
