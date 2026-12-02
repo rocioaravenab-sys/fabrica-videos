@@ -62,15 +62,44 @@ async function findSong(user, token, artist) {
   }) || null;
 }
 
+// Sube el video a un servicio gratuito que lo borra solo y devuelve el enlace directo. Prueba varios por si uno falla.
+const HOSTS = {
+  async litterbox(blob, name) {
+    const f = new FormData();
+    f.set('reqtype', 'fileupload');
+    f.set('time', '1h');
+    f.set('fileToUpload', blob, name);
+    const r = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: f });
+    const t = (await r.text()).trim();
+    if (!r.ok || !t.startsWith('https://')) throw new Error(`${r.status} ${t.slice(0, 80)}`);
+    return t;
+  },
+  async tmpfiles(blob, name) {
+    const f = new FormData();
+    f.set('file', blob, name);
+    const r = await json(await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: f }));
+    return r.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+  },
+  async uguu(blob, name) {
+    const f = new FormData();
+    f.set('files[]', blob, name);
+    const r = await json(await fetch('https://uguu.se/upload', { method: 'POST', body: f }));
+    return r.files[0].url;
+  },
+};
 async function tempUrl(file) {
-  const form = new FormData();
-  form.set('reqtype', 'fileupload');
-  form.set('time', '1h');
-  form.set('fileToUpload', new Blob([readFileSync(file)], { type: 'video/mp4' }), file.split('/').pop());
-  const res = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: form });
-  const url = (await res.text()).trim();
-  if (!res.ok || !url.startsWith('https://')) throw new Error(`No pude subir el video a Litterbox: ${res.status} ${url.slice(0, 200)}`);
-  return url;
+  const blob = new Blob([readFileSync(file)], { type: file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' });
+  const errs = [];
+  for (const [name, up] of Object.entries(HOSTS)) {
+    try {
+      const url = await up(blob, file.split('/').pop());
+      console.log(`  Enlace temporal (${name}) listo.`);
+      return url;
+    } catch (e) {
+      errs.push(`${name}: ${e.message.slice(0, 120)}`);
+    }
+  }
+  throw new Error(`No pude dejar el video en un enlace temporal (${errs.join(' | ')})`);
 }
 
 // Instagram: contenedor REELS con subida reanudable (no necesita una URL pública del video).
@@ -213,8 +242,15 @@ if (args.includes('--check')) {
         console.log(`  Media ${opt('--media')}: ${m.permalink} | ${m.media_url ? 'SIN música de biblioteca' : 'con música de biblioteca'}`);
       }
       if (args.includes('--probar-enlace')) {
-        const url = await tempUrl(join(ROOT, 'apps/metalchile/assets/icon.png'));
-        console.log(`  Enlace temporal: ${url} → ${(await fetch(url, { method: 'HEAD' })).status}`);
+        for (const [name, up] of Object.entries(HOSTS)) {
+          try {
+            const url = await up(new Blob([readFileSync(join(ROOT, 'apps/metalchile/assets/icon.png'))]), 'prueba.png');
+            const r = await fetch(url);
+            console.log(`  Enlace ${name}: ${url} → ${r.status} ${r.headers.get('content-type')}`);
+          } catch (e) {
+            console.log(`  Enlace ${name}: falla ${e.message.slice(0, 150)}`);
+          }
+        }
       }
       for (const artist of ['BABYMETAL']) {
         try {
