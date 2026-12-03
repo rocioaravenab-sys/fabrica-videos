@@ -5,6 +5,7 @@
 //   node engine/render.mjs metalchile --date 2026-12-02 --days 7
 //   node engine/render.mjs metalchile --only agenda --still 3   → un cuadro suelto (PNG) para revisar
 //   node engine/render.mjs metalchile --sheet                    → hoja de contacto por video (JPG)
+//   node engine/render.mjs metalchile --days 7 --out panel/videos/metalchile --saltar-existentes  → solo los que falten
 //
 // Deja en out/<app>/: <fecha>-<id>.mp4, <fecha>-<id>.json (texto de la publicación) y una portada .jpg.
 import { spawn } from 'node:child_process';
@@ -36,6 +37,7 @@ const only = opt('--only');
 const stillAt = opt('--still') != null ? Number(opt('--still')) : null;
 const sheet = args.includes('--sheet');
 const slot = opt('--slot'); // solo los videos de ese turno del día (1 = 12:00, 2 = 19:00)
+const skipExisting = args.includes('--saltar-existentes'); // no vuelve a generar los .mp4 que ya están en la carpeta de salida
 
 const mod = await import(pathToFileURL(join(ROOT, 'apps', app, 'app.mjs')).href);
 const brand = { app, ...mod.brand, icon: `/apps/${app}/assets/icon.png`, shots: `/apps/${app}/shots` };
@@ -108,11 +110,12 @@ const browser = await puppeteer.launch({
   defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
 });
 
-const outDir = join(ROOT, 'out', app);
+const outDir = opt('--out') ? resolve(opt('--out')) : join(ROOT, 'out', app);
 mkdirSync(outDir, { recursive: true });
 
 for (const job of jobs) {
   const name = `${job.date}-${job.id}`;
+  if (skipExisting && stillAt == null && !sheet && existsSync(join(outDir, `${name}.mp4`))) continue;
   const reel = await localizeDeep(job.reel);
   writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ app, date: job.date, slot: job.slot ?? 1, id: job.id, artist: job.artist || null, caption: job.caption, title: job.title, reel, brand }, null, 2));
   const page = await browser.newPage();

@@ -1,0 +1,51 @@
+# Panel de revisión: genera los videos de los próximos 7 días (solo los que falten) y los deja, con
+# plan.json y estado.json, en la rama "panel". Desde ahí se suben a la página del panel.
+name: Panel de videos
+
+on:
+  schedule:
+    - cron: "40 11 * * *" # 08:40 en Chile
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Cuántos días hacia adelante"
+        default: "7"
+      apps:
+        description: "Opcional: solo estas apps (separadas por coma)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: panel
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer los videos ya generados (rama panel)
+        run: |
+          if git ls-remote --exit-code --heads origin panel > /dev/null; then
+            git clone -q --depth 1 -b panel "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/panel-prev
+            mkdir -p panel && cp -r /tmp/panel-prev/videos panel/ 2>/dev/null || true
+            cp /tmp/panel-prev/plan.json panel/ 2>/dev/null || true
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - run: npm ci
+      - name: Generar los que falten
+        env:
+          METALCHILE_EVENTS_URL: https://metalchile.cl/api/events
+        run: node tools/panel.mjs videos --dias "${{ inputs.dias || '7' }}" ${{ inputs.apps && format('--apps {0}', inputs.apps) || '' }}
+      - run: node tools/panel.mjs estado
+      - name: Subir a la rama panel
+        run: |
+          mkdir /tmp/p && cp -r panel/. /tmp/p/
+          cd /tmp/p && git init -q -b panel && git add -A
+          git -c user.name="fabrica-videos" -c user.email="actions@users.noreply.github.com" commit -qm "Panel $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" panel

@@ -318,6 +318,7 @@ if (args.includes('--check')) {
   process.exit(0);
 }
 // Aprobación: mientras "auto" sea false, solo se publica lo que esté en la lista de aprobados.
+// Lo que esté en "rechazados" no se publica nunca, aunque la app esté en automático.
 const apFile = join(ROOT, 'aprobacion.json');
 const ap = (existsSync(apFile) ? JSON.parse(readFileSync(apFile, 'utf8')) : {})[app] || { auto: false, aprobados: [] };
 const outDir = join(ROOT, 'out', app);
@@ -328,6 +329,10 @@ for (const v of videos) {
   const name = v.replace(/\.mp4$/, '');
   const meta = JSON.parse(readFileSync(join(outDir, `${name}.json`), 'utf8'));
   if (slot && String(meta.slot ?? 1) !== slot) continue;
+  if ((ap.rechazados || []).includes(name)) {
+    console.log(`${name}: rechazado en el panel; no se publica.`);
+    continue;
+  }
   if (!ap.auto && !ap.aprobados.includes(name)) {
     console.log(`${name}: no está aprobado todavía; no se publica.`);
     continue;
