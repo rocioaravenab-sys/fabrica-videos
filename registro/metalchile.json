@@ -54,5 +54,12 @@
     "ok": true,
     "result": "publicado (17920394958542863) https://www.instagram.com/reel/DggE8PRlMmA/",
     "at": "2026-12-03T21:18:41.878Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-04-show-slayer-6d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+    "at": "2026-12-04T10:54:25.491Z"
   }
 ]
