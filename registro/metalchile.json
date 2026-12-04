@@ -61,5 +61,13 @@
     "ok": false,
     "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
     "at": "2026-12-04T10:54:25.491Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-04-show-deep-purple-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18148392175609781) https://www.instagram.com/reel/DgiMJbek-mj/",
+    "at": "2026-12-04T17:00:19.517Z"
   }
 ]
