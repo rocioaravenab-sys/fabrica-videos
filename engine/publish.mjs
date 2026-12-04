@@ -5,7 +5,7 @@
 // Lee out/<app>/<fecha>-*.mp4 y su .json (texto). Las credenciales van en variables de entorno
 // (secretos de GitHub Actions), con el nombre de la app en mayúsculas:
 //   IG_METALCHILE_USER_ID, IG_METALCHILE_TOKEN        → Instagram Reels (Graph API, subida directa)
-//   TIKTOK_METALCHILE_TOKEN                           → TikTok (Content Posting API)
+//   TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET + tiktok/metalchile.enc → TikTok (Content Posting API; ver engine/tiktok.mjs)
 //   TIKTOK_MODE = inbox | direct                      → inbox: llega a la bandeja de TikTok y se publica con un toque
 //                                                       (sirve sin auditoría); direct: se publica solo (requiere auditoría)
 //   YT_METALCHILE_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN → YouTube Shorts (opcional)
@@ -16,6 +16,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { accessToken as tiktokToken, whoami as tiktokWho } from './tiktok.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Los tokens de "inicio de sesión con Instagram" (empiezan con IG) van a graph.instagram.com; los de Facebook, a graph.facebook.com.
@@ -218,22 +219,39 @@ async function instagram(file, meta) {
 
 // TikTok: subida del archivo en un solo trozo (los videos pesan pocos MB).
 async function tiktok(file, meta) {
-  const token = env('TIKTOK_<APP>_TOKEN');
+  // Token renovado desde tiktok/<app>.enc; TIKTOK_<APP>_TOKEN queda como alternativa manual (dura 24 h).
+  const token = (await tiktokToken(app)) || env('TIKTOK_<APP>_TOKEN');
   if (!token) return 'sin credenciales';
   const direct = (process.env.TIKTOK_MODE || 'inbox') === 'direct';
+  const auth = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' };
   const size = statSync(file).size;
   const body = { source_info: { source: 'FILE_UPLOAD', video_size: size, chunk_size: size, total_chunk_count: 1 } };
   if (direct) body.post_info = { title: meta.caption.slice(0, 2200), privacy_level: 'PUBLIC_TO_EVERYONE', disable_duet: false, disable_stitch: false, disable_comment: false };
   const url = `https://open.tiktokapis.com/v2/post/publish/${direct ? '' : 'inbox/'}video/init/`;
-  const init = await json(await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify(body) }));
-  await json(
-    await fetch(init.data.upload_url, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(size), 'Content-Range': `bytes 0-${size - 1}/${size}` },
-      body: readFileSync(file),
-    }),
-  );
-  return direct ? `publicado (${init.data.publish_id})` : `en la bandeja de TikTok (${init.data.publish_id})`;
+  const init = await json(await fetch(url, { method: 'POST', headers: auth, body: JSON.stringify(body) }));
+  const up = await fetch(init.data.upload_url, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(size), 'Content-Range': `bytes 0-${size - 1}/${size}` },
+    body: readFileSync(file),
+  });
+  if (up.status !== 201 && up.status !== 200) throw new Error(`TikTok no recibió el video: ${up.status} ${(await up.text()).slice(0, 200)}`);
+  // TikTok procesa el video aparte; se espera hasta 5 minutos para saber cómo terminó.
+  const id = init.data.publish_id;
+  let st = '';
+  for (let i = 0; i < 30; i++) {
+    await sleep(10000);
+    try {
+      const r = await json(await fetch('https://open.tiktokapis.com/v2/post/publish/status/fetch/', { method: 'POST', headers: auth, body: JSON.stringify({ publish_id: id }) }));
+      st = r.data?.status || st;
+      if (st === 'FAILED') throw new Error(`TikTok rechazó el video: ${r.data.fail_reason}`);
+      if (st === 'SEND_TO_USER_INBOX' || st === 'PUBLISH_COMPLETE') break;
+    } catch (e) {
+      if (/rechazó/.test(e.message)) throw e;
+    }
+  }
+  if (st === 'PUBLISH_COMPLETE') return `publicado (${id})`;
+  if (st === 'SEND_TO_USER_INBOX') return `en la bandeja de TikTok (${id})`;
+  return `subido, TikTok aún lo procesa (${id}, ${st || 'sin estado'})`;
 }
 
 // YouTube Shorts: subida reanudable con un token de actualización.
@@ -314,7 +332,16 @@ if (args.includes('--check')) {
       process.exit(1);
     }
   }
-  console.log(`TikTok: ${env('TIKTOK_<APP>_TOKEN') ? 'hay token' : 'sin token'}`);
+  try {
+    const tk = (await tiktokToken(app)) || env('TIKTOK_<APP>_TOKEN');
+    if (!tk) console.log(`TikTok: sin conectar (falta tiktok/${app}.enc o TIKTOK_CLIENT_KEY/SECRET)`);
+    else {
+      const u = await tiktokWho(tk);
+      console.log(`TikTok: token válido para @${u.username || '?'} (${u.display_name})`);
+    }
+  } catch (e) {
+    console.log(`TikTok: el token no funciona: ${e.message}`);
+  }
   process.exit(0);
 }
 // Aprobación: mientras "auto" sea false, solo se publica lo que esté en la lista de aprobados.
