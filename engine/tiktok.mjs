@@ -1,9 +1,9 @@
 // TikTok: tokens de cada cuenta y conexión (Login Kit + Content Posting API).
 //
-// Una sola app de desarrollador de TikTok sirve para todas las cuentas. Sus datos van en GitHub:
-//   variable TIKTOK_CLIENT_KEY (no es secreta: aparece en el enlace de autorización)
-//   secreto  TIKTOK_CLIENT_SECRET
-//   variable TIKTOK_REDIRECT_URI (la misma que está registrada en la app de TikTok)
+// Una sola app de desarrollador de TikTok sirve para todas las cuentas:
+//   tiktok/config.json: client_key (no es secreta: aparece en el enlace de autorización) y redirect_uri
+//     (la registrada en la app de TikTok). Las variables TIKTOK_CLIENT_KEY / TIKTOK_REDIRECT_URI la reemplazan.
+//   secreto de GitHub TIKTOK_CLIENT_SECRET (debe ser el de la misma clave: sandbox o producción).
 //
 // El token de acceso de TikTok dura 24 horas y el de actualización 365 días, y TikTok puede entregar uno nuevo
 // al renovarlo. Por eso el token de cada cuenta se guarda cifrado en tiktok/<app>.enc (AES-256-GCM, la clave se
@@ -20,6 +20,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://open.tiktokapis.com/v2';
 const SCOPES = process.env.TIKTOK_SCOPES || 'user.info.basic,video.upload';
+const CONFIG = existsSync(join(ROOT, 'tiktok', 'config.json')) ? JSON.parse(readFileSync(join(ROOT, 'tiktok', 'config.json'), 'utf8')) : {};
+process.env.TIKTOK_CLIENT_KEY ||= CONFIG.client_key || '';
+process.env.TIKTOK_REDIRECT_URI ||= CONFIG.redirect_uri || '';
 const fileFor = (app) => join(ROOT, 'tiktok', `${app}.enc`);
 const keyFor = (secret) => createHash('sha256').update(`fabrica-videos:${secret}`).digest();
 

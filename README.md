@@ -29,7 +29,7 @@ node engine/publish.mjs metalchile --dry-run               # muestra qué public
 | Secreto | Para qué |
 |---|---|
 | `IG_<APP>_USER_ID`, `IG_<APP>_TOKEN` | Instagram (app de Meta "Fabrica Videos", token de usuario del sistema) |
-| `TIKTOK_CLIENT_SECRET` (+ variables `TIKTOK_CLIENT_KEY`, `TIKTOK_REDIRECT_URI`) | TikTok: una sola app de desarrollador para todas las cuentas. Cada cuenta se conecta con el workflow **Conectar TikTok** y su token queda cifrado en `tiktok/<app>.enc` (se renueva solo en cada corrida). |
+| `TIKTOK_CLIENT_SECRET` (la clave y la página de retorno están en `tiktok/config.json`) | TikTok: una sola app de desarrollador para todas las cuentas. Cada cuenta se conecta con el workflow **Conectar TikTok** y su token queda cifrado en `tiktok/<app>.enc` (se renueva solo en cada corrida). |
 | `YT_<APP>_CLIENT_ID`, `YT_<APP>_CLIENT_SECRET`, `YT_<APP>_REFRESH_TOKEN` | YouTube Shorts (opcional) |
 
 Variable `TIKTOK_MODE`: `inbox` (por defecto: el video llega a la bandeja de TikTok y se publica con un toque; no requiere auditoría) o `direct` (publica solo; requiere que TikTok audite la app).
