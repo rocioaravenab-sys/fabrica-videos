@@ -9,6 +9,18 @@ Genera todos los días un video vertical (1080×1920) por app y lo publica en In
 - `aprobacion.json`: mientras `auto` sea `false`, solo se publican los videos cuyo nombre esté en `aprobados`.
 - `registro/<app>.json`: qué se publicó y dónde (lo escribe la tarea diaria).
 
+## Panel de revisión
+
+`panel/index.html` es una página para revisar, aprobar y seguir los videos de todas las apps: se pueden reproducir, se ve si están aprobados, cuándo salen, si ya se publicaron (con enlace) y el estado de las cuentas de Instagram y TikTok de cada app. Se filtra por producto, por cuenta y por estado.
+
+- `tools/panel.mjs videos` genera en `panel/videos/` los videos de los próximos 7 días (solo los que falten) y deja `panel/plan.json`.
+- `tools/panel.mjs estado` arma `panel/estado.json` con el plan, `aprobacion.json`, `registro/` y `cuentas.json`.
+- `tools/panel.mjs aplicar decisiones.json` pasa a `aprobacion.json` lo que se aprobó o rechazó en la página.
+- `cuentas.json`: qué cuentas tiene cada app y si ya están conectadas (se actualiza a mano al conectar una).
+- Workflow **Panel de videos** (`panel.yml`): genera lo que falte y lo deja en la rama `panel`.
+- La página vive como Artifact privado en claude.ai (el repo es privado y GitHub Pages no es gratis para repos privados). Una tarea programada de Claude aplica las decisiones del panel a `aprobacion.json` y sube el estado y los videos nuevos, antes de cada turno.
+- `aprobacion.json` acepta además `rechazados`: esos videos no se publican nunca, aunque la app esté en automático.
+
 ## Comandos
 
 ```bash

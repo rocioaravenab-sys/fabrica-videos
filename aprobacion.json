@@ -3,8 +3,14 @@
     "auto": true,
     "aprobados": [
       "2026-12-02-show-babymetal-1d",
-      "2026-12-02-show-surround-sessions-0d",
-      "2026-12-02-show-decessus-1d"
+      "2026-12-02-show-decessus-1d",
+      "2026-12-02-show-surround-sessions-0d"
+    ],
+    "rechazados": [
+      "2026-12-05-show-deep-purple-3d",
+      "2026-12-06-show-deep-purple-2d",
+      "2026-12-07-show-deep-purple-1d",
+      "2026-12-08-show-deep-purple-0d"
     ]
   },
   "midosis": {
