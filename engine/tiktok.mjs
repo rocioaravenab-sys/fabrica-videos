@@ -93,7 +93,7 @@ if (isMain) {
     if (!c || !redirect) throw new Error('Faltan TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET o TIKTOK_REDIRECT_URI');
     if (!code) throw new Error('Falta el código que muestra la página de retorno');
     // Si pegaron la dirección completa de la página de retorno, se toma el code de ahí.
-    const clean = code.includes('code=') ? new URL(code, 'https://x').searchParams.get('code') : decodeURIComponent(code.trim());
+    const clean = code.includes('code=') ? new URL(code, 'https://x').searchParams.get('code') : code.trim();
     const t = await oauth({ client_key: c.key, client_secret: c.secret, code: clean, grant_type: 'authorization_code', redirect_uri: redirect });
     store(app, c.secret, { refresh_token: t.refresh_token, open_id: t.open_id, scope: t.scope, conectado: new Date().toISOString() });
     let who = '';
