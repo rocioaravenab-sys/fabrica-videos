@@ -99,5 +99,13 @@
     "ok": false,
     "error": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AtwGNAE_DsCO3L0vzp3Mafp\"}}",
     "at": "2026-12-05T22:08:03.801Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-05-show-slayer-5d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7715947028827883540)",
+    "at": "2026-12-05T22:16:26.246Z"
   }
 ]
