@@ -81,6 +81,7 @@
   {
     "net": "instagram",
     "video": "2026-12-05-show-victoriano-0d",
+    "slot": 2,
     "ok": false,
     "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 412 Invalid uploader)",
     "at": "2026-12-05T15:32:50.310Z"

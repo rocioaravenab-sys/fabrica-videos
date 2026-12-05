@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { accessToken as tiktokToken, whoami as tiktokWho } from './tiktok.mjs';
+import { fechaDelTurno } from './turno.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Los tokens de "inicio de sesión con Instagram" (empiezan con IG) van a graph.instagram.com; los de Facebook, a graph.facebook.com.
@@ -24,9 +25,10 @@ const graphFor = (token) => (token.startsWith('IG') ? 'https://graph.instagram.c
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const app = args[0];
-const date = opt('--date') || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
 const dry = args.includes('--dry-run');
 const slot = opt('--slot'); // solo el turno indicado (1 = 12:00, 2 = 19:00); sin esto, todos los del día
+// En corridas programadas la fecha es la del turno, no la de la hora real (GitHub las atrasa; ver engine/turno.mjs).
+const { date, atrasado } = fechaDelTurno({ date: opt('--date'), slot });
 const KEY = app.toUpperCase().replace(/[^A-Z0-9]/g, '_');
 const env = (n) => process.env[`${n.replace('<APP>', KEY)}`];
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -275,8 +277,21 @@ async function youtube(file, meta) {
 
 const NETS = { instagram, tiktok, youtube };
 
-// --ya-publicado: sale con 0 si el turno de hoy ya quedó publicado (para que los reintentos no hagan nada).
-if (args.includes('--ya-publicado')) process.exit(log.some((l) => l.ok && l.video.startsWith(date) && String(l.slot) === slot) ? 0 : 1);
+// Un turno programado que GitHub atrasó hasta pasada la medianoche en Chile no se publica: sus videos son del día
+// anterior ("hoy", "faltan N días") y quedarían mal. Tampoco ocupa el turno del día nuevo.
+if (atrasado) {
+  console.log(`El turno ${slot} del ${date} llegó atrasado (después de la medianoche en Chile); no se publica.`);
+  process.exit(0);
+}
+
+// --ya-publicado: sale con 0 si el turno ya quedó publicado (para que los reintentos no hagan nada).
+// Cuenta como publicado si hay algo de ese día y turno y lo último de cada video en cada red salió bien:
+// si una red falló (p. ej. Instagram sí, TikTok no), el reintento sigue y publica solo lo que falta.
+if (args.includes('--ya-publicado')) {
+  const ultimo = new Map();
+  for (const l of log) if (l.video.startsWith(date) && String(l.slot) === slot) ultimo.set(`${l.net} ${l.video}`, l.ok);
+  process.exit(ultimo.size && [...ultimo.values()].every(Boolean) ? 0 : 1);
+}
 
 // Los tokens de Instagram duran 60 días; renovarlo en cada corrida los mantiene vivos.
 async function refreshInstagram() {
@@ -380,7 +395,7 @@ for (const v of videos) {
     } catch (e) {
       failed = true;
       console.error(`${net}: ${name} falló: ${e.message}`);
-      log.push({ net, video: name, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
+      log.push({ net, video: name, slot: meta.slot ?? 1, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
     }
   }
 }
