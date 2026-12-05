@@ -1,61 +1,23 @@
 {
   "_nota": "Cuentas de cada app en cada red. 'conectada' = sus secretos ya están cargados en GitHub y la tarea diaria puede publicar ahí. Actualizar a mano al conectar una cuenta nueva.",
   "metalchile": {
-    "instagram": {
-      "usuario": "metalchileconciertos",
-      "conectada": true
-    },
-    "tiktok": {
-      "usuario": null,
-      "conectada": true,
-      "nota": "Conectada 2026-12-05 (sandbox): los videos llegan a la bandeja de TikTok como borrador y se publican con un toque. Pendiente: revisión de TikTok para cuentas públicas."
-    }
+    "instagram": { "usuario": "metalchileconciertos", "conectada": true },
+    "tiktok": { "usuario": null, "conectada": true, "nota": "Conectada 2026-12-05: los videos llegan a la bandeja de TikTok como borrador y se publican con un toque desde la app. Falta la revisión de TikTok para que se publiquen solos." }
   },
   "miheroepixel": {
-    "instagram": {
-      "usuario": "miheroepixel",
-      "conectada": true
-    },
-    "tiktok": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    }
+    "instagram": { "usuario": "miheroepixel", "conectada": true },
+    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   },
   "midosis": {
-    "instagram": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    },
-    "tiktok": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    }
+    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
+    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   },
   "lameno": {
-    "instagram": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    },
-    "tiktok": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    }
+    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
+    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   },
   "franco": {
-    "instagram": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    },
-    "tiktok": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
-    }
+    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
+    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   }
 }
