@@ -77,5 +77,20 @@
     "ok": true,
     "result": "publicado (18075763550774248) https://www.instagram.com/reel/DgjStsVgs2o/",
     "at": "2026-12-05T03:16:53.020Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-show-victoriano-0d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 412 Invalid uploader)",
+    "at": "2026-12-05T15:32:50.310Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-05-show-victoriano-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7715843061566244870)",
+    "at": "2026-12-05T15:33:13.618Z"
   }
 ]
