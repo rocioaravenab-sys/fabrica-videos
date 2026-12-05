@@ -1,0 +1,49 @@
+# Conecta una cuenta de TikTok a la fábrica (una vez por cuenta, y de nuevo si pasa un año sin publicar).
+# 1. Correr sin código: el registro muestra el enlace de autorización.
+# 2. Abrir ese enlace con la sesión de la cuenta de TikTok de la app y aceptar.
+# 3. TikTok vuelve a la página de retorno, que muestra un código: correr de nuevo pegándolo (vale unos minutos).
+# El token queda cifrado en tiktok/<app>.enc; no hay que pegar tokens en ningún lado.
+name: Conectar TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "App"
+        default: metalchile
+      codigo:
+        description: "Código de la página de retorno (vacío = mostrar el enlace para autorizar)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: publicar
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REDIRECT_URI: ${{ vars.TIKTOK_REDIRECT_URI }}
+      TIKTOK_SCOPES: ${{ vars.TIKTOK_SCOPES || 'user.info.basic,video.upload' }}
+      CODIGO: ${{ inputs.codigo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enlace para autorizar
+        if: inputs.codigo == ''
+        run: node engine/tiktok.mjs enlace "${{ inputs.app }}"
+      - name: Canjear el código y guardar el token
+        if: inputs.codigo != ''
+        run: |
+          node engine/tiktok.mjs conectar "${{ inputs.app }}" "$CODIGO"
+          git config user.name "fabrica-videos"
+          git config user.email "actions@users.noreply.github.com"
+          git add tiktok/
+          git commit -m "TikTok conectado: ${{ inputs.app }}"
+          git pull --rebase && git push

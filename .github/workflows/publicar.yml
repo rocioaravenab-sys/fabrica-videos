@@ -50,8 +50,10 @@ jobs:
         env:
           HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'franco' && (secrets.IG_FRANCO_TOKEN || secrets.TIKTOK_FRANCO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || '' }}
         # Sin cuentas conectadas, o con el turno ya publicado (reintento programado), no se gasta tiempo en generar.
+        # TikTok cuenta como conectado si existe tiktok/<app>.enc (ver engine/tiktok.mjs).
         run: |
           run=true
+          if [ -f "tiktok/${{ matrix.app }}.enc" ]; then HAS_CREDS=tiktok; fi
           if [ -z "$HAS_CREDS" ] && [ "${{ inputs.dry_run }}" != "true" ]; then run=false; echo "Sin cuentas conectadas para ${{ matrix.app }}."; fi
           if [ -n "$TURNO" ] && [ -z "${{ inputs.fecha }}" ] && node engine/publish.mjs ${{ matrix.app }} --slot "$TURNO" --ya-publicado; then run=false; echo "El turno $TURNO ya se publicó."; fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
@@ -76,6 +78,8 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           # Video a Instagram por enlace (túnel propio desde este runner) para que aplique la música.
           IG_VIA_URL: "1"
           IG_TUNNEL: "1"
@@ -118,5 +122,5 @@ jobs:
         run: |
           git config user.name "fabrica-videos"
           git config user.email "actions@users.noreply.github.com"
-          git add registro/ || true
+          git add registro/ tiktok/ || true
           git diff --cached --quiet || (git commit -m "Registro de publicaciones ${{ matrix.app }}" && git pull --rebase && git push)

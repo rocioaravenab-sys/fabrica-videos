@@ -11,6 +11,9 @@ on:
         description: "Opcional: buscar música en la biblioteca de Instagram (términos separados por coma)"
         required: false
 
+permissions:
+  contents: write
+
 jobs:
   probar:
     runs-on: ubuntu-latest
@@ -21,6 +24,8 @@ jobs:
         with:
           node-version: 22
       - env:
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
           IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
           TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}
@@ -37,3 +42,11 @@ jobs:
           IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
           TIKTOK_MIHEROEPIXEL_TOKEN: ${{ secrets.TIKTOK_MIHEROEPIXEL_TOKEN }}
         run: node engine/publish.mjs ${{ inputs.app }} --check --buscar "${{ inputs.buscar }}"
+      # TikTok renueva el token al probarlo: se guarda el nuevo.
+      - name: Guardar token de TikTok
+        if: always()
+        run: |
+          git config user.name "fabrica-videos"
+          git config user.email "actions@users.noreply.github.com"
+          git add tiktok/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "TikTok: token renovado ${{ inputs.app }}" && git pull --rebase && git push)

@@ -1,0 +1,5 @@
+{
+  "_nota": "App de desarrollador de TikTok 'MetalChile'. Mientras TikTok no apruebe la app se usa la clave del sandbox 'Pruebas'; al aprobarla, cambiar a la de producción (aw686avxkmu06qd6) y su secreto, y volver a conectar cada cuenta.",
+  "client_key": "sbawj8i2l79c7gfqpi",
+  "redirect_uri": "https://metalchile.cl/tiktok.html"
+}
