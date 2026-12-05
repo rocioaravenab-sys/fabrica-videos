@@ -73,7 +73,7 @@ export async function accessToken(app) {
 }
 
 export async function whoami(token) {
-  const res = await fetch(`${API}/user/info/?fields=open_id,display_name,username`, { headers: { Authorization: `Bearer ${token}` } });
+  const res = await fetch(`${API}/user/info/?fields=open_id,display_name`, { headers: { Authorization: `Bearer ${token}` } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || (body.error && body.error.code !== 'ok')) throw new Error(`${res.status} ${JSON.stringify(body).slice(0, 300)}`);
   return body.data.user;
@@ -103,7 +103,7 @@ if (isMain) {
     let who = '';
     try {
       const u = await whoami(t.access_token);
-      who = ` @${u.username || '?'} (${u.display_name})`;
+      who = ` ${u.display_name}`;
     } catch (e) {
       who = ` (no pude leer el usuario: ${e.message})`;
     }
@@ -116,7 +116,7 @@ if (isMain) {
     }
     const u = await whoami(token);
     const tok = load(app, creds().secret);
-    console.log(`TikTok de ${app}: token válido para @${u.username || '?'} (${u.display_name}). Permisos: ${tok.scope}. El de actualización vence ${tok.vence_actualizacion?.slice(0, 10)}.`);
+    console.log(`TikTok de ${app}: token válido para ${u.display_name}. Permisos: ${tok.scope}. El de actualización vence ${tok.vence_actualizacion?.slice(0, 10)}.`);
   } else {
     console.log(`Comando desconocido: ${cmd}`);
     process.exit(2);
