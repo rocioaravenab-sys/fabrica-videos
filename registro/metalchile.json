@@ -92,5 +92,12 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7715843061566244870)",
     "at": "2026-12-05T15:33:13.618Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-show-victoriano-0d",
+    "ok": false,
+    "error": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AtwGNAE_DsCO3L0vzp3Mafp\"}}",
+    "at": "2026-12-05T22:08:03.801Z"
   }
 ]
