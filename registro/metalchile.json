@@ -107,5 +107,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7715947028827883540)",
     "at": "2026-12-05T22:16:26.246Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-06-show-slayer-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123159461091243) https://www.instagram.com/reel/Dgn6jsCkypb/",
+    "at": "2026-12-06T22:22:04.543Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-06-show-slayer-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716319582910334996)",
+    "at": "2026-12-06T22:22:19.722Z"
   }
 ]
