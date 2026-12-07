@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [metalchile, midosis, lameno, franco, miheroepixel]
+        app: [metalchile, midosis, lameno, miheroepixel]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

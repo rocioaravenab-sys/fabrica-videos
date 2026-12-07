@@ -15,9 +15,5 @@
   "lameno": {
     "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
     "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
-  },
-  "franco": {
-    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   }
 }
