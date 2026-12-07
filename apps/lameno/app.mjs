@@ -183,3 +183,37 @@ export async function plan({ date, days }) {
   }
   return jobs;
 }
+
+// Video especial (Rocio, 2026-12-07): qué es LaMeno y cómo se usa. Publicar con input reel=PRESENTACION.
+export const PRESENTACION = {
+  id: 'que-es-lameno',
+  title: 'Qué es LaMeno y cómo se usa',
+  caption: [
+    'Qué es LaMeno y cómo se usa 💜',
+    '',
+    'LaMeno es una app para acompañarte en la perimenopausia y la menopausia:',
+    '📅 Ves tu día y tu ciclo de un vistazo',
+    '📝 Registras cómo te sientes en 30 segundos',
+    '🔎 Te muestra qué se repite (asociación, no causa)',
+    '🌬️ Botón de Calma: respiración guiada para un sofoco o un momento de ansiedad',
+    '📄 Llegas a tu consulta con un resumen en PDF',
+    '🔒 No se guarda copia en el servidor: lo compartes tú',
+    '',
+    'Descarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.',
+    '',
+    '#perimenopausia #menopausia #saludfemenina #sofocos',
+  ].join('\n'),
+  scenes: [
+    hook('¿Qué es *LaMeno*?', 'Tu perimenopausia, día a día.', 3.2),
+    quote('Una app para *entender* lo que te pasa y llegar a tu médico con todo ordenado.', null, 3.6),
+    phone('1-hoy', '*1.* Abre la app: tu día y tu ciclo', { from: { y: 0.1 }, to: { y: 0.14, z: 1.04 }, hl: R.estado }),
+    phone('2-registrar', '*2.* Registra cómo te sientes', { from: { y: 0.12 }, to: { y: 0.2, z: 1.04 }, hl: R.sientes }),
+    phone('2-registrar', 'Y qué hubo ese día', { cont: true, from: { y: 0.2, z: 1.04 }, to: { y: 0.48, z: 1.05 }, hl: { ...R.hubo, at: 1 } }),
+    phone('1-hoy', '*3.* LaMeno te muestra *qué se repite*', { from: { y: 0.55 }, to: { y: 0.58, z: 1.04 }, hl: { ...R.insight, at: 1.2 }, dur: 4.8 }),
+    phone('5-calma', '*4.* ¿Un sofoco? Usa el *Botón de Calma*', { from: { y: 0.2 }, to: { y: 0.24, z: 1.06 }, hl: { ...R.circulo, at: 1.2 } }),
+    phone('3-mi-consulta', '*5.* Mira tu evolución', { from: { y: 0.12 }, to: { y: 0.16, z: 1.04 }, hl: R.tendencias }),
+    phone('4-resumen-kupperman', 'Y llévala a tu consulta *en un PDF*', { from: { y: 0.6 }, to: { y: 0.64, z: 1.05 }, hl: R.pdf }),
+    quote('No se guarda copia en el servidor. *Lo compartes tú.*', null, 3.2),
+    cta(),
+  ],
+};

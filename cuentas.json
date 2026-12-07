@@ -35,9 +35,8 @@
   },
   "lameno": {
     "instagram": {
-      "usuario": null,
-      "conectada": false,
-      "nota": "Falta crear la cuenta."
+      "usuario": "lamenoapp",
+      "conectada": true
     },
     "tiktok": {
       "usuario": null,
