@@ -161,5 +161,21 @@
     "ok": true,
     "result": "publicado (18065149472546830) https://www.instagram.com/reel/DgqMkUjjvum/",
     "at": "2026-12-07T19:37:53.764Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-aviso-deep-purple-nueva-fecha",
+    "slot": 0,
+    "ok": true,
+    "result": "publicado (17892800553624627) https://www.instagram.com/reel/DgqOUm0j7Y4/",
+    "at": "2026-12-07T19:53:12.187Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-07-aviso-deep-purple-nueva-fecha",
+    "slot": 0,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716652205386696710)",
+    "at": "2026-12-07T19:53:36.082Z"
   }
 ]
