@@ -14,5 +14,21 @@
     "ok": true,
     "result": "publicado (18121482626092048) https://www.instagram.com/reel/DgiMjTWzzNn/",
     "at": "2026-12-04T17:03:44.685Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-regalo-navidad",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17962769643263917) https://www.instagram.com/reel/DglVe81PgD9/",
+    "at": "2026-12-05T22:19:25.916Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-06-sube-una-foto",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18101383676423012) https://www.instagram.com/reel/Dgn6_vqBkC8/",
+    "at": "2026-12-06T22:25:42.293Z"
   }
 ]
