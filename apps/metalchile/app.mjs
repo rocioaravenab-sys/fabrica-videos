@@ -119,6 +119,47 @@ export const RECORRIDO = {
   ],
 };
 
+// Aviso de cambio de fecha (Rocio lo pidió el 2026-12-07): Deep Purple pasó del 8 dic 2026 (Movistar Arena)
+// al jueves 15 de abril de 2027 en el Santander Arena, por la salud de Ian Gillan. Fuente: comunicado de The Fanlab (25 nov 2026).
+// Publicar con: render.mjs metalchile --reel CAMBIO_FECHA (input reel = CAMBIO_FECHA en publicar.yml).
+export const CAMBIO_FECHA = {
+  id: 'aviso-deep-purple-nueva-fecha',
+  artist: 'Deep Purple',
+  title: 'Deep Purple cambia de fecha',
+  caption: [
+    '⚠️ Deep Purple cambia de fecha en Chile',
+    '',
+    'El show del 8 de diciembre en el Movistar Arena se reprogramó por la salud de Ian Gillan.',
+    '',
+    '📅 Nueva fecha: jueves 15 de abril de 2027',
+    '📍 Santander Arena, Santiago',
+    '🎟️ Tus entradas siguen válidas, con la misma ubicación y sin hacer ningún trámite.',
+    '💸 Si no puedes ir, pide la devolución en el portal de Puntoticket.',
+    '',
+    'Guarda el show en la app MetalChile y te avisamos la víspera (link en la bio) 🤘',
+    '',
+    '#deeppurple #metalchile #conciertoschile #santanderarena #heavymetal #rock',
+  ].join('\n'),
+  scenes: [
+    hook('*Atención* fans de Deep Purple', 'El show del 8 de diciembre cambia de fecha', 3),
+    {
+      type: 'poster',
+      kicker: 'Cambio de fecha',
+      title: 'Deep Purple',
+      rows: [
+        ['❌', '8 de diciembre 2026', 'old'],
+        ['📅', 'Jueves *15 de abril* de 2027'],
+        ['📍', 'Santander Arena, Santiago'],
+      ],
+      image: null,
+      stamp: 'Nueva fecha',
+      dur: 6.5,
+    },
+    hook('Tus *entradas* siguen válidas', 'Misma ubicación, sin trámites. Si no puedes ir, pide la devolución en Puntoticket.', 4.2),
+    cta({ tagline: 'Guarda el show y te avisamos' }),
+  ],
+};
+
 // Videos de funciones de la app (rotan los días sin show destacado).
 const FEATURES = [
   {
