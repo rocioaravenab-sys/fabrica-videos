@@ -299,6 +299,8 @@ if (args.includes('--check')) {
   if (!user || !token) console.log(`Instagram: faltan secretos (${!user ? 'IG_' + KEY + '_USER_ID ' : ''}${!token ? 'IG_' + KEY + '_TOKEN' : ''})`);
   else {
     try {
+      const yo = await fetch(`${graphFor(token)}/me?fields=id,user_id,username,name&access_token=${token}`).then((r) => r.json()).catch(() => ({}));
+      console.log(`Instagram: el token es de ${JSON.stringify(yo.error ? { error: yo.error.message } : yo)}; tipo ${token.slice(0, 2)}…, largo ${token.length}, USER_ID largo ${String(user).trim().length}`);
       const me = await json(await fetch(`${graphFor(token)}/${user}?fields=username&access_token=${token}`));
       console.log(`Instagram: token válido para @${me.username}`);
       // --buscar "metal,hard rock": lista temas de la biblioteca de Instagram para elegir a mano.
