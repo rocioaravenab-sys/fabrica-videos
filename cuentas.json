@@ -2,7 +2,7 @@
   "_nota": "Cuentas de cada app en cada red. 'conectada' = sus secretos ya están cargados en GitHub y la tarea diaria puede publicar ahí. Actualizar a mano al conectar una cuenta nueva.",
   "metalchile": {
     "instagram": { "usuario": "metalchileconciertos", "conectada": true },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "La cuenta existe; falta conectarla a la API de TikTok." }
+    "tiktok": { "usuario": null, "conectada": true, "nota": "Conectada el 5 dic; los videos llegan a la bandeja de TikTok y se publican con un toque." }
   },
   "miheroepixel": {
     "instagram": { "usuario": "miheroepixel", "conectada": true },
