@@ -48,6 +48,7 @@ jobs:
       - name: ¿Hay algo que publicar?
         id: gate
         env:
+          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || '' }}
         # Sin cuentas conectadas, o con el turno ya publicado (reintento programado), no se gasta tiempo en generar.
         # TikTok cuenta como conectado si existe tiktok/<app>.enc (ver engine/tiktok.mjs).
         run: |
