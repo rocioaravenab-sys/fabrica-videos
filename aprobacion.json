@@ -15,15 +15,21 @@
   },
   "midosis": {
     "auto": false,
-    "aprobados": []
+    "aprobados": [
+      "2026-12-07-05-privacidad"
+    ]
   },
   "lameno": {
     "auto": false,
-    "aprobados": []
+    "aprobados": [
+      "2026-12-07-05-boton-de-calma"
+    ]
   },
   "franco": {
     "auto": false,
-    "aprobados": []
+    "aprobados": [
+      "2026-12-07-jefe-estiron"
+    ]
   },
   "miheroepixel": {
     "auto": false,
@@ -32,7 +38,11 @@
       "2026-12-04-asi-se-pide",
       "2026-12-05-regalo-navidad",
       "2026-12-06-sube-una-foto",
-      "2026-12-07-como-funciona"
+      "2026-12-07-como-funciona",
+      "2026-12-08-ayudantes",
+      "2026-12-10-dedicatoria",
+      "2026-12-11-privacidad",
+      "2026-12-12-que-incluye"
     ]
   }
 }
