@@ -137,13 +137,13 @@ async function tunnelUrl(file) {
 
 // Enlace desde GitHub: el video se sube como archivo de un borrador de release del propio repo (privado, no se ve)
 // y se entrega a Instagram el enlace firmado que da GitHub (vale ~5 minutos, sin sesión). Se borra apenas
-// Instagram termina de bajarlo, así no se acumula espacio. Necesita GITHUB_TOKEN con contents: write.
+// Instagram termina de bajarlo, así no se acumula espacio. Necesita GH_TOKEN con contents: write.
 const GH_RELEASE = 'videos-temporales-instagram';
 const ghUploaded = [];
 async function gh(path, opts = {}) {
   const r = await fetch(path.startsWith('https://') ? path : `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${path}`, {
     ...opts,
-    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
+    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
   });
   if (!r.ok && r.status !== 302) throw new Error(`GitHub ${r.status} ${(await r.text()).slice(0, 120)}`);
   return r;
@@ -155,7 +155,7 @@ async function ghRelease() {
   return rel;
 }
 async function githubUrl(file) {
-  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) throw new Error('falta GITHUB_TOKEN');
+  if (!process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY) throw new Error('falta GH_TOKEN');
   const rel = await ghRelease();
   // Limpia restos de corridas anteriores que se cortaron antes de borrar.
   for (const a of rel.assets || []) await gh(`/releases/assets/${a.id}`, { method: 'DELETE' }).catch(() => {});
