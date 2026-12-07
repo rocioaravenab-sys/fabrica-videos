@@ -221,12 +221,19 @@ const MASIVOS = /movistar arena|santander arena|arena monticello|caupolic[aá]n|
 // (No se usa isFestival: hay "festivales" en bares chicos.)
 export const esMasivo = (e) => MASIVOS.test(e.venue?.name || '');
 
+// Shows aplazados o suspendidos que la cartelera todavía no marca: no se anuncian.
+// Deep Purple (8 dic 2026, Movistar Arena) fue aplazado (Rocio, 2026-12-05); su turno diario lo toma otro video.
+export const APLAZADOS = [{ match: /deep\s*purple/i, date: '2026-12-08' }];
+const aplazado = (e) =>
+  /postpon|aplaz|suspend|cancel/i.test(e.status || '') ||
+  APLAZADOS.some((a) => a.date === e.date && a.match.test(`${e.id || ''} ${e.title || ''} ${(e.artists || []).join(' ')}`));
+
 // Publicaciones por día (Rocio pidió 2 el 2026-12-02): 1 = 12:00, 2 = 19:00 hora de Chile.
 export const SLOTS = 2;
 
 export async function plan({ date, days, root }) {
   const events = (await loadEvents(root))
-    .filter((e) => e.status !== 'cancelled' && e.date)
+    .filter((e) => e.date && !aplazado(e))
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
   const jobs = [];
   let feature = Math.floor(D(date).getTime() / 864e5) * SLOTS;

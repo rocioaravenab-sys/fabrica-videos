@@ -38,5 +38,105 @@
     "ok": true,
     "result": "publicado (18225203041351065) https://www.instagram.com/reel/DgdO129AYZY/",
     "at": "2026-12-02T18:47:32.975Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-03-show-babymetal-0d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17887375962525584) https://www.instagram.com/reel/DgfffCIDYd5/",
+    "at": "2026-12-03T15:51:31.781Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-03-show-decessus-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (17920394958542863) https://www.instagram.com/reel/DggE8PRlMmA/",
+    "at": "2026-12-03T21:18:41.878Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-04-show-slayer-6d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+    "at": "2026-12-04T10:54:25.491Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-04-show-deep-purple-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18148392175609781) https://www.instagram.com/reel/DgiMJbek-mj/",
+    "at": "2026-12-04T17:00:19.517Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-show-slayer-5d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18075763550774248) https://www.instagram.com/reel/DgjStsVgs2o/",
+    "at": "2026-12-05T03:16:53.020Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-show-victoriano-0d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 412 Invalid uploader)",
+    "at": "2026-12-05T15:32:50.310Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-05-show-victoriano-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7715843061566244870)",
+    "at": "2026-12-05T15:33:13.618Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-05-show-victoriano-0d",
+    "ok": false,
+    "error": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AtwGNAE_DsCO3L0vzp3Mafp\"}}",
+    "at": "2026-12-05T22:08:03.801Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-05-show-slayer-5d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7715947028827883540)",
+    "at": "2026-12-05T22:16:26.246Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-06-show-slayer-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123159461091243) https://www.instagram.com/reel/Dgn6jsCkypb/",
+    "at": "2026-12-06T22:22:04.543Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-06-show-slayer-4d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716319582910334996)",
+    "at": "2026-12-06T22:22:19.722Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-06-show-fallout-0d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+    "at": "2026-12-07T02:59:26.926Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-06-show-fallout-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716390995105122325)",
+    "at": "2026-12-07T02:59:53.447Z"
   }
 ]
