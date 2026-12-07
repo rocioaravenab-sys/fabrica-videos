@@ -9,7 +9,7 @@
     "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   },
   "midosis": {
-    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
+    "instagram": { "usuario": "midosisglp", "conectada": true },
     "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
   },
   "lameno": {
