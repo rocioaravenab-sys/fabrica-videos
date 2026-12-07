@@ -83,6 +83,8 @@ jobs:
           # Video a Instagram por enlace (túnel propio desde este runner) para que aplique la música.
           IG_VIA_URL: "1"
           IG_TUNNEL: "1"
+          # Enlace firmado desde un borrador de release del repo; el video se borra al terminar.
+          GITHUB_TOKEN: ${{ github.token }}
           IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
           IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
           TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}
