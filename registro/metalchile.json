@@ -177,5 +177,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7716652205386696710)",
     "at": "2026-12-07T19:53:36.082Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-show-slaughter-to-prevail-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18052908830818693) https://www.instagram.com/reel/DgrdorYFJp8/",
+    "at": "2026-12-08T07:26:15.019Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-08-show-slaughter-to-prevail-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716830730181019668)",
+    "at": "2026-12-08T07:26:29.783Z"
   }
 ]
