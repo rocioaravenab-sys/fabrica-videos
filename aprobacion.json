@@ -4,7 +4,18 @@
     "aprobados": [
       "2026-12-02-show-babymetal-1d",
       "2026-12-02-show-decessus-1d",
-      "2026-12-02-show-surround-sessions-0d"
+      "2026-12-02-show-surround-sessions-0d",
+      "2026-12-08-show-slayer-2d",
+      "2026-12-09-show-myrath-0d",
+      "2026-12-09-show-slayer-1d",
+      "2026-12-10-show-from-wishes-30d",
+      "2026-12-10-show-slayer-0d",
+      "2026-12-11-show-critical-defiance-7d",
+      "2026-12-11-show-sleeping-with-sirens-0d",
+      "2026-12-12-show-bushido-0d",
+      "2026-12-12-show-chaicura-0d",
+      "2026-12-13-show-congreso-0d",
+      "2026-12-13-show-delisse-3d"
     ],
     "rechazados": [
       "2026-12-05-show-deep-purple-3d",
@@ -42,7 +53,8 @@
       "2026-12-09-07-sintomas-menos-conocidos",
       "2026-12-10-08-indice-kupperman",
       "2026-12-11-09-tendencias",
-      "2026-12-12-10-reporte-privado"
+      "2026-12-12-10-reporte-privado",
+      "2026-12-13-01-presentacion"
     ]
   },
   "miheroepixel": {
@@ -57,7 +69,8 @@
       "2026-12-09-jefe-final",
       "2026-12-10-dedicatoria",
       "2026-12-11-privacidad",
-      "2026-12-12-que-incluye"
+      "2026-12-12-que-incluye",
+      "2026-12-13-juega-el-ejemplo"
     ]
   }
 }
