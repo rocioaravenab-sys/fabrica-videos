@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X POST repos/rocioaravenab-sys/fabrica-videos/actions/workflows/publicar.yml/dispatches *)"
+    ]
+  }
+}
