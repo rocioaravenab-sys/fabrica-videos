@@ -193,5 +193,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7716830730181019668)",
     "at": "2026-12-08T07:26:29.783Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-show-slayer-2d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123441056051012) https://www.instagram.com/reel/DgtYQbjgSYm/",
+    "at": "2026-12-09T01:17:47.174Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-08-show-slayer-2d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717106787429763093)",
+    "at": "2026-12-09T01:18:10.326Z"
   }
 ]
