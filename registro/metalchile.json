@@ -138,5 +138,108 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7716390995105122325)",
     "at": "2026-12-07T02:59:53.447Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-show-slayer-3d",
+    "ok": false,
+    "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+    "at": "2026-12-07T19:10:15.503Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-07-show-slayer-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716641046066808839)",
+    "at": "2026-12-07T19:10:30.897Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-show-slayer-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18065149472546830) https://www.instagram.com/reel/DgqMkUjjvum/",
+    "at": "2026-12-07T19:37:53.764Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-aviso-deep-purple-nueva-fecha",
+    "slot": 0,
+    "ok": true,
+    "result": "publicado (17892800553624627) https://www.instagram.com/reel/DgqOUm0j7Y4/",
+    "at": "2026-12-07T19:53:12.187Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-07-aviso-deep-purple-nueva-fecha",
+    "slot": 0,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716652205386696710)",
+    "at": "2026-12-07T19:53:36.082Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-show-slaughter-to-prevail-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18052908830818693) https://www.instagram.com/reel/DgrdorYFJp8/",
+    "at": "2026-12-08T07:26:15.019Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-08-show-slaughter-to-prevail-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7716830730181019668)",
+    "at": "2026-12-08T07:26:29.783Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-show-slayer-2d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123441056051012) https://www.instagram.com/reel/DgtYQbjgSYm/",
+    "at": "2026-12-09T01:17:47.174Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-08-show-slayer-2d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717106787429763093)",
+    "at": "2026-12-09T01:18:10.326Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-show-myrath-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18110431414996647) https://www.instagram.com/reel/Dgt7aAkEk7U/",
+    "at": "2026-12-09T06:24:51.795Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-09-show-myrath-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717185752035100673)",
+    "at": "2026-12-09T06:25:17.198Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-show-slayer-1d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18499501777107240) https://www.instagram.com/reel/Dgu36uZFY7W/",
+    "at": "2026-12-09T15:13:34.151Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-09-show-slayer-1d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717322600556431381)",
+    "at": "2026-12-09T15:13:59.721Z"
   }
 ]

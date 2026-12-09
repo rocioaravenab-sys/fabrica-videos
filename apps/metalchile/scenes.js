@@ -46,7 +46,7 @@ export const SCENES = {
     const title = el('div', 'ptitle', box, rich(s.title));
     title.style.fontSize = `${s.size || titleSize(s.title.replace(/\*/g, ''))}px`;
     const meta = el('div', 'pmeta', box);
-    const rows = s.rows.map((r) => el('div', 'prow', meta, `<i>${r[0]}</i><span>${rich(r[1])}</span>`));
+    const rows = s.rows.map((r) => el('div', r[2] ? `prow ${r[2]}` : 'prow', meta, `<i>${r[0]}</i><span>${rich(r[1])}</span>`));
     const stamp = s.stamp ? el('div', 'stamp', root, rich(s.stamp)) : null;
     return (t) => {
       if (kicker) appear(kicker, t, s.first ? -0.3 : 0.05, 0.4, 20);
@@ -100,6 +100,7 @@ css.textContent = `
 .pmeta { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .prow { display: flex; gap: 18px; align-items: baseline; font-size: 46px; font-weight: 700; color: rgba(255,255,255,.92); }
 .prow i { font-style: normal; }
+.prow.old span { text-decoration: line-through; text-decoration-thickness: 5px; text-decoration-color: var(--accent); color: rgba(255,255,255,.55); }
 .stamp { position: absolute; right: 60px; top: 1260px; padding: 18px 34px; border: 8px solid var(--accent); border-radius: 20px; color: #fff; background: rgba(224,38,47,.85); font-family: var(--font-display); font-size: 92px; text-transform: uppercase; line-height: 1; }
 .agenda { position: absolute; left: 70px; right: 70px; top: 360px; height: 1160px; display: flex; flex-direction: column; justify-content: center; }
 .agenda h2 { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: 110px; line-height: 1; margin-bottom: 44px; }

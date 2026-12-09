@@ -42,13 +42,13 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: [metalchile, midosis, lameno, franco, miheroepixel]
+        app: [metalchile, midosis, lameno, miheroepixel]
     steps:
       - uses: actions/checkout@v4
       - name: ¿Hay algo que publicar?
         id: gate
         env:
-          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'franco' && (secrets.IG_FRANCO_TOKEN || secrets.TIKTOK_FRANCO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || '' }}
+          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || '' }}
         # Sin cuentas conectadas, o con el turno ya publicado (reintento programado), no se gasta tiempo en generar.
         # TikTok cuenta como conectado si existe tiktok/<app>.enc (ver engine/tiktok.mjs).
         run: |
@@ -83,6 +83,8 @@ jobs:
           # Video a Instagram por enlace (túnel propio desde este runner) para que aplique la música.
           IG_VIA_URL: "1"
           IG_TUNNEL: "1"
+          # Enlace firmado desde un borrador de release del repo; el video se borra al terminar.
+          GH_TOKEN: ${{ github.token }}
           IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
           IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
           TIKTOK_METALCHILE_TOKEN: ${{ secrets.TIKTOK_METALCHILE_TOKEN }}
@@ -101,12 +103,6 @@ jobs:
           YT_LAMENO_CLIENT_ID: ${{ secrets.YT_LAMENO_CLIENT_ID }}
           YT_LAMENO_CLIENT_SECRET: ${{ secrets.YT_LAMENO_CLIENT_SECRET }}
           YT_LAMENO_REFRESH_TOKEN: ${{ secrets.YT_LAMENO_REFRESH_TOKEN }}
-          IG_FRANCO_USER_ID: ${{ secrets.IG_FRANCO_USER_ID }}
-          IG_FRANCO_TOKEN: ${{ secrets.IG_FRANCO_TOKEN }}
-          TIKTOK_FRANCO_TOKEN: ${{ secrets.TIKTOK_FRANCO_TOKEN }}
-          YT_FRANCO_CLIENT_ID: ${{ secrets.YT_FRANCO_CLIENT_ID }}
-          YT_FRANCO_CLIENT_SECRET: ${{ secrets.YT_FRANCO_CLIENT_SECRET }}
-          YT_FRANCO_REFRESH_TOKEN: ${{ secrets.YT_FRANCO_REFRESH_TOKEN }}
           IG_MIHEROEPIXEL_USER_ID: ${{ secrets.IG_MIHEROEPIXEL_USER_ID }}
           IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
           TIKTOK_MIHEROEPIXEL_TOKEN: ${{ secrets.TIKTOK_MIHEROEPIXEL_TOKEN }}

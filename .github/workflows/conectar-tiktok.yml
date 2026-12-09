@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 
-concurrency: publicar
+concurrency: conectar-tiktok-${{ inputs.app }}
 
 jobs:
   conectar:

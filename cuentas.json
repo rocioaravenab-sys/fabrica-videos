@@ -1,23 +1,47 @@
 {
   "_nota": "Cuentas de cada app en cada red. 'conectada' = sus secretos ya están cargados en GitHub y la tarea diaria puede publicar ahí. Actualizar a mano al conectar una cuenta nueva.",
   "metalchile": {
-    "instagram": { "usuario": "metalchileconciertos", "conectada": true },
-    "tiktok": { "usuario": null, "conectada": true, "nota": "Conectada el 5 dic; los videos llegan a la bandeja de TikTok y se publican con un toque." }
+    "instagram": {
+      "usuario": "metalchileconciertos",
+      "conectada": true
+    },
+    "tiktok": {
+      "usuario": null,
+      "conectada": true,
+      "nota": "Conectada el 5 dic; los videos llegan a la bandeja de TikTok y se publican con un toque."
+    }
   },
   "miheroepixel": {
-    "instagram": { "usuario": "miheroepixel", "conectada": true },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
+    "instagram": {
+      "usuario": "miheroepixel",
+      "conectada": true
+    },
+    "tiktok": {
+      "usuario": null,
+      "conectada": false,
+      "nota": "Falta crear la cuenta."
+    }
   },
   "midosis": {
-    "instagram": { "usuario": "midosisglp", "conectada": true },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
+    "instagram": {
+      "usuario": "midosisglp",
+      "conectada": true
+    },
+    "tiktok": {
+      "usuario": "midosisglp",
+      "conectada": true,
+      "nota": "Conectada el 7 dic con el sandbox; los videos llegan a la bandeja de TikTok y se publican con un toque."
+    }
   },
   "lameno": {
-    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
-  },
-  "franco": {
-    "instagram": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." },
-    "tiktok": { "usuario": null, "conectada": false, "nota": "Falta crear la cuenta." }
+    "instagram": {
+      "usuario": "lamenoapp",
+      "conectada": true
+    },
+    "tiktok": {
+      "usuario": null,
+      "conectada": false,
+      "nota": "Falta crear la cuenta."
+    }
   }
 }

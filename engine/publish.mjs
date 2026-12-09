@@ -135,7 +135,64 @@ async function tunnelUrl(file) {
   return tunnel.base + key;
 }
 
+// Enlace desde GitHub: el video se sube como archivo de un borrador de release del propio repo (privado, no se ve)
+// y se entrega a Instagram el enlace firmado que da GitHub (vale ~5 minutos, sin sesión). Se borra apenas
+// Instagram termina de bajarlo, así no se acumula espacio. Necesita GH_TOKEN con contents: write.
+const GH_RELEASE = 'videos-temporales-instagram';
+const ghUploaded = [];
+async function gh(path, opts = {}) {
+  const r = await fetch(path.startsWith('https://') ? path : `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${path}`, {
+    ...opts,
+    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, 'X-GitHub-Api-Version': '2022-11-28', Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
+  });
+  if (!r.ok && r.status !== 302) throw new Error(`GitHub ${r.status} ${(await r.text()).slice(0, 120)}`);
+  return r;
+}
+async function ghRelease() {
+  const all = await (await gh('/releases?per_page=100')).json();
+  let rel = all.find((x) => x.name === GH_RELEASE && x.draft);
+  if (!rel) rel = await (await gh('/releases', { method: 'POST', body: JSON.stringify({ tag_name: GH_RELEASE, name: GH_RELEASE, draft: true, body: 'Videos de paso hacia Instagram. Se borran solos al publicar.' }) })).json();
+  return rel;
+}
+async function githubUrl(file) {
+  if (!process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY) throw new Error('falta GH_TOKEN');
+  const rel = await ghRelease();
+  // Limpia restos de corridas anteriores que se cortaron antes de borrar.
+  for (const a of rel.assets || []) await gh(`/releases/assets/${a.id}`, { method: 'DELETE' }).catch(() => {});
+  const name = `${Date.now()}-${file.split('/').pop()}`;
+  const up = await (
+    await gh(`https://uploads.github.com/repos/${process.env.GITHUB_REPOSITORY}/releases/${rel.id}/assets?name=${encodeURIComponent(name)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'video/mp4' },
+      body: readFileSync(file),
+    })
+  ).json();
+  ghUploaded.push(up.id);
+  const r = await gh(`/releases/assets/${up.id}`, { headers: { Accept: 'application/octet-stream' }, redirect: 'manual' });
+  const url = r.headers.get('location');
+  if (!url) throw new Error('GitHub no entregó el enlace firmado');
+  return url;
+}
+async function githubCleanup() {
+  while (ghUploaded.length) {
+    const id = ghUploaded.pop();
+    try {
+      await gh(`/releases/assets/${id}`, { method: 'DELETE' });
+      console.log('  Video temporal borrado de GitHub.');
+    } catch (e) {
+      console.log(`  No pude borrar el video temporal de GitHub (${e.message}); se borra en la próxima corrida.`);
+    }
+  }
+}
+
 async function tempUrl(file) {
+  try {
+    const url = await githubUrl(file);
+    console.log('  Enlace temporal (GitHub) listo.');
+    return url;
+  } catch (e) {
+    console.log(`  Enlace de GitHub falló (${e.message}); pruebo otras vías.`);
+  }
   if (process.env.IG_TUNNEL === '1') {
     try {
       const url = await tunnelUrl(file);
@@ -189,11 +246,27 @@ async function instagram(file, meta) {
   // Con música, Instagram solo la aplica si el video llega por un enlace público (con subida directa la ignoró;
   // comprobado el 2026-12-02: el Reel de Decessus por enlace sí sonó).
   // IG_VIA_URL=1: se deja el video 1 hora en Litterbox (gratis, se borra solo) y se publica desde ese enlace.
-  const viaUrl = song && process.env.IG_VIA_URL === '1';
+  let viaUrl = song && process.env.IG_VIA_URL === '1';
   if (viaUrl) {
-    q.delete('upload_type');
-    q.set('video_url', await tempUrl(file));
+    try {
+      const url = await tempUrl(file);
+      q.delete('upload_type');
+      q.set('video_url', url);
+    } catch (e) {
+      // Mejor publicar sin música que no publicar.
+      console.log(`  ${e.message}; subo el video directo (sin la música de Instagram).`);
+      viaUrl = false;
+      q.delete('audio_configuration');
+    }
   }
+  try {
+    return await igContainer(GRAPH, user, token, q, viaUrl, file, size);
+  } finally {
+    await githubCleanup();
+  }
+}
+
+async function igContainer(GRAPH, user, token, q, viaUrl, file, size) {
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
   if (!viaUrl)
     await json(
@@ -337,7 +410,7 @@ if (args.includes('--check')) {
     if (!tk) console.log(`TikTok: sin conectar (falta tiktok/${app}.enc o TIKTOK_CLIENT_KEY/SECRET)`);
     else {
       const u = await tiktokWho(tk);
-      console.log(`TikTok: token válido para ${u.display_name}`);
+      console.log(`TikTok: token válido para ${u.username ? "@" + u.username : "?"} (nombre: ${u.display_name}, open_id ${String(u.open_id).slice(0, 8)}…)`);
     }
   } catch (e) {
     console.log(`TikTok: el token no funciona: ${e.message}`);

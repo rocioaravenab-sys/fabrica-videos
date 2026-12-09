@@ -27,9 +27,8 @@ const fileFor = (app) => join(ROOT, 'tiktok', `${app}.enc`);
 const keyFor = (secret) => createHash('sha256').update(`fabrica-videos:${secret}`).digest();
 
 function creds() {
-  // Sin espacios ni saltos de línea que se cuelan al pegar el secreto.
-  const key = (process.env.TIKTOK_CLIENT_KEY || '').trim();
-  const secret = (process.env.TIKTOK_CLIENT_SECRET || '').trim();
+  const key = process.env.TIKTOK_CLIENT_KEY;
+  const secret = process.env.TIKTOK_CLIENT_SECRET;
   return key && secret ? { key, secret } : null;
 }
 
@@ -72,11 +71,17 @@ export async function accessToken(app) {
   return t.access_token;
 }
 
+// username necesita user.info.profile; con solo user.info.basic se pide open_id y display_name.
 export async function whoami(token) {
-  const res = await fetch(`${API}/user/info/?fields=open_id,display_name`, { headers: { Authorization: `Bearer ${token}` } });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || (body.error && body.error.code !== 'ok')) throw new Error(`${res.status} ${JSON.stringify(body).slice(0, 300)}`);
-  return body.data.user;
+  let last;
+  for (const fields of ['open_id,display_name,username', 'open_id,display_name']) {
+    const res = await fetch(`${API}/user/info/?fields=${fields}`, { headers: { Authorization: `Bearer ${token}` } });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && (!body.error || body.error.code === 'ok')) return body.data.user;
+    last = new Error(`${res.status} ${JSON.stringify(body).slice(0, 300)}`);
+    if (body.error?.code !== 'scope_not_authorized') break;
+  }
+  throw last;
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -103,7 +108,7 @@ if (isMain) {
     let who = '';
     try {
       const u = await whoami(t.access_token);
-      who = ` ${u.display_name}`;
+      who = ` @${u.username || '?'} (${u.display_name})`;
     } catch (e) {
       who = ` (no pude leer el usuario: ${e.message})`;
     }
@@ -116,7 +121,7 @@ if (isMain) {
     }
     const u = await whoami(token);
     const tok = load(app, creds().secret);
-    console.log(`TikTok de ${app}: token válido para ${u.display_name}. Permisos: ${tok.scope}. El de actualización vence ${tok.vence_actualizacion?.slice(0, 10)}.`);
+    console.log(`TikTok de ${app}: token válido para @${u.username || '?'} (${u.display_name}). Permisos: ${tok.scope}. El de actualización vence ${tok.vence_actualizacion?.slice(0, 10)}.`);
   } else {
     console.log(`Comando desconocido: ${cmd}`);
     process.exit(2);

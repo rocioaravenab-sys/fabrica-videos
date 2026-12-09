@@ -30,5 +30,29 @@
     "ok": true,
     "result": "publicado (18101383676423012) https://www.instagram.com/reel/Dgn6_vqBkC8/",
     "at": "2026-12-06T22:25:42.293Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-como-funciona",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17895255822455416) https://www.instagram.com/reel/DgqJ-SAhOAf/",
+    "at": "2026-12-07T19:15:03.410Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-ayudantes",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123572572973887) https://www.instagram.com/reel/DgtZM1vsRHO/",
+    "at": "2026-12-09T01:25:52.220Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-jefe-final",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18141655336648858) https://www.instagram.com/reel/Dgu579KMp6d/",
+    "at": "2026-12-09T15:31:09.261Z"
   }
 ]

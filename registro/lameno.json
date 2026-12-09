@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "net": "instagram",
+    "video": "2026-12-07-05-boton-de-calma",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17960863518268154) https://www.instagram.com/reel/DgqSk13hSvC/",
+    "at": "2026-12-07T20:30:13.293Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-07-que-es-lameno",
+    "slot": 0,
+    "ok": true,
+    "result": "publicado (18105577004426727) https://www.instagram.com/reel/DgqTIX-t78f/",
+    "at": "2026-12-07T20:35:04.621Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-07-que-es-lameno",
+    "slot": 0,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717044516309452818)",
+    "at": "2026-12-08T21:15:27.832Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-08-06-ciclos-irregulares",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18203503456390786) https://www.instagram.com/reel/DgtY3ZBskq7/",
+    "at": "2026-12-09T01:22:57.910Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-08-06-ciclos-irregulares",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717108332493965320)",
+    "at": "2026-12-09T01:23:24.847Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-07-sintomas-menos-conocidos",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17930058390200537) https://www.instagram.com/reel/Dgu5oa9htVc/",
+    "at": "2026-12-09T15:28:27.793Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-09-07-sintomas-menos-conocidos",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717326278243764276)",
+    "at": "2026-12-09T15:28:53.263Z"
+  }
+]

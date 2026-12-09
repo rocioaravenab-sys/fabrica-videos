@@ -35,9 +35,6 @@ jobs:
           IG_LAMENO_USER_ID: ${{ secrets.IG_LAMENO_USER_ID }}
           IG_LAMENO_TOKEN: ${{ secrets.IG_LAMENO_TOKEN }}
           TIKTOK_LAMENO_TOKEN: ${{ secrets.TIKTOK_LAMENO_TOKEN }}
-          IG_FRANCO_USER_ID: ${{ secrets.IG_FRANCO_USER_ID }}
-          IG_FRANCO_TOKEN: ${{ secrets.IG_FRANCO_TOKEN }}
-          TIKTOK_FRANCO_TOKEN: ${{ secrets.TIKTOK_FRANCO_TOKEN }}
           IG_MIHEROEPIXEL_USER_ID: ${{ secrets.IG_MIHEROEPIXEL_USER_ID }}
           IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
           TIKTOK_MIHEROEPIXEL_TOKEN: ${{ secrets.TIKTOK_MIHEROEPIXEL_TOKEN }}
