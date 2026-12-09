@@ -410,7 +410,7 @@ if (args.includes('--check')) {
     if (!tk) console.log(`TikTok: sin conectar (falta tiktok/${app}.enc o TIKTOK_CLIENT_KEY/SECRET)`);
     else {
       const u = await tiktokWho(tk);
-      console.log(`TikTok: token válido para @${u.username || '?'} (${u.display_name})`);
+      console.log(`TikTok: token válido para ${u.username ? "@" + u.username : "?"} (nombre: ${u.display_name}, open_id ${String(u.open_id).slice(0, 8)}…)`);
     }
   } catch (e) {
     console.log(`TikTok: el token no funciona: ${e.message}`);

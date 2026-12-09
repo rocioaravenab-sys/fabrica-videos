@@ -71,11 +71,17 @@ export async function accessToken(app) {
   return t.access_token;
 }
 
+// username necesita user.info.profile; con solo user.info.basic se pide open_id y display_name.
 export async function whoami(token) {
-  const res = await fetch(`${API}/user/info/?fields=open_id,display_name,username`, { headers: { Authorization: `Bearer ${token}` } });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || (body.error && body.error.code !== 'ok')) throw new Error(`${res.status} ${JSON.stringify(body).slice(0, 300)}`);
-  return body.data.user;
+  let last;
+  for (const fields of ['open_id,display_name,username', 'open_id,display_name']) {
+    const res = await fetch(`${API}/user/info/?fields=${fields}`, { headers: { Authorization: `Bearer ${token}` } });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && (!body.error || body.error.code === 'ok')) return body.data.user;
+    last = new Error(`${res.status} ${JSON.stringify(body).slice(0, 300)}`);
+    if (body.error?.code !== 'scope_not_authorized') break;
+  }
+  throw last;
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
