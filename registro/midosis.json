@@ -29,5 +29,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717107931698710529)",
     "at": "2026-12-09T01:21:14.188Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-07-reporte-en-pdf",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17916972603352586) https://www.instagram.com/reel/Dgu5ML5uOE4/",
+    "at": "2026-12-09T15:24:38.339Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-09-07-reporte-en-pdf",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717325110319007751)",
+    "at": "2026-12-09T15:26:15.779Z"
   }
 ]
