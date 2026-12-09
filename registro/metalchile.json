@@ -209,5 +209,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717106787429763093)",
     "at": "2026-12-09T01:18:10.326Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-09-show-myrath-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18110431414996647) https://www.instagram.com/reel/Dgt7aAkEk7U/",
+    "at": "2026-12-09T06:24:51.795Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-09-show-myrath-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717185752035100673)",
+    "at": "2026-12-09T06:25:17.198Z"
   }
 ]
