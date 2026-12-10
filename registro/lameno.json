@@ -54,5 +54,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717326278243764276)",
     "at": "2026-12-09T15:28:53.263Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-10-08-indice-kupperman",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17963077851294491) https://www.instagram.com/reel/DgwbodSyDeh/",
+    "at": "2026-12-10T05:44:46.421Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-10-08-indice-kupperman",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717544173922158613)",
+    "at": "2026-12-10T05:45:11.679Z"
   }
 ]
