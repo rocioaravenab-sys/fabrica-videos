@@ -257,5 +257,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717540633992529921)",
     "at": "2026-12-10T05:40:14.475Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-10-show-from-wishes-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (17999733987112855) https://www.instagram.com/reel/Dgw6AyZBOax/",
+    "at": "2026-12-10T10:10:12.586Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-10-show-from-wishes-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717615521021134869)",
+    "at": "2026-12-10T10:10:36.446Z"
   }
 ]
