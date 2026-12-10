@@ -45,5 +45,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717325110319007751)",
     "at": "2026-12-09T15:26:15.779Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-10-08-proteina-y-agua",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17997074103080630) https://www.instagram.com/reel/DgwbWTSTVPa/",
+    "at": "2026-12-10T05:42:20.996Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-10-08-proteina-y-agua",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717545476167092242)",
+    "at": "2026-12-10T05:42:47.087Z"
   }
 ]
