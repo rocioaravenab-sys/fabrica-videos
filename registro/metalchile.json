@@ -273,5 +273,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717615521021134869)",
     "at": "2026-12-10T10:10:36.446Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-11-show-el-primer-automata-0d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18062053166577112) https://www.instagram.com/reel/DgzNBMxB0Dn/",
+    "at": "2026-12-11T07:35:07.482Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-11-show-el-primer-automata-0d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7717946181502076935)",
+    "at": "2026-12-11T07:35:32.903Z"
   }
 ]
