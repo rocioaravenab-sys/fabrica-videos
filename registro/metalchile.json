@@ -289,5 +289,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7717946181502076935)",
     "at": "2026-12-11T07:35:32.903Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-11-show-sleeping-with-sirens-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (17967677049212746) https://www.instagram.com/reel/DgznSX6hjJz/",
+    "at": "2026-12-11T11:24:27.585Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-11-show-sleeping-with-sirens-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7718005349974050836)",
+    "at": "2026-12-11T11:24:52.955Z"
   }
 ]
