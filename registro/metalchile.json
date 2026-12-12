@@ -305,5 +305,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718005349974050836)",
     "at": "2026-12-11T11:24:52.955Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-12-show-fiebre-septica-0d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18123154163096270) https://www.instagram.com/reel/Dg1x-qWs5op/",
+    "at": "2026-12-12T07:36:18.435Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-12-show-fiebre-septica-0d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7718317718411364359)",
+    "at": "2026-12-12T07:36:43.503Z"
   }
 ]
