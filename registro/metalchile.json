@@ -321,5 +321,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718317718411364359)",
     "at": "2026-12-12T07:36:43.503Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-12-show-chaicura-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18128852911931740) https://www.instagram.com/reel/Dg2OXJbBxrR/",
+    "at": "2026-12-12T11:44:32.107Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-12-show-chaicura-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7718381666514831368)",
+    "at": "2026-12-12T11:44:58.416Z"
   }
 ]
