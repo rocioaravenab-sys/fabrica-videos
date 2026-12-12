@@ -1,0 +1,52 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-10",
+  "slot": 1,
+  "id": "dedicatoria",
+  "artist": null,
+  "caption": "Al comenzar el juego aparece tu dedicatoria ❤️ \"Para Tomás, nuestro héroe valiente. ¡Feliz Navidad!\" Un regalo que se juega y se guarda.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 5 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Tu dedicatoria al comenzar el juego",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "“Para Tomás, nuestro *héroe valiente*. ¡Feliz Navidad!”",
+        "sub": "Tu dedicatoria aparece al empezar el juego.",
+        "dur": 3.4,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/jefe-conejo.webm",
+        "label": "Y después… *¡a la aventura!*",
+        "note": "3 lugares que tú eliges: casa, plaza, campo o mall",
+        "from": 1,
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "*$14.990* · pide hasta el 15 de diciembre"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

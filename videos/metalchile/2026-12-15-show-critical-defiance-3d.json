@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-15",
+  "slot": 1,
+  "id": "show-critical-defiance-3d",
+  "artist": "CRITICAL DEFIANCE",
+  "caption": "Faltan 3 días para CRITICAL DEFIANCE + decessus + Dorso y más 🤘\n\n📅 viernes 18 de diciembre\n📍 Teatro Cariola, Santiago\n🎟️ Desde $12.000 en Passline\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#CRITICALDEFIANCE #Santiago #metalchile #metal #conciertoschile #metalhead",
+  "title": "Faltan 3 días: CRITICAL DEFIANCE + decessus + Dorso y más",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Faltan 3 días",
+        "title": "CRITICAL DEFIANCE + decessus + Dorso y más",
+        "rows": [
+          [
+            "📅",
+            "viernes 18 de diciembre"
+          ],
+          [
+            "📍",
+            "Teatro Cariola, Santiago"
+          ],
+          [
+            "🎟️",
+            "Desde $12.000 en Passline"
+          ]
+        ],
+        "image": "/cache/90fe98587d587c50.img",
+        "stamp": null,
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Todos los conciertos de metal en Chile"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

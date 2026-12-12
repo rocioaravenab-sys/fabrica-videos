@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-13",
+  "slot": 1,
+  "id": "garra-y-ficha",
+  "artist": null,
+  "caption": "¿Ya rescataste a Orejita Chueca? 🐰 El final te espera.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "¿Ya rescataste a Orejita Chueca?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Ya rescataste a *Orejita Chueca*?",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/garra-y-ficha.webm",
+        "label": "¡La Garra!",
+        "note": "El final te espera",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

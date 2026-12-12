@@ -1,0 +1,195 @@
+{
+  "app": "midosis",
+  "date": "2026-12-14",
+  "slot": 1,
+  "id": "12-antes-del-control-medico",
+  "artist": null,
+  "caption": "5 preguntas que conviene llevar respondidas a tu control. La app las junta en un PDF y te avisa dos días antes. Guárdalo para tu próxima consulta.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#ControlMédico #GLP1 #TratamientoGLP1 #SaludDigital",
+  "title": "5 preguntas que conviene llevar respondidas a tu control",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Antes del control médico: *lleva esto respondido*",
+        "sub": null,
+        "dur": 3.2
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "¿Te pusiste todas las dosis?",
+        "dur": 6,
+        "tag": "1",
+        "from": {
+          "y": 0.3
+        },
+        "to": {
+          "y": 0.33,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.065,
+          "y": 0.37,
+          "w": 0.43,
+          "h": 0.096,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "¿Cómo cambió tu peso?",
+        "dur": 6,
+        "tag": "2",
+        "cont": true,
+        "from": {
+          "y": 0.33,
+          "z": 1.06
+        },
+        "to": {
+          "y": 0.33,
+          "z": 1.1
+        },
+        "hl": {
+          "x": 0.505,
+          "y": 0.37,
+          "w": 0.43,
+          "h": 0.096,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "¿Qué síntomas tuviste y cuántos días?",
+        "dur": 6,
+        "tag": "3",
+        "cont": true,
+        "from": {
+          "y": 0.33,
+          "z": 1.1
+        },
+        "to": {
+          "y": 0.42,
+          "z": 1.1
+        },
+        "hl": {
+          "x": 0.05,
+          "y": 0.573,
+          "w": 0.9,
+          "h": 0.03,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "¿Cuánta proteína y agua estás tomando?",
+        "dur": 6,
+        "tag": "4",
+        "cont": true,
+        "from": {
+          "y": 0.42,
+          "z": 1.1
+        },
+        "to": {
+          "y": 0.4,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.065,
+          "y": 0.47,
+          "w": 0.87,
+          "h": 0.096,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "¿Qué quieres preguntar tú?",
+        "dur": 6,
+        "tag": "5",
+        "cont": true,
+        "from": {
+          "y": 0.4,
+          "z": 1.06
+        },
+        "to": {
+          "y": 0.58,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.63,
+          "w": 0.94,
+          "h": 0.162,
+          "at": 1.8
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Todo sale en un PDF para compartir",
+        "dur": 4.2,
+        "cont": true,
+        "from": {
+          "y": 0.58,
+          "z": 1.06
+        },
+        "to": {
+          "y": 0.63,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.805,
+          "w": 0.94,
+          "h": 0.062,
+          "at": 1.1
+        },
+        "light": true
+      },
+      {
+        "type": "notif",
+        "dur": 4.4,
+        "now": "ahora",
+        "time": "10:00",
+        "label": "Y la app te avisa dos días antes",
+        "title": "Tu control es el jueves 15 de octubre",
+        "body": "Genera tu resumen en PDF y anota tus preguntas para la consulta."
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

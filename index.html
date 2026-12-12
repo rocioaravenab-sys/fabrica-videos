@@ -1,0 +1,329 @@
+<title>Fábrica de videos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Mesa de revisión: resumen de cuentas arriba, filtros fijos, y los videos agrupados por día de publicación. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --line: #e1e4ea; --fg: #17191f; --muted: #5d6472; --accent: #3d4bd6; --accent-fg: #ffffff;
+  --ok: #1d7a46; --ok-bg: #e3f4ea; --plan: #2457b8; --plan-bg: #e5edfb; --wait: #9a5b00; --wait-bg: #fcf0d9;
+  --bad: #b3261e; --bad-bg: #fbe5e3; --off: #6b7280; --off-bg: #eef0f3;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #1a1d24; --line: #2c313b; --fg: #eceef3; --muted: #9aa2b1; --accent: #8c96ff; --accent-fg: #11131a;
+  --ok: #6fd39a; --ok-bg: #173325; --plan: #8fb4ff; --plan-bg: #1b2a45; --wait: #f2c26b; --wait-bg: #3a2c12;
+  --bad: #ff8f86; --bad-bg: #42201d; --off: #9aa2b1; --off-bg: #252932; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #1a1d24; --line: #2c313b; --fg: #eceef3; --muted: #9aa2b1; --accent: #8c96ff; --accent-fg: #11131a;
+  --ok: #6fd39a; --ok-bg: #173325; --plan: #8fb4ff; --plan-bg: #1b2a45; --wait: #f2c26b; --wait-bg: #3a2c12;
+  --bad: #ff8f86; --bad-bg: #42201d; --off: #9aa2b1; --off-bg: #252932; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45 }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0 }
+h1 { font-size: 26px; letter-spacing: -0.01em }
+h2 { font-size: 17px }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px }
+.sub { color: var(--muted) }
+button { font: inherit; cursor: pointer }
+button:focus-visible, a:focus-visible, summary:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+a { color: var(--accent) }
+
+/* Cuentas */
+.accounts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; margin-bottom: 18px }
+table { width: 100%; border-collapse: collapse; min-width: 720px }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle }
+tr:last-child td { border-bottom: 0 }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600 }
+td.num { font-variant-numeric: tabular-nums }
+.appname { display: flex; align-items: center; gap: 8px; font-weight: 600 }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c) }
+.acc { display: flex; flex-direction: column; gap: 2px }
+.acc small { color: var(--muted) }
+
+/* Píldoras de estado */
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--off-bg); color: var(--off) }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+.s-ok { background: var(--ok-bg); color: var(--ok) } .s-plan { background: var(--plan-bg); color: var(--plan) }
+.s-wait { background: var(--wait-bg); color: var(--wait) } .s-bad { background: var(--bad-bg); color: var(--bad) }
+.s-off { background: var(--off-bg); color: var(--off) }
+
+/* Filtros */
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.row .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; min-width: 64px }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 4px 11px; display: inline-flex; align-items: center; gap: 6px }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7 }
+
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--wait-bg); color: var(--fg); border-radius: var(--r); padding: 10px 14px; margin-block: 10px }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 6px 12px; font-weight: 500 }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent) }
+.btn[disabled] { opacity: .55; cursor: default }
+
+/* Días y tarjetas */
+.day { margin-top: 22px }
+.day h2 { display: flex; gap: 10px; align-items: baseline; margin-bottom: 10px }
+.day h2 small { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 13px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0 }
+.media { aspect-ratio: 9 / 16; max-width: 100%; background: #000; position: relative }
+.media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block }
+.media .none { position: absolute; inset: 0; display: grid; place-items: center; color: #c9ccd3; text-align: center; padding: 16px; font-size: 13px; background: #1d2027 }
+.body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--muted) }
+.meta .appname { font-weight: 600; color: var(--fg); font-size: 12px }
+.title { font-weight: 600; overflow-wrap: anywhere }
+.nets { display: flex; flex-direction: column; gap: 4px }
+.net { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px }
+.net .who { color: var(--muted) }
+.acts { display: flex; gap: 6px }
+.acts .btn { flex: 1; padding: 6px 8px }
+.acts .btn[aria-pressed="true"].yes { background: var(--ok-bg); color: var(--ok); border-color: var(--ok) }
+.acts .btn[aria-pressed="true"].no { background: var(--bad-bg); color: var(--bad); border-color: var(--bad) }
+.note { font-size: 12px; color: var(--wait) }
+details { font-size: 12px; color: var(--muted) }
+details p { white-space: pre-wrap; margin: 6px 0 0; color: var(--fg); overflow-wrap: anywhere }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 28px; text-align: center; color: var(--muted); margin-top: 20px }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Fábrica de videos</h1>
+      <div class="sub" id="generado">Cargando el estado de los videos…</div>
+    </div>
+    <div class="sub">Turnos: 12:00 y 19:00 (hora de Chile)</div>
+  </header>
+
+  <section class="accounts" aria-label="Cuentas">
+    <table>
+      <thead><tr><th>Producto</th><th>Modo</th><th>Instagram</th><th>TikTok</th><th>Por aprobar</th><th>Publicados (14 días)</th><th>Próximo</th></tr></thead>
+      <tbody id="cuentas"><tr><td colspan="7" class="sub">Cargando…</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="filters">
+    <div class="row" id="f-app"><span class="lbl">Producto</span></div>
+    <div class="row" id="f-red"><span class="lbl">Cuenta</span></div>
+    <div class="row" id="f-ver"><span class="lbl">Mostrar</span></div>
+  </div>
+
+  <div class="banner" id="pendientes" hidden></div>
+  <main id="lista"></main>
+</div>
+
+<script>
+const TRIGGER_ID = "trig_01TN589gp7nJbvJpe1dBy2TG"; // tarea programada que aplica las decisiones y actualiza el panel
+const COLORS = { metalchile: "#d6452f", miheroepixel: "#e0a100", midosis: "#1f9e8f", lameno: "#9b5de5", franco: "#3a86ff" };
+const NETS = { instagram: "Instagram", tiktok: "TikTok" };
+const HORA = { 1: "12:00", 2: "19:00" };
+
+let E = null;                       // estado.json
+let decisiones = new Map();         // "<app>__<name>" → {decision, at}
+let db = null, mcp = null, canFire = false;
+const F = { app: "todos", red: "todas", ver: "proximos" };
+try { Object.assign(F, JSON.parse(localStorage.getItem("filtros") || "{}")); } catch {}
+const saveF = () => { try { localStorage.setItem("filtros", JSON.stringify(F)); } catch {} };
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k);
+  return n;
+};
+const pill = (cls, text, title) => el("span", { class: `pill ${cls}`, text, title });
+
+// Hora de Chile → instante real (considera horario de verano).
+function chileTime(date, hhmm) {
+  const probe = new Date(`${date}T16:00:00Z`);
+  const off = new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", timeZoneName: "shortOffset" }).formatToParts(probe).find((p) => p.type === "timeZoneName")?.value || "GMT-3";
+  const m = /GMT([+-]\d+)/.exec(off); const h = m ? Number(m[1]) : -3;
+  const sign = h <= 0 ? "-" : "+";
+  return new Date(`${date}T${hhmm}:00${sign}${String(Math.abs(h)).padStart(2, "0")}:00`);
+}
+const hoyChile = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Santiago" });
+const fechaLarga = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const hace = (iso) => {
+  const min = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (min < 2) return "recién"; if (min < 60) return `hace ${min} min`;
+  const h = Math.round(min / 60); return h < 36 ? `hace ${h} h` : `hace ${Math.round(h / 24)} días`;
+};
+const appOf = (id) => E.apps.find((a) => a.id === id);
+const key = (v) => `${v.app}__${v.name}`;
+
+// Aprobación vigente: la del repositorio, o la que se marcó en el panel y aún no se aplica.
+function aprob(v) {
+  const d = decisiones.get(key(v)); const auto = appOf(v.app)?.auto;
+  const panel = !d ? null : d.decision === "aprobar" ? "aprobado" : d.decision === "rechazar" ? "rechazado" : auto ? "auto" : "pendiente";
+  const repo = v.aprobacion;
+  return { valor: panel ?? repo, sinAplicar: panel != null && panel !== repo };
+}
+const publicado = (v) => Object.values(v.redes || {}).some((r) => r.ok);
+
+function netState(v, net) {
+  const r = v.redes?.[net]; const a = appOf(v.app); const c = a.cuentas[net] || {};
+  if (r?.ok) return r.bandeja ? { cls: "s-ok", t: "En bandeja de TikTok" } : { cls: "s-ok", t: "Publicado", url: r.url, at: r.at };
+  if (!c.conectada) return { cls: "s-off", t: c.usuario ? "Cuenta sin conectar" : "Sin cuenta", title: c.nota };
+  const ap = aprob(v).valor;
+  if (ap === "rechazado") return { cls: "s-off", t: "No se publica" };
+  const hora = HORA[v.slot]; const cuando = hora ? chileTime(v.date, hora) : null;
+  const pasado = cuando ? Date.now() > cuando.getTime() + 3 * 3600e3 : v.date < hoyChile();
+  if (ap === "pendiente") return pasado ? { cls: "s-off", t: "No se aprobó a tiempo" } : { cls: "s-wait", t: "Falta aprobar" };
+  if (pasado) return r ? { cls: "s-bad", t: "Falló", title: r.error } : { cls: "s-bad", t: "No salió" };
+  if (cuando && Date.now() > cuando.getTime()) return { cls: "s-plan", t: "Publicándose" };
+  return { cls: "s-plan", t: "Programado" };
+}
+
+function pasaFiltro(v) {
+  const hoy = hoyChile();
+  if (F.app !== "todos" && v.app !== F.app) return false;
+  const nets = F.red === "todas" ? Object.keys(NETS) : [F.red];
+  if (F.red !== "todas") { const c = appOf(v.app).cuentas[F.red]; if (!c.conectada && !v.redes?.[F.red]) return false; }
+  if (F.ver === "revisar") return v.date >= hoy && aprob(v).valor === "pendiente" && !publicado(v);
+  if (F.ver === "proximos") return v.date >= hoy;
+  if (F.ver === "publicados") return nets.some((n) => v.redes?.[n]?.ok);
+  return true;
+}
+
+async function decidir(v, decision) {
+  if (!db) return;
+  const ref = db.collection("decisiones").doc(key(v));
+  try {
+    await ref.set({ app: v.app, name: v.name, decision, at: new Date().toISOString() });
+  } catch (e) {
+    alertBox(`No se pudo guardar la decisión (${e.message || e.code}). Vuelve a intentarlo.`);
+  }
+}
+function alertBox(msg) { const b = $("#pendientes"); b.hidden = false; b.replaceChildren(el("span", { text: msg })); }
+
+function card(v) {
+  const a = appOf(v.app); const ap = aprob(v); const hecho = publicado(v);
+  const media = el("div", { class: "media" },
+    v.video ? el("video", { src: v.video, poster: v.portada, controls: true, preload: "none", playsinline: true, "aria-label": v.title })
+      : v.portada ? el("img", { src: v.portada, alt: v.title })
+      : el("div", { class: "none", text: hecho ? "El video ya se publicó; ábrelo en la red." : "Este video aún no está generado." }));
+  const nets = el("div", { class: "nets" }, Object.keys(NETS).filter((n) => F.red === "todas" || F.red === n).map((n) => {
+    const s = netState(v, n); const c = a.cuentas[n];
+    const label = s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener" }, pill(s.cls, `${s.t} ↗`, s.at ? new Date(s.at).toLocaleString("es-CL") : null)) : pill(s.cls, s.t, s.title);
+    return el("div", { class: "net" }, el("span", { class: "who", text: NETS[n] + (c?.usuario ? ` @${c.usuario}` : "") }), label);
+  }));
+  const apTxt = { auto: ["s-ok", "Automático"], aprobado: ["s-ok", "Aprobado"], rechazado: ["s-bad", "Rechazado"], pendiente: ["s-wait", "Por aprobar"] }[ap.valor];
+  const acts = hecho || !db ? null : el("div", { class: "acts" },
+    el("button", { class: "btn yes", "aria-pressed": String(ap.valor === "aprobado" || ap.valor === "auto"),
+      onclick: () => decidir(v, ap.valor === "aprobado" ? "pendiente" : "aprobar"), text: ap.valor === "aprobado" ? "Aprobado ✓" : ap.valor === "auto" ? "Automático" : "Aprobar" }),
+    el("button", { class: "btn no", "aria-pressed": String(ap.valor === "rechazado"),
+      onclick: () => decidir(v, ap.valor === "rechazado" ? "pendiente" : "rechazar"), text: ap.valor === "rechazado" ? "Rechazado" : "Rechazar" }));
+  return el("article", { class: "card", style: `--c:${COLORS[v.app] || "var(--accent)"}` },
+    media,
+    el("div", { class: "body" },
+      el("div", { class: "meta" }, el("span", { class: "appname" }, el("span", { class: "dot" }), a.nombre), el("span", { text: HORA[v.slot] || "Especial" })),
+      el("div", { class: "title", text: v.title }),
+      el("div", {}, pill(apTxt[0], apTxt[1])),
+      ap.sinAplicar ? el("div", { class: "note", text: "Marcado aquí; se aplica antes del próximo turno." }) : null,
+      nets, acts,
+      v.caption ? el("details", {}, el("summary", { text: "Texto de la publicación" }), el("p", { text: v.caption })) : null));
+}
+
+function renderCuentas() {
+  const hoy = hoyChile(); const desde = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+  $("#cuentas").replaceChildren(...E.apps.map((a) => {
+    const vids = E.videos.filter((v) => v.app === a.id);
+    const porAprobar = vids.filter((v) => v.date >= hoy && aprob(v).valor === "pendiente" && !publicado(v)).length;
+    const pub = vids.filter((v) => v.date >= desde && publicado(v)).length;
+    const prox = vids.filter((v) => v.date >= hoy && !publicado(v) && ["aprobado", "auto"].includes(aprob(v).valor)).sort((x, y) => (x.date + x.slot).localeCompare(y.date + y.slot))[0];
+    const acc = (n) => { const c = a.cuentas[n] || {}; return el("div", { class: "acc" },
+      c.conectada ? pill("s-ok", "Conectada") : c.usuario ? pill("s-wait", "Sin conectar") : pill("s-off", "Sin cuenta"),
+      el("small", { text: c.usuario ? `@${c.usuario}` : c.nota || "" })); };
+    return el("tr", { style: `--c:${COLORS[a.id] || "var(--accent)"}` },
+      el("td", {}, el("span", { class: "appname" }, el("span", { class: "dot" }), a.nombre)),
+      el("td", { text: a.auto ? "Automático" : "Con aprobación" }),
+      el("td", {}, acc("instagram")), el("td", {}, acc("tiktok")),
+      el("td", { class: "num" }, porAprobar ? pill("s-wait", String(porAprobar)) : el("span", { class: "sub", text: "0" })),
+      el("td", { class: "num", text: String(pub) }),
+      el("td", { text: prox ? `${fechaLarga(prox.date).replace(/^\w+ /, "")}, ${HORA[prox.slot] || ""}` : "—" }));
+  }));
+}
+
+function renderFiltros() {
+  const hoy = hoyChile();
+  const chip = (grp, val, label, n, color) => el("button", { class: "chip", "aria-pressed": String(F[grp] === val), onclick: () => { F[grp] = val; saveF(); render(); } },
+    color ? el("span", { class: "dot", style: `--c:${color}` }) : null, label, n != null ? el("span", { class: "n", text: String(n) }) : null);
+  const cuenta = (pred) => E.videos.filter((v) => (F.app === "todos" || v.app === F.app) && pred(v)).length;
+  $("#f-app").replaceChildren(el("span", { class: "lbl", text: "Producto" }), chip("app", "todos", "Todos"),
+    ...E.apps.map((a) => chip("app", a.id, a.nombre, null, COLORS[a.id])));
+  $("#f-red").replaceChildren(el("span", { class: "lbl", text: "Cuenta" }), chip("red", "todas", "Todas"), chip("red", "instagram", "Instagram"), chip("red", "tiktok", "TikTok"));
+  $("#f-ver").replaceChildren(el("span", { class: "lbl", text: "Mostrar" }),
+    chip("ver", "revisar", "Por aprobar", cuenta((v) => v.date >= hoy && aprob(v).valor === "pendiente" && !publicado(v))),
+    chip("ver", "proximos", "Próximos", cuenta((v) => v.date >= hoy)),
+    chip("ver", "publicados", "Publicados", cuenta(publicado)),
+    chip("ver", "todo", "Todo", cuenta(() => true)));
+}
+
+function renderBanner() {
+  const b = $("#pendientes");
+  const sin = E.videos.filter((v) => aprob(v).sinAplicar);
+  if (!sin.length) { b.hidden = true; return; }
+  b.hidden = false;
+  const kids = [el("span", { text: `${sin.length} decisión${sin.length > 1 ? "es" : ""} marcada${sin.length > 1 ? "s" : ""} aquí todavía sin aplicar. Se aplican solas a las 11:20 y 18:20, antes de cada turno.` })];
+  if (canFire) kids.push(el("button", { class: "btn primary", text: "Aplicar ahora", onclick: async (ev) => {
+    ev.target.disabled = true; ev.target.textContent = "Aplicando…";
+    try { await mcp.callTool("Claude Code Remote", "fire_trigger", { trigger_id: TRIGGER_ID }); ev.target.textContent = "En curso: unos minutos"; }
+    catch (e) { ev.target.textContent = "No se pudo; se aplicará a la hora"; }
+  } }));
+  b.replaceChildren(...kids);
+}
+
+function render() {
+  if (!E) return;
+  $("#generado").textContent = `Estado ${hace(E.generado)} · ${E.videos.length} videos`;
+  renderCuentas(); renderFiltros(); renderBanner();
+  const vids = E.videos.filter(pasaFiltro).sort((a, b) => F.ver === "publicados" || F.ver === "todo" ? b.date.localeCompare(a.date) || a.slot - b.slot : a.date.localeCompare(b.date) || a.slot - b.slot || a.app.localeCompare(b.app));
+  const lista = $("#lista");
+  if (!vids.length) { lista.replaceChildren(el("div", { class: "empty", text: F.ver === "revisar" ? "No queda nada por aprobar con estos filtros." : "No hay videos con estos filtros." })); return; }
+  const porDia = new Map(); for (const v of vids) { if (!porDia.has(v.date)) porDia.set(v.date, []); porDia.get(v.date).push(v); }
+  const hoy = hoyChile();
+  // Conserva el video que se está reproduciendo para no cortarlo al redibujar.
+  const playing = [...document.querySelectorAll("video")].find((x) => !x.paused);
+  lista.replaceChildren(...[...porDia].map(([d, vs]) => el("section", { class: "day" },
+    el("h2", {}, fechaLarga(d).replace(/^./, (c) => c.toUpperCase()), el("small", { text: d === hoy ? "hoy" : `${vs.length} video${vs.length > 1 ? "s" : ""}` })),
+    el("div", { class: "grid" }, vs.map(card)))));
+  if (playing) { const same = [...document.querySelectorAll("video")].find((x) => x.getAttribute("src") === playing.getAttribute("src")); if (same) same.replaceWith(playing); }
+}
+
+(async () => {
+  try {
+    const r = await fetch("estado.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    E = await r.json();
+    render();
+  } catch (e) {
+    $("#generado").textContent = "No pude cargar el estado de los videos. Recarga la página en un momento.";
+  }
+  const claude = window.claude;
+  if (!claude?.use) return;
+  db = await claude.use("db");
+  if (db) {
+    const t = setTimeout(() => render(), 10000);
+    db.collection("decisiones").onSnapshot((snap) => {
+      clearTimeout(t);
+      decisiones = new Map(snap.docs.map((d) => [d.id, d.data()]));
+      render();
+    }, () => { clearTimeout(t); db = null; render(); });
+    render();
+  }
+  mcp = await claude.use("mcp");
+  canFire = !!mcp && TRIGGER_ID.startsWith("trig_");
+  render();
+})();
+</script>

@@ -1,0 +1,81 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-17",
+  "slot": 1,
+  "id": "sube-una-foto",
+  "artist": null,
+  "caption": "¿Quieres que quede igualito? 📷 Abre una foto y toca el pelo, la piel y la polera: el héroe toma esos colores. La foto se abre solo en tu teléfono, nunca se envía ni se guarda. (En el video usamos un dibujo de ejemplo.)\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Toma los colores de una foto",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Cómo queda *igualito* a tu hijo? 📷",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/foto.webm",
+        "label": "Abres una foto *en tu teléfono*",
+        "from": 1.2,
+        "dur": 4
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/foto.webm",
+        "label": "Tocas el pelo, la piel y *la polera*",
+        "from": 5.2,
+        "dur": 5.2
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/foto.webm",
+        "label": "¡Y el héroe toma *sus colores*!",
+        "from": 10.4,
+        "dur": 2.7
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/antes-despues.webm",
+        "label": "De la foto a *su héroe pixel*",
+        "note": "Ejemplo con un dibujo",
+        "from": 0,
+        "dur": 4.5
+      },
+      {
+        "type": "hook",
+        "light": false,
+        "text": "La foto *nunca se envía*: se queda en tu teléfono.",
+        "dur": 2.8
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "Precio de lanzamiento *$14.990*"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

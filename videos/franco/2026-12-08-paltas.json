@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-08",
+  "slot": 1,
+  "id": "paltas",
+  "artist": null,
+  "caption": "¿Paltas gigantes que pelean? 🥑 Sí, en Franco y Orejita.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "¿Paltas que pelean? 🥑",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Paltas que *pelean*? 🥑",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/paltas.webm",
+        "label": "¡Paltas gigantes!",
+        "note": "Solo en Franco y Orejita",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

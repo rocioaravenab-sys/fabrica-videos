@@ -1,0 +1,63 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-18",
+  "slot": 1,
+  "id": "como-funciona",
+  "artist": null,
+  "caption": "Así de fácil: 1) nos cuentas de tu familia (unos 10 minutos), 2) lo dibujamos en pixel art y te mostramos los personajes para que los apruebes, 3) recibes un link privado y una tarjeta con QR.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Cómo funciona",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Cómo se hace un juego *con tu hijo* adentro?",
+        "sub": null,
+        "dur": 2.6,
+        "first": true
+      },
+      {
+        "type": "list",
+        "title": "Así de fácil",
+        "items": [
+          "Nos cuentas de tu familia: *10 minutos*",
+          "Lo dibujamos en pixel art y *tú apruebas*",
+          "Recibes un *link* y una tarjeta con QR"
+        ],
+        "dur": 6.199999999999999,
+        "numbered": true
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/armador.webm",
+        "label": "Arma a tu héroe *gratis* en la página",
+        "note": null,
+        "from": 0,
+        "dur": 4.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "Precio de lanzamiento *$14.990*"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

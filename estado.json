@@ -1,0 +1,1589 @@
+{
+  "generado": "2026-12-12T04:33:09.184Z",
+  "hoy": "2026-12-12",
+  "apps": [
+    {
+      "id": "metalchile",
+      "nombre": "MetalChile",
+      "auto": true,
+      "cuentas": {
+        "instagram": {
+          "usuario": "metalchileconciertos",
+          "conectada": true
+        },
+        "tiktok": {
+          "usuario": null,
+          "conectada": true,
+          "nota": "Conectada el 5 dic; los videos llegan a la bandeja de TikTok y se publican con un toque."
+        }
+      }
+    },
+    {
+      "id": "midosis",
+      "nombre": "miDosisGLP",
+      "auto": false,
+      "cuentas": {
+        "instagram": {
+          "usuario": "midosisglp",
+          "conectada": true
+        },
+        "tiktok": {
+          "usuario": "midosisglp",
+          "conectada": true,
+          "nota": "Conectada el 7 dic con el sandbox; los videos llegan a la bandeja de TikTok y se publican con un toque."
+        }
+      }
+    },
+    {
+      "id": "lameno",
+      "nombre": "LaMeno",
+      "auto": false,
+      "cuentas": {
+        "instagram": {
+          "usuario": "lamenoapp",
+          "conectada": true
+        },
+        "tiktok": {
+          "usuario": null,
+          "conectada": false,
+          "nota": "Falta crear la cuenta."
+        }
+      }
+    },
+    {
+      "id": "miheroepixel",
+      "nombre": "Héroe Pixel",
+      "auto": false,
+      "cuentas": {
+        "instagram": {
+          "usuario": "miheroepixel",
+          "conectada": true
+        },
+        "tiktok": {
+          "usuario": null,
+          "conectada": false,
+          "nota": "Falta crear la cuenta."
+        }
+      }
+    }
+  ],
+  "videos": [
+    {
+      "app": "metalchile",
+      "name": "2026-12-02-app-recorrido",
+      "date": "2026-12-02",
+      "slot": 0,
+      "title": "app recorrido",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-02T18:47:32.975Z",
+          "url": "https://www.instagram.com/reel/DgdO129AYZY/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-02-show-babymetal-1d",
+      "date": "2026-12-02",
+      "slot": 1,
+      "title": "show babymetal 1d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-02T14:42:22.835Z",
+          "url": "https://www.instagram.com/reel/Dgcyyhws6wr/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-02-show-decessus-1d",
+      "date": "2026-12-02",
+      "slot": 2,
+      "title": "show decessus 1d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-02T15:13:01.078Z",
+          "url": "https://www.instagram.com/reel/Dgc2RtHjFCP/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-02-show-surround-sessions-0d",
+      "date": "2026-12-02",
+      "slot": 1,
+      "title": "show surround sessions 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-02T12:16:53.905Z",
+          "url": null,
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-03-show-babymetal-0d",
+      "date": "2026-12-03",
+      "slot": 1,
+      "title": "show babymetal 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-03T15:51:31.781Z",
+          "url": "https://www.instagram.com/reel/DgfffCIDYd5/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-03-show-decessus-0d",
+      "date": "2026-12-03",
+      "slot": 2,
+      "title": "show decessus 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-03T21:18:41.878Z",
+          "url": "https://www.instagram.com/reel/DggE8PRlMmA/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-04-show-deep-purple-4d",
+      "date": "2026-12-04",
+      "slot": 1,
+      "title": "show deep purple 4d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-04T17:00:19.517Z",
+          "url": "https://www.instagram.com/reel/DgiMJbek-mj/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-04-show-slayer-6d",
+      "date": "2026-12-04",
+      "slot": 1,
+      "title": "show slayer 6d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": false,
+          "at": "2026-12-04T10:54:25.491Z",
+          "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+          "intentos": 1
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-05-show-slayer-5d",
+      "date": "2026-12-05",
+      "slot": 2,
+      "title": "show slayer 5d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-05T03:16:53.020Z",
+          "url": "https://www.instagram.com/reel/DgjStsVgs2o/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-05T22:16:26.246Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-05-show-victoriano-0d",
+      "date": "2026-12-05",
+      "slot": 1,
+      "title": "show victoriano 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": false,
+          "at": "2026-12-05T22:08:03.801Z",
+          "error": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AtwGNAE_DsCO3L0vzp3Mafp\"}}",
+          "intentos": 2
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-05T15:33:13.618Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-06-show-fallout-0d",
+      "date": "2026-12-06",
+      "slot": 1,
+      "title": "show fallout 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": false,
+          "at": "2026-12-07T02:59:26.926Z",
+          "error": "No pude dejar el video en un enlace temporal (uguu: fetch failed | litterbox: 500 <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noa)",
+          "intentos": 1
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-07T02:59:53.447Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-06-show-slayer-4d",
+      "date": "2026-12-06",
+      "slot": 1,
+      "title": "show slayer 4d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-06T22:22:04.543Z",
+          "url": "https://www.instagram.com/reel/Dgn6jsCkypb/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-06T22:22:19.722Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-07-aviso-deep-purple-nueva-fecha",
+      "date": "2026-12-07",
+      "slot": 0,
+      "title": "aviso deep purple nueva fecha",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T19:53:12.187Z",
+          "url": "https://www.instagram.com/reel/DgqOUm0j7Y4/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-07T19:53:36.082Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-07-show-slayer-3d",
+      "date": "2026-12-07",
+      "slot": 1,
+      "title": "show slayer 3d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T19:37:53.764Z",
+          "url": "https://www.instagram.com/reel/DgqMkUjjvum/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-07T19:10:30.897Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-08-show-slaughter-to-prevail-0d",
+      "date": "2026-12-08",
+      "slot": 2,
+      "title": "show slaughter to prevail 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-08T07:26:15.019Z",
+          "url": "https://www.instagram.com/reel/DgrdorYFJp8/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-08T07:26:29.783Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-08-show-slayer-2d",
+      "date": "2026-12-08",
+      "slot": 1,
+      "title": "show slayer 2d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T01:17:47.174Z",
+          "url": "https://www.instagram.com/reel/DgtYQbjgSYm/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T01:18:10.326Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-09-show-myrath-0d",
+      "date": "2026-12-09",
+      "slot": 2,
+      "title": "Hoy: Myrath",
+      "caption": "¡Hoy toca Myrath!\n\n📅 miércoles 9 de diciembre, 20:00\n📍 Club Blondie, Santiago\n🎟️ Desde $5.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Myrath #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-09-show-myrath-0d.mp4",
+      "portada": "videos/metalchile/2026-12-09-show-myrath-0d.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T06:24:51.795Z",
+          "url": "https://www.instagram.com/reel/Dgt7aAkEk7U/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T06:25:17.198Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-09-show-slayer-1d",
+      "date": "2026-12-09",
+      "slot": 1,
+      "title": "Mañana: Slayer",
+      "caption": "Mañana toca Slayer 🔥\n\n📅 jueves 10 de diciembre\n📍 Estadio Santa Laura, Santiago\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Slayer #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-09-show-slayer-1d.mp4",
+      "portada": "videos/metalchile/2026-12-09-show-slayer-1d.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T15:13:34.151Z",
+          "url": "https://www.instagram.com/reel/Dgu36uZFY7W/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T15:13:59.721Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-10-show-from-wishes-30d",
+      "date": "2026-12-10",
+      "slot": 2,
+      "title": "Faltan 30 días: From Wishes + Tributo a Nightwish + Last Whisper",
+      "caption": "Faltan 30 días para From Wishes + Tributo a Nightwish + Last Whisper 🤘\n\n📅 sábado 9 de enero, 22:00\n📍 Kzibar, Coquimbo\n🎟️ Desde $5.000 en PortalTickets\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#FromWishes #Coquimbo #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-10-show-from-wishes-30d.mp4",
+      "portada": "videos/metalchile/2026-12-10-show-from-wishes-30d.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-10T10:10:12.586Z",
+          "url": "https://www.instagram.com/reel/Dgw6AyZBOax/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-10T10:10:36.446Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-10-show-slayer-0d",
+      "date": "2026-12-10",
+      "slot": 1,
+      "title": "Hoy: Slayer",
+      "caption": "¡Hoy toca Slayer!\n\n📅 jueves 10 de diciembre\n📍 Estadio Santa Laura, Santiago\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Slayer #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-10-show-slayer-0d.mp4",
+      "portada": "videos/metalchile/2026-12-10-show-slayer-0d.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-10T05:40:00.165Z",
+          "url": "https://www.instagram.com/reel/DgwbEF_KumB/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-10T05:40:14.475Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-11-show-critical-defiance-7d",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "show critical defiance 7d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-11-show-el-primer-automata-0d",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "Hoy: El Primer Autómata + Thyter + Empty Breath y más",
+      "caption": "¡Hoy toca El Primer Autómata + Thyter + Empty Breath y más!\n\n📅 viernes 11 de diciembre, 21:00\n📍 Bunker Bar, Concepción\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#ElPrimerAutomata #Concepcion #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-11-show-el-primer-automata-0d.mp4",
+      "portada": "videos/metalchile/2026-12-11-show-el-primer-automata-0d.jpg",
+      "enPlan": false,
+      "aprobacion": "auto",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-11T07:35:07.482Z",
+          "url": "https://www.instagram.com/reel/DgzNBMxB0Dn/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-11T07:35:32.903Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-11-show-sleeping-with-sirens-0d",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "Hoy: Sleeping With Sirens",
+      "caption": "¡Hoy toca Sleeping With Sirens!\n\n📅 viernes 11 de diciembre, 21:00\n📍 Teatro Coliseo, Santiago\n🎟️ Desde $43.700 en Puntoticket\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#SleepingWithSirens #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-11-show-sleeping-with-sirens-0d.mp4",
+      "portada": "videos/metalchile/2026-12-11-show-sleeping-with-sirens-0d.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-11T11:24:27.585Z",
+          "url": "https://www.instagram.com/reel/DgznSX6hjJz/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-11T11:24:52.955Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-12-show-bushido-0d",
+      "date": "2026-12-12",
+      "slot": 1,
+      "title": "show bushido 0d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-12-show-chaicura-0d",
+      "date": "2026-12-12",
+      "slot": 2,
+      "title": "Hoy: Maldigo + Ritual + Evolema y más",
+      "caption": "¡Hoy toca Maldigo + Ritual + Evolema y más!\n\n📅 sábado 12 de diciembre, 19:00\n📍 Hangar Subterráneo, Santiago\n🎟️ Desde $5.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Maldigo #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-12-show-chaicura-0d.mp4",
+      "portada": "videos/metalchile/2026-12-12-show-chaicura-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-12-show-fiebre-septica-0d",
+      "date": "2026-12-12",
+      "slot": 1,
+      "title": "Hoy: Fiebre Séptica",
+      "caption": "¡Hoy toca Fiebre Séptica!\n\n📅 sábado 12 de diciembre\n📍 MiBar, Santiago\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#FiebreSeptica #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-12-show-fiebre-septica-0d.mp4",
+      "portada": "videos/metalchile/2026-12-12-show-fiebre-septica-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-13-show-congreso-0d",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "Hoy: Congreso + Mawiza + Cómo Asesinar a Felipes y más",
+      "caption": "¡Hoy toca Congreso + Mawiza + Cómo Asesinar a Felipes y más!\n\n📅 domingo 13 de diciembre, 12:00\n📍 Terminal de Pasajeros de Valparaíso, Valparaíso\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Congreso #Valparaiso #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-13-show-congreso-0d.mp4",
+      "portada": "videos/metalchile/2026-12-13-show-congreso-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-13-show-criminal-0d",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "Hoy: Criminal",
+      "caption": "¡Hoy toca Criminal!\n\n📅 domingo 13 de diciembre, 19:00\n📍 Teatro Vive Centenario La Serena, La Serena\n🎟️ Desde $15.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Criminal #LaSerena #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-13-show-criminal-0d.mp4",
+      "portada": "videos/metalchile/2026-12-13-show-criminal-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-13-show-delisse-3d",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "show delisse 3d",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-14-agenda",
+      "date": "2026-12-14",
+      "slot": 1,
+      "title": "Esta semana en Chile",
+      "caption": "Esta semana en Chile 🤘\n\n📅 miércoles 16 de diciembre, 21:30: delisse en Bar de René, Santiago\n📅 jueves 17 de diciembre, 20:00: ELLENDE + THYRFING en Epicentro, Santiago\n📅 jueves 17 de diciembre, 21:00: Qyntral + Derringer en MiBar, Santiago\n📅 viernes 18 de diciembre: CRITICAL DEFIANCE + decessus + Dorso y más en Teatro Cariola, Santiago\n📅 viernes 18 de diciembre, 20:00: Acrostic + Phronexis + Speed Command y más en Bunker Bar, Concepción\n📅 viernes 18 de diciembre, 20:00: Alejandro Silva en Sala SCD Bellavista, Santiago\n\nToda la cartelera, con entradas y avisos, en la app MetalChile (link en la bio).\n\n#delisse #ELLENDE #Qyntral #CRITICALDEFIANCE #Acrostic #AlejandroSilva",
+      "video": "videos/metalchile/2026-12-14-agenda.mp4",
+      "portada": "videos/metalchile/2026-12-14-agenda.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-14-show-ellende-thyrfing-2026-chile-3d",
+      "date": "2026-12-14",
+      "slot": 2,
+      "title": "Faltan 3 días: ELLENDE + THYRFING",
+      "caption": "Faltan 3 días para ELLENDE + THYRFING 🤘\n\n📅 jueves 17 de diciembre, 20:00\n📍 Epicentro, Santiago\n🎟️ Desde $42.550 en Puntoticket\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#ELLENDE #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-14-show-ellende-thyrfing-2026-chile-3d.mp4",
+      "portada": "videos/metalchile/2026-12-14-show-ellende-thyrfing-2026-chile-3d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-15-show-acrostic-3d",
+      "date": "2026-12-15",
+      "slot": 2,
+      "title": "Faltan 3 días: Acrostic + Phronexis + Speed Command y más",
+      "caption": "Faltan 3 días para Acrostic + Phronexis + Speed Command y más 🤘\n\n📅 viernes 18 de diciembre, 20:00\n📍 Bunker Bar, Concepción\n🎟️ Desde $9.000 en PortalTickets\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#Acrostic #Concepcion #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-15-show-acrostic-3d.mp4",
+      "portada": "videos/metalchile/2026-12-15-show-acrostic-3d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-15-show-critical-defiance-3d",
+      "date": "2026-12-15",
+      "slot": 1,
+      "title": "Faltan 3 días: CRITICAL DEFIANCE + decessus + Dorso y más",
+      "caption": "Faltan 3 días para CRITICAL DEFIANCE + decessus + Dorso y más 🤘\n\n📅 viernes 18 de diciembre\n📍 Teatro Cariola, Santiago\n🎟️ Desde $12.000 en Passline\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#CRITICALDEFIANCE #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-15-show-critical-defiance-3d.mp4",
+      "portada": "videos/metalchile/2026-12-15-show-critical-defiance-3d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-16-show-delisse-0d",
+      "date": "2026-12-16",
+      "slot": 1,
+      "title": "Hoy: delisse",
+      "caption": "¡Hoy toca delisse!\n\n📅 miércoles 16 de diciembre, 21:30\n📍 Bar de René, Santiago\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#delisse #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-16-show-delisse-0d.mp4",
+      "portada": "videos/metalchile/2026-12-16-show-delisse-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-16-show-massacre-3d",
+      "date": "2026-12-16",
+      "slot": 2,
+      "title": "Faltan 3 días: Massacre + Critical Defiance + Before Breathing y más",
+      "caption": "Faltan 3 días para Massacre + Critical Defiance + Before Breathing y más 🤘\n\n📅 sábado 19 de diciembre, 20:00\n📍 Club Segundo Piso, Valparaíso\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#Massacre #Valparaiso #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-16-show-massacre-3d.mp4",
+      "portada": "videos/metalchile/2026-12-16-show-massacre-3d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-17-show-ellende-thyrfing-2026-chile-0d",
+      "date": "2026-12-17",
+      "slot": 1,
+      "title": "Hoy: ELLENDE + THYRFING",
+      "caption": "¡Hoy toca ELLENDE + THYRFING!\n\n📅 jueves 17 de diciembre, 20:00\n📍 Epicentro, Santiago\n🎟️ Desde $42.550 en Puntoticket\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#ELLENDE #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-17-show-ellende-thyrfing-2026-chile-0d.mp4",
+      "portada": "videos/metalchile/2026-12-17-show-ellende-thyrfing-2026-chile-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-17-show-qyntral-0d",
+      "date": "2026-12-17",
+      "slot": 2,
+      "title": "Hoy: Qyntral + Derringer",
+      "caption": "¡Hoy toca Qyntral + Derringer!\n\n📅 jueves 17 de diciembre, 21:00\n📍 MiBar, Santiago\n🎟️ Desde $4.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Qyntral #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-17-show-qyntral-0d.mp4",
+      "portada": "videos/metalchile/2026-12-17-show-qyntral-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-18-show-acrostic-0d",
+      "date": "2026-12-18",
+      "slot": 2,
+      "title": "Hoy: Acrostic + Phronexis + Speed Command y más",
+      "caption": "¡Hoy toca Acrostic + Phronexis + Speed Command y más!\n\n📅 viernes 18 de diciembre, 20:00\n📍 Bunker Bar, Concepción\n🎟️ Desde $9.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Acrostic #Concepcion #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-18-show-acrostic-0d.mp4",
+      "portada": "videos/metalchile/2026-12-18-show-acrostic-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "metalchile",
+      "name": "2026-12-18-show-critical-defiance-0d",
+      "date": "2026-12-18",
+      "slot": 1,
+      "title": "Hoy: CRITICAL DEFIANCE + decessus + Dorso y más",
+      "caption": "¡Hoy toca CRITICAL DEFIANCE + decessus + Dorso y más!\n\n📅 viernes 18 de diciembre\n📍 Teatro Cariola, Santiago\n🎟️ Desde $12.000 en Passline\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#CRITICALDEFIANCE #Santiago #metalchile #metal #conciertoschile #metalhead",
+      "video": "videos/metalchile/2026-12-18-show-critical-defiance-0d.mp4",
+      "portada": "videos/metalchile/2026-12-18-show-critical-defiance-0d.jpg",
+      "enPlan": true,
+      "aprobacion": "auto",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-07-05-privacidad",
+      "date": "2026-12-07",
+      "slot": 1,
+      "title": "05 privacidad",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T19:12:41.601Z",
+          "url": "https://www.instagram.com/reel/DgqJs4jhuVU/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-08T21:19:44.611Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-08-06-un-dia-de-inyeccion",
+      "date": "2026-12-08",
+      "slot": 1,
+      "title": "06 un dia de inyeccion",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": false,
+          "at": "2026-12-09T01:20:48.381Z",
+          "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+          "intentos": 1
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T01:21:14.188Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-09-07-reporte-en-pdf",
+      "date": "2026-12-09",
+      "slot": 1,
+      "title": "Llega a tu control con todo en un PDF: adherencia, peso, proteína, agua, síntomas y tus pr",
+      "caption": "Llega a tu control con todo en un PDF: adherencia, peso, proteína, agua, síntomas y tus preguntas para la consulta.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#ControlMédico #GLP1 #AppDeSalud #SaludDigital",
+      "video": "videos/midosis/2026-12-09-07-reporte-en-pdf.mp4",
+      "portada": "videos/midosis/2026-12-09-07-reporte-en-pdf.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T15:24:38.339Z",
+          "url": "https://www.instagram.com/reel/Dgu5ML5uOE4/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T15:26:15.779Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-10-08-proteina-y-agua",
+      "date": "2026-12-10",
+      "slot": 1,
+      "title": "¿Cuánta proteína llevas hoy",
+      "caption": "¿Cuánta proteína llevas hoy? Súmala con un toque y mira cuánto te falta para tu meta. Para el agua, un aviso solo si aún no llegas.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#Proteína #Hidratación #GLP1 #AppDeSalud",
+      "video": "videos/midosis/2026-12-10-08-proteina-y-agua.mp4",
+      "portada": "videos/midosis/2026-12-10-08-proteina-y-agua.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-10T05:42:20.996Z",
+          "url": "https://www.instagram.com/reel/DgwbWTSTVPa/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-10T05:42:47.087Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-11-09-fuentes-de-cada-dato",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "¿De dónde sale cada dato de la app",
+      "caption": "¿De dónde sale cada dato de la app? Las dosis habituales, las zonas de inyección y las metas de proteína y agua enlazan a su fuente: fichas técnicas oficiales y guías de nutrición. La app no calcula ni indica dosis: las decisiones son de tu médico.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #SaludDigital #AppDeSalud",
+      "video": "videos/midosis/2026-12-11-09-fuentes-de-cada-dato.mp4",
+      "portada": "videos/midosis/2026-12-11-09-fuentes-de-cada-dato.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-11T07:37:52.180Z",
+          "url": "https://www.instagram.com/reel/DgzNXB_hRvo/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-11T07:38:28.814Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-12-10-peso-y-tendencia",
+      "date": "2026-12-12",
+      "slot": 1,
+      "title": "La balanza sube y baja",
+      "caption": "La balanza sube y baja. Registra tu peso una vez por semana y mira la tendencia, no el número suelto.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #SaludDigital",
+      "video": "videos/midosis/2026-12-12-10-peso-y-tendencia.mp4",
+      "portada": "videos/midosis/2026-12-12-10-peso-y-tendencia.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-13-11-modo-discreto",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "Con el modo discreto, el aviso solo dice \"Tienes un recordatorio pendiente\"",
+      "caption": "Con el modo discreto, el aviso solo dice \"Tienes un recordatorio pendiente\". Nadie más tiene que saber de tu tratamiento.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#Privacidad #Recordatorios #GLP1 #AppDeSalud",
+      "video": "videos/midosis/2026-12-13-11-modo-discreto.mp4",
+      "portada": "videos/midosis/2026-12-13-11-modo-discreto.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-14-12-antes-del-control-medico",
+      "date": "2026-12-14",
+      "slot": 1,
+      "title": "5 preguntas que conviene llevar respondidas a tu control",
+      "caption": "5 preguntas que conviene llevar respondidas a tu control. La app las junta en un PDF y te avisa dos días antes. Guárdalo para tu próxima consulta.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#ControlMédico #GLP1 #TratamientoGLP1 #SaludDigital",
+      "video": "videos/midosis/2026-12-14-12-antes-del-control-medico.mp4",
+      "portada": "videos/midosis/2026-12-14-12-antes-del-control-medico.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-15-13-sintomas",
+      "date": "2026-12-15",
+      "slot": 1,
+      "title": "¿Náuseas o cansancio después de la dosis",
+      "caption": "¿Náuseas o cansancio después de la dosis? Anótalo en 10 segundos. Después aparece en tu reporte para conversarlo con tu médico.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #ControlMédico",
+      "video": "videos/midosis/2026-12-15-13-sintomas.mp4",
+      "portada": "videos/midosis/2026-12-15-13-sintomas.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-16-14-preguntas-frecuentes",
+      "date": "2026-12-16",
+      "slot": 1,
+      "title": "5 preguntas antes de descargar miDosisGLP: cuenta, datos, precio, qué pasa si dejas de pag",
+      "caption": "5 preguntas antes de descargar miDosisGLP: cuenta, datos, precio, qué pasa si dejas de pagar e idiomas. ¿Tienes otra? Escríbela en los comentarios.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #AppDeSalud #Privacidad #SaludDigital",
+      "video": "videos/midosis/2026-12-16-14-preguntas-frecuentes.mp4",
+      "portada": "videos/midosis/2026-12-16-14-preguntas-frecuentes.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-17-15-un-mes-gratis",
+      "date": "2026-12-17",
+      "slot": 1,
+      "title": "1 mes gratis para ordenar tu tratamiento",
+      "caption": "1 mes gratis para ordenar tu tratamiento. Después la suscripción se renueva sola salvo que la canceles; si no sigues, tu historial y tu PDF siguen siendo tuyos.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #InyecciónSemanal",
+      "video": "videos/midosis/2026-12-17-15-un-mes-gratis.mp4",
+      "portada": "videos/midosis/2026-12-17-15-un-mes-gratis.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-18-01-presentacion",
+      "date": "2026-12-18",
+      "slot": 1,
+      "title": "¿Tratamiento GLP-1 semanal",
+      "caption": "¿Tratamiento GLP-1 semanal? miDosisGLP junta tu inyección, tus síntomas, tu proteína y tu agua en un solo lugar, y arma un resumen en PDF para tu médico. Tus datos se quedan en tu teléfono.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #SaludDigital",
+      "video": "videos/midosis/2026-12-18-01-presentacion.mp4",
+      "portada": "videos/midosis/2026-12-18-01-presentacion.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-19-02-rotacion-de-zonas",
+      "date": "2026-12-19",
+      "slot": 1,
+      "title": "02 rotacion de zonas",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-20-03-cinco-cosas-que-anotar",
+      "date": "2026-12-20",
+      "slot": 1,
+      "title": "03 cinco cosas que anotar",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "midosis",
+      "name": "2026-12-21-04-recordatorios",
+      "date": "2026-12-21",
+      "slot": 1,
+      "title": "04 recordatorios",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-07-05-boton-de-calma",
+      "date": "2026-12-07",
+      "slot": 1,
+      "title": "05 boton de calma",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T20:30:13.293Z",
+          "url": "https://www.instagram.com/reel/DgqSk13hSvC/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-07-que-es-lameno",
+      "date": "2026-12-07",
+      "slot": 0,
+      "title": "que es lameno",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T20:35:04.621Z",
+          "url": "https://www.instagram.com/reel/DgqTIX-t78f/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-08T21:15:27.832Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-08-06-ciclos-irregulares",
+      "date": "2026-12-08",
+      "slot": 1,
+      "title": "06 ciclos irregulares",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T01:22:57.910Z",
+          "url": "https://www.instagram.com/reel/DgtY3ZBskq7/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T01:23:24.847Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-09-07-sintomas-menos-conocidos",
+      "date": "2026-12-09",
+      "slot": 1,
+      "title": "Síntomas de la perimenopausia que no son sofocos",
+      "caption": "No todo son sofocos. Niebla mental, insomnio, cambios de ánimo o sequedad también pueden ser parte de la perimenopausia. Anótalos para verlos en el tiempo y conversarlos en tu consulta.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #nieblamental #insomnio #menopausia",
+      "video": "videos/lameno/2026-12-09-07-sintomas-menos-conocidos.mp4",
+      "portada": "videos/lameno/2026-12-09-07-sintomas-menos-conocidos.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T15:28:27.793Z",
+          "url": "https://www.instagram.com/reel/Dgu5oa9htVc/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-09T15:28:53.263Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-10-08-indice-kupperman",
+      "date": "2026-12-10",
+      "slot": 1,
+      "title": "¿Conoces el índice de Kupperman?",
+      "caption": "El índice de Kupperman es una escala que se usa para describir síntomas de la menopausia. LaMeno lo calcula con tu registro diario y lo incluye en tu PDF, para que lo revise tu médico.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#menopausia #perimenopausia #saludfemenina #ginecologia",
+      "video": "videos/lameno/2026-12-10-08-indice-kupperman.mp4",
+      "portada": "videos/lameno/2026-12-10-08-indice-kupperman.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-10T05:44:46.421Z",
+          "url": "https://www.instagram.com/reel/DgwbodSyDeh/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-10T05:45:11.679Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-11-09-tendencias",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "¿Estás mejor que hace un mes?",
+      "caption": "¿Estás mejor o peor que hace un mes? Con LaMeno ves la tendencia de cada síntoma en 30, 60 o 90 días.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #sofocos #saludfemenina",
+      "video": "videos/lameno/2026-12-11-09-tendencias.mp4",
+      "portada": "videos/lameno/2026-12-11-09-tendencias.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-11T07:40:58.875Z",
+          "url": "https://www.instagram.com/reel/DgzNtvNz5l_/",
+          "bandeja": false
+        },
+        "tiktok": {
+          "ok": true,
+          "at": "2026-12-11T07:41:24.177Z",
+          "url": null,
+          "bandeja": true
+        }
+      }
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-12-10-reporte-privado",
+      "date": "2026-12-12",
+      "slot": 1,
+      "title": "Tu reporte, solo para ti y tu médico",
+      "caption": "El reporte de LaMeno es de una página, con tus últimos 30 días. No se guarda copia en el servidor: lo compartes tú, con quien quieras.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#privacidad #menopausia #perimenopausia #saludfemenina",
+      "video": "videos/lameno/2026-12-12-10-reporte-privado.mp4",
+      "portada": "videos/lameno/2026-12-12-10-reporte-privado.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-13-01-presentacion",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "Entiende tu perimenopausia, día a día",
+      "caption": "¿Sofocos, mal sueño, ciclos que cambian? LaMeno te ayuda a registrar cómo te sientes, ver qué se repite y llegar a tu consulta con todo ordenado.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #saludfemenina #sofocos",
+      "video": "videos/lameno/2026-12-13-01-presentacion.mp4",
+      "portada": "videos/lameno/2026-12-13-01-presentacion.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-14-02-desencadenantes",
+      "date": "2026-12-14",
+      "slot": 1,
+      "title": "¿El café te da sofocos?",
+      "caption": "¿El café, el alcohol o el estrés te dan más sofocos? LaMeno cruza lo que registras y te muestra qué se repite. Es una asociación, no una causa: coméntalo con tu médico.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#sofocos #perimenopausia #menopausia #saludfemenina",
+      "video": "videos/lameno/2026-12-14-02-desencadenantes.mp4",
+      "portada": "videos/lameno/2026-12-14-02-desencadenantes.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-15-03-registro-rapido",
+      "date": "2026-12-15",
+      "slot": 1,
+      "title": "Tu registro en 30 segundos",
+      "caption": "Sangrado, sofocos, sueño, niebla mental y ánimo: lo registras en menos de 30 segundos y puedes editarlo durante todo el día.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #sofocos #insomnio",
+      "video": "videos/lameno/2026-12-15-03-registro-rapido.mp4",
+      "portada": "videos/lameno/2026-12-15-03-registro-rapido.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-16-04-antes-de-la-consulta",
+      "date": "2026-12-16",
+      "slot": 1,
+      "title": "Llega a tu consulta con datos",
+      "caption": "\"¿Cuántos sofocos tienes?\" \"¿Cómo duermes?\" Llega a tu control con las respuestas: LaMeno arma un reporte de una página de tus últimos 30 días.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#menopausia #perimenopausia #saludfemenina #ginecologia",
+      "video": "videos/lameno/2026-12-16-04-antes-de-la-consulta.mp4",
+      "portada": "videos/lameno/2026-12-16-04-antes-de-la-consulta.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-17-05-boton-de-calma",
+      "date": "2026-12-17",
+      "slot": 1,
+      "title": "Botón de Calma: respira conmigo",
+      "caption": "¿Sofoco o ansiedad ahora mismo? Prueba la respiración 4-7-8: inhala 4 segundos, mantén 7 y exhala 8. En LaMeno la tienes guiada, en un minuto.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#respiracion #ansiedad #sofocos #perimenopausia",
+      "video": "videos/lameno/2026-12-17-05-boton-de-calma.mp4",
+      "portada": "videos/lameno/2026-12-17-05-boton-de-calma.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "lameno",
+      "name": "2026-12-18-06-ciclos-irregulares",
+      "date": "2026-12-18",
+      "slot": 1,
+      "title": "¿Ciclos cada vez más irregulares?",
+      "caption": "En la perimenopausia es normal que los ciclos varíen entre 20 y más de 90 días. Registrar tu sangrado te ayuda a ver tu patrón y comentarlo con tu médico.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #ciclomenstrual #menopausia #saludfemenina",
+      "video": "videos/lameno/2026-12-18-06-ciclos-irregulares.mp4",
+      "portada": "videos/lameno/2026-12-18-06-ciclos-irregulares.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-03-presentacion",
+      "date": "2026-12-03",
+      "slot": 1,
+      "title": "presentacion",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-03T15:54:41.889Z",
+          "url": "https://www.instagram.com/reel/Dgff2b2K67A/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-04-asi-se-pide",
+      "date": "2026-12-04",
+      "slot": 1,
+      "title": "asi se pide",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-04T17:03:44.685Z",
+          "url": "https://www.instagram.com/reel/DgiMjTWzzNn/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-05-regalo-navidad",
+      "date": "2026-12-05",
+      "slot": 1,
+      "title": "regalo navidad",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-05T22:19:25.916Z",
+          "url": "https://www.instagram.com/reel/DglVe81PgD9/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-06-sube-una-foto",
+      "date": "2026-12-06",
+      "slot": 1,
+      "title": "sube una foto",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-06T22:25:42.293Z",
+          "url": "https://www.instagram.com/reel/Dgn6_vqBkC8/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-07-como-funciona",
+      "date": "2026-12-07",
+      "slot": 1,
+      "title": "como funciona",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-07T19:15:03.410Z",
+          "url": "https://www.instagram.com/reel/DgqJ-SAhOAf/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-08-ayudantes",
+      "date": "2026-12-08",
+      "slot": 1,
+      "title": "ayudantes",
+      "caption": null,
+      "video": null,
+      "portada": null,
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T01:25:52.220Z",
+          "url": "https://www.instagram.com/reel/DgtZM1vsRHO/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-09-jefe-final",
+      "date": "2026-12-09",
+      "slot": 1,
+      "title": "El jefe final lleva el nombre que tú elijas",
+      "caption": "El jefe final lleva el nombre que tú quieras 👾 ¿El tío que siempre gana en la pichanga? ¿La tía que esconde los dulces? Tú eliges.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 6 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-09-jefe-final.mp4",
+      "portada": "videos/miheroepixel/2026-12-09-jefe-final.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-09T15:31:09.261Z",
+          "url": "https://www.instagram.com/reel/Dgu579KMp6d/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-10-dedicatoria",
+      "date": "2026-12-10",
+      "slot": 1,
+      "title": "Tu dedicatoria al comenzar el juego",
+      "caption": "Al comenzar el juego aparece tu dedicatoria ❤️ \"Para Tomás, nuestro héroe valiente. ¡Feliz Navidad!\" Un regalo que se juega y se guarda.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 5 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-10-dedicatoria.mp4",
+      "portada": "videos/miheroepixel/2026-12-10-dedicatoria.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-10T05:47:11.438Z",
+          "url": "https://www.instagram.com/reel/Dgwb51TNrIk/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-11-privacidad",
+      "date": "2026-12-11",
+      "slot": 1,
+      "title": "¿Y las fotos de mi hijo?",
+      "caption": "Tus fotos nunca salen de tu teléfono 🔒 El personaje se arma eligiendo rasgos, como en un videojuego. Solo usamos el nombre de pila. El juego no tiene anuncios, chat ni compras.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 4 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-11-privacidad.mp4",
+      "portada": "videos/miheroepixel/2026-12-11-privacidad.jpg",
+      "enPlan": false,
+      "aprobacion": "aprobado",
+      "redes": {
+        "instagram": {
+          "ok": true,
+          "at": "2026-12-11T07:43:30.970Z",
+          "url": "https://www.instagram.com/reel/DgzOAQiKuZz/",
+          "bandeja": false
+        }
+      }
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-12-que-incluye",
+      "date": "2026-12-12",
+      "slot": 1,
+      "title": "Qué incluye tu juego",
+      "caption": "Todo lo que trae tu juego 🎮 3 niveles, enemigos y jefes, ayudantes con golpe especial, tu dedicatoria, música 8-bit y 13 trofeos. Fácil para niños de 5 a 10 años. Precio de lanzamiento $14.990: pagas la mitad al pedir y la otra mitad cuando esté listo.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 3 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-12-que-incluye.mp4",
+      "portada": "videos/miheroepixel/2026-12-12-que-incluye.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-13-juega-el-ejemplo",
+      "date": "2026-12-13",
+      "slot": 1,
+      "title": "Juega gratis el ejemplo",
+      "caption": "Antes de pedir, juega gratis el ejemplo: \"Tomás y el Rescate de Conejo Pompón\" 🐰 Se juega en el celular o la tablet, en español e inglés.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 2 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-13-juega-el-ejemplo.mp4",
+      "portada": "videos/miheroepixel/2026-12-13-juega-el-ejemplo.jpg",
+      "enPlan": true,
+      "aprobacion": "aprobado",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-14-presentacion",
+      "date": "2026-12-14",
+      "slot": 1,
+      "title": "Tu hijo, el héroe de su propio videojuego",
+      "caption": "Un videojuego pixel art donde tu hijo o hija es el héroe 🎮 Lo armas con su pelo, piel y polera favorita, y rescata a su peluche o mascota con la ayuda de sus hermanos, amigos y mascotas.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Queda 1 día para pedirlo para Navidad (hasta el 15 de diciembre).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-14-presentacion.mp4",
+      "portada": "videos/miheroepixel/2026-12-14-presentacion.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-15-asi-se-pide",
+      "date": "2026-12-15",
+      "slot": 1,
+      "title": "Así se arma tu pedido desde el celular",
+      "caption": "Así se arma tu pedido desde el celular 📱 Eliges cómo es tu héroe, a quién rescata, sus ayudantes, los 3 lugares y escribes tu dedicatoria. Unos 10 minutos, y ves gratis la vista previa del nivel 1.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Hoy es el último día para pedirlo para Navidad.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-15-asi-se-pide.mp4",
+      "portada": "videos/miheroepixel/2026-12-15-asi-se-pide.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-16-regalo-navidad",
+      "date": "2026-12-16",
+      "slot": 1,
+      "title": "El regalo de Navidad que nadie más tiene",
+      "caption": "Este año regala algo que nadie más tiene 🎁 Un juego donde tu hijo rescata a su peluche favorito. Lo recibes con un link privado y una tarjeta con QR para poner bajo el árbol.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-16-regalo-navidad.mp4",
+      "portada": "videos/miheroepixel/2026-12-16-regalo-navidad.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-17-sube-una-foto",
+      "date": "2026-12-17",
+      "slot": 1,
+      "title": "Toma los colores de una foto",
+      "caption": "¿Quieres que quede igualito? 📷 Abre una foto y toca el pelo, la piel y la polera: el héroe toma esos colores. La foto se abre solo en tu teléfono, nunca se envía ni se guarda. (En el video usamos un dibujo de ejemplo.)\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-17-sube-una-foto.mp4",
+      "portada": "videos/miheroepixel/2026-12-17-sube-una-foto.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    },
+    {
+      "app": "miheroepixel",
+      "name": "2026-12-18-como-funciona",
+      "date": "2026-12-18",
+      "slot": 1,
+      "title": "Cómo funciona",
+      "caption": "Así de fácil: 1) nos cuentas de tu familia (unos 10 minutos), 2) lo dibujamos en pixel art y te mostramos los personajes para que los apruebes, 3) recibes un link privado y una tarjeta con QR.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+      "video": "videos/miheroepixel/2026-12-18-como-funciona.mp4",
+      "portada": "videos/miheroepixel/2026-12-18-como-funciona.jpg",
+      "enPlan": true,
+      "aprobacion": "pendiente",
+      "redes": {}
+    }
+  ]
+}

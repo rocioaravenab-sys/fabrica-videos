@@ -1,0 +1,90 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-11",
+  "slot": 1,
+  "id": "show-el-primer-automata-0d",
+  "artist": "El Primer Autómata",
+  "caption": "¡Hoy toca El Primer Autómata + Thyter + Empty Breath y más!\n\n📅 viernes 11 de diciembre, 21:00\n📍 Bunker Bar, Concepción\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#ElPrimerAutomata #Concepcion #metalchile #metal #conciertoschile #metalhead",
+  "title": "Hoy: El Primer Autómata + Thyter + Empty Breath y más",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Hoy",
+        "title": "El Primer Autómata + Thyter + Empty Breath y más",
+        "rows": [
+          [
+            "📅",
+            "viernes 11 de diciembre, 21:00"
+          ],
+          [
+            "📍",
+            "Bunker Bar, Concepción"
+          ]
+        ],
+        "image": "/cache/2ec4e8becfa28aba.img",
+        "stamp": "¡Hoy!",
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Guarda el show y te avisamos"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "app": "lameno",
+  "date": "2026-12-12",
+  "slot": 1,
+  "id": "10-reporte-privado",
+  "artist": null,
+  "caption": "El reporte de LaMeno es de una página, con tus últimos 30 días. No se guarda copia en el servidor: lo compartes tú, con quien quieras.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#privacidad #menopausia #perimenopausia #saludfemenina",
+  "title": "Tu reporte, solo para ti y tu médico",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Tu reporte es *tuyo*",
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "4-resumen-kupperman",
+        "label": "Una página con tus últimos 30 días",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.4
+        },
+        "to": {
+          "y": 0.5,
+          "z": 1.04
+        }
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "No se guarda copia en el servidor. *Lo compartes tú.*",
+        "sub": null,
+        "dur": 3.4
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

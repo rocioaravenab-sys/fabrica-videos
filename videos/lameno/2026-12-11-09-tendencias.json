@@ -1,0 +1,83 @@
+{
+  "app": "lameno",
+  "date": "2026-12-11",
+  "slot": 1,
+  "id": "09-tendencias",
+  "artist": null,
+  "caption": "¿Estás mejor o peor que hace un mes? Con LaMeno ves la tendencia de cada síntoma en 30, 60 o 90 días.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #sofocos #saludfemenina",
+  "title": "¿Estás mejor que hace un mes?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Estás *mejor o peor* que hace un mes?",
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "3-mi-consulta",
+        "label": "Mira cada síntoma semana a semana",
+        "light": true,
+        "dur": 4.8,
+        "from": {
+          "y": 0.12
+        },
+        "to": {
+          "y": 0.16,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.215,
+          "w": 0.94,
+          "h": 0.39
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "3-mi-consulta",
+        "label": "Y si *mejora* o sigue igual",
+        "light": true,
+        "dur": 4.6,
+        "cont": true,
+        "from": {
+          "y": 0.16,
+          "z": 1.04
+        },
+        "to": {
+          "y": 0.5,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.655,
+          "w": 0.94,
+          "h": 0.22,
+          "at": 1.4
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

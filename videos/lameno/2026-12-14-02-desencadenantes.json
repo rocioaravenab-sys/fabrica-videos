@@ -1,0 +1,88 @@
+{
+  "app": "lameno",
+  "date": "2026-12-14",
+  "slot": 1,
+  "id": "02-desencadenantes",
+  "artist": null,
+  "caption": "¿El café, el alcohol o el estrés te dan más sofocos? LaMeno cruza lo que registras y te muestra qué se repite. Es una asociación, no una causa: coméntalo con tu médico.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#sofocos #perimenopausia #menopausia #saludfemenina",
+  "title": "¿El café te da sofocos?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿El *café* te da sofocos?",
+        "sub": "Tus registros pueden darte una pista.",
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Cada día anotas qué hubo",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.45
+        },
+        "to": {
+          "y": 0.48,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.555,
+          "w": 0.96,
+          "h": 0.115
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "1-hoy",
+        "label": "Y la app busca *qué se repite*",
+        "light": true,
+        "dur": 5,
+        "from": {
+          "y": 0.55
+        },
+        "to": {
+          "y": 0.58,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.641,
+          "w": 0.94,
+          "h": 0.231,
+          "at": 1.3
+        }
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Asociación, no causalidad. *Coméntalo con tu médico.*",
+        "dur": 3.2
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

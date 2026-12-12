@@ -1,0 +1,76 @@
+{
+  "app": "lameno",
+  "date": "2026-12-17",
+  "slot": 1,
+  "id": "05-boton-de-calma",
+  "artist": null,
+  "caption": "¿Sofoco o ansiedad ahora mismo? Prueba la respiración 4-7-8: inhala 4 segundos, mantén 7 y exhala 8. En LaMeno la tienes guiada, en un minuto.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#respiracion #ansiedad #sofocos #perimenopausia",
+  "title": "Botón de Calma: respira conmigo",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Sofoco o ansiedad *ahora mismo*?",
+        "sub": "Respira conmigo un minuto.",
+        "dur": 3
+      },
+      {
+        "type": "list",
+        "title": "Respiración 4·7·8",
+        "items": [
+          "Inhala *4 segundos*",
+          "Mantén *7 segundos*",
+          "Exhala *8 segundos*",
+          "Repite 4 veces"
+        ],
+        "light": false,
+        "dur": 8,
+        "numbered": true,
+        "dark": true
+      },
+      {
+        "type": "phone",
+        "shot": "5-calma",
+        "label": "Guiada, en el *Botón de Calma*",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.2
+        },
+        "to": {
+          "y": 0.24,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.29,
+          "y": 0.35,
+          "w": 0.42,
+          "h": 0.185,
+          "at": 1.2
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

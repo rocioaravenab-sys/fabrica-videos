@@ -1,0 +1,91 @@
+{
+  "app": "midosis",
+  "date": "2026-12-13",
+  "slot": 1,
+  "id": "11-modo-discreto",
+  "artist": null,
+  "caption": "Con el modo discreto, el aviso solo dice \"Tienes un recordatorio pendiente\". Nadie más tiene que saber de tu tratamiento.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#Privacidad #Recordatorios #GLP1 #AppDeSalud",
+  "title": "Con el modo discreto, el aviso solo dice \"Tienes un recordatorio pendiente\"",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Recordatorios que *no cuentan tu tratamiento*",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "notif",
+        "dur": 4.2,
+        "now": "ahora",
+        "time": "9:00",
+        "label": "Así se ve un aviso normal",
+        "title": "Hoy toca tu inyección",
+        "body": "Zona sugerida: muslo izquierdo."
+      },
+      {
+        "type": "notif",
+        "dur": 4.4,
+        "now": "ahora",
+        "time": "9:00",
+        "label": "Y así, con el modo discreto",
+        "title": "miDosisGLP",
+        "body": "Tienes un recordatorio pendiente."
+      },
+      {
+        "type": "phone",
+        "shot": "5-recordatorios",
+        "label": "Se activa en Recordatorios, sección Privacidad",
+        "dur": 4.6,
+        "from": {
+          "y": 0.11
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.1
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.235,
+          "w": 0.94,
+          "h": 0.165,
+          "at": 1.4
+        },
+        "light": true
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Para la pantalla bloqueada, la oficina o el metro.",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

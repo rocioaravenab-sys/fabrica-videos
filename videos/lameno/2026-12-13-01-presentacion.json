@@ -1,0 +1,100 @@
+{
+  "app": "lameno",
+  "date": "2026-12-13",
+  "slot": 1,
+  "id": "01-presentacion",
+  "artist": null,
+  "caption": "¿Sofocos, mal sueño, ciclos que cambian? LaMeno te ayuda a registrar cómo te sientes, ver qué se repite y llegar a tu consulta con todo ordenado.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #saludfemenina #sofocos",
+  "title": "Entiende tu perimenopausia, día a día",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿*Perimenopausia*? Entiende qué te pasa, día a día",
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "1-hoy",
+        "label": "Tu día y tu ciclo, de un vistazo",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.1
+        },
+        "to": {
+          "y": 0.14,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.16,
+          "w": 0.94,
+          "h": 0.093
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Registras cómo te sientes en *30 segundos*",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.12
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.27,
+          "w": 0.96,
+          "h": 0.27
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "3-mi-consulta",
+        "label": "Y ves tu evolución *para tu médico*",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.12
+        },
+        "to": {
+          "y": 0.16,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.215,
+          "w": 0.94,
+          "h": 0.39
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

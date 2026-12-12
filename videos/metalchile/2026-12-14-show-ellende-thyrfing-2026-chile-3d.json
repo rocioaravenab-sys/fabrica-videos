@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-14",
+  "slot": 2,
+  "id": "show-ellende-thyrfing-2026-chile-3d",
+  "artist": "ELLENDE",
+  "caption": "Faltan 3 días para ELLENDE + THYRFING 🤘\n\n📅 jueves 17 de diciembre, 20:00\n📍 Epicentro, Santiago\n🎟️ Desde $42.550 en Puntoticket\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#ELLENDE #Santiago #metalchile #metal #conciertoschile #metalhead",
+  "title": "Faltan 3 días: ELLENDE + THYRFING",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Faltan 3 días",
+        "title": "ELLENDE + THYRFING",
+        "rows": [
+          [
+            "📅",
+            "jueves 17 de diciembre, 20:00"
+          ],
+          [
+            "📍",
+            "Epicentro, Santiago"
+          ],
+          [
+            "🎟️",
+            "Desde $42.550 en Puntoticket"
+          ]
+        ],
+        "image": "/cache/d2c56f8e274075af.img",
+        "stamp": null,
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Todos los conciertos de metal en Chile"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

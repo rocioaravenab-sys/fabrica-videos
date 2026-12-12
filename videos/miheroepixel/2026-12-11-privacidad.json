@@ -1,0 +1,61 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-11",
+  "slot": 1,
+  "id": "privacidad",
+  "artist": null,
+  "caption": "Tus fotos nunca salen de tu teléfono 🔒 El personaje se arma eligiendo rasgos, como en un videojuego. Solo usamos el nombre de pila. El juego no tiene anuncios, chat ni compras.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Para Navidad se pide hasta el 15 de diciembre (quedan 4 días).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "¿Y las fotos de mi hijo?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Y las *fotos* de mi hijo? 🔒",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "list",
+        "title": "Tranquilidad",
+        "items": [
+          "Las fotos *nunca salen* de tu teléfono",
+          "Solo el *nombre de pila*",
+          "Sin anuncios, chat *ni compras*"
+        ],
+        "dur": 6.199999999999999
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/armador.webm",
+        "label": "Se arma eligiendo rasgos, *como en un juego*",
+        "note": null,
+        "from": 0,
+        "dur": 4.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "*$14.990* · pide hasta el 15 de diciembre"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

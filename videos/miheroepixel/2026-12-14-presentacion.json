@@ -1,0 +1,59 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-14",
+  "slot": 1,
+  "id": "presentacion",
+  "artist": null,
+  "caption": "Un videojuego pixel art donde tu hijo o hija es el héroe 🎮 Lo armas con su pelo, piel y polera favorita, y rescata a su peluche o mascota con la ayuda de sus hermanos, amigos y mascotas.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Queda 1 día para pedirlo para Navidad (hasta el 15 de diciembre).\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Tu hijo, el héroe de su propio videojuego",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Tu hijo es el *héroe* de su propio videojuego",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/armador.webm",
+        "label": "Lo armas *igualito* a tu hijo",
+        "note": "Pelo, piel, polera y lentes",
+        "from": 0,
+        "dur": 4.5
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/jefe-peluchon.webm",
+        "label": "Pelea para rescatar a su *peluche o mascota*",
+        "note": "3 niveles, jefes y un jefe final",
+        "from": 4,
+        "dur": 6
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "*$14.990* · queda 1 día para pedir"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

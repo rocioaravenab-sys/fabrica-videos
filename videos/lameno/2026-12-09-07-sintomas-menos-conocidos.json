@@ -1,0 +1,73 @@
+{
+  "app": "lameno",
+  "date": "2026-12-09",
+  "slot": 1,
+  "id": "07-sintomas-menos-conocidos",
+  "artist": null,
+  "caption": "No todo son sofocos. Niebla mental, insomnio, cambios de ánimo o sequedad también pueden ser parte de la perimenopausia. Anótalos para verlos en el tiempo y conversarlos en tu consulta.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #nieblamental #insomnio #menopausia",
+  "title": "Síntomas de la perimenopausia que no son sofocos",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "No todo son *sofocos*",
+        "sub": null,
+        "dur": 2.6
+      },
+      {
+        "type": "list",
+        "title": "También pueden aparecer:",
+        "items": [
+          "Niebla mental",
+          "Insomnio o sueño liviano",
+          "Cambios de ánimo",
+          "Sequedad"
+        ],
+        "light": true,
+        "dur": 8
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Anótalos y míralos *en el tiempo*",
+        "light": true,
+        "dur": 4.4,
+        "from": {
+          "y": 0.2
+        },
+        "to": {
+          "y": 0.23,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.27,
+          "w": 0.96,
+          "h": 0.27
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "app": "midosis",
+  "date": "2026-12-16",
+  "slot": 1,
+  "id": "14-preguntas-frecuentes",
+  "artist": null,
+  "caption": "5 preguntas antes de descargar miDosisGLP: cuenta, datos, precio, qué pasa si dejas de pagar e idiomas. ¿Tienes otra? Escríbela en los comentarios.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #AppDeSalud #Privacidad #SaludDigital",
+  "title": "5 preguntas antes de descargar miDosisGLP: cuenta, datos, precio, qué pasa si dejas de pag",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "*5 preguntas* antes de descargar miDosisGLP",
+        "sub": null,
+        "dur": 3.2
+      },
+      {
+        "type": "phone",
+        "shot": "1-inicio",
+        "from": {
+          "y": 0.125
+        },
+        "to": {
+          "y": 0.15,
+          "z": 1.04
+        },
+        "tag": "1/5",
+        "label": "¿Necesito crear una cuenta?",
+        "answer": "No. La abres y empiezas a registrar.",
+        "dark": true,
+        "dur": 7.4,
+        "light": false,
+        "masks": [
+          {
+            "x": 0.345,
+            "y": 0.1905,
+            "w": 0.3,
+            "h": 0.0215,
+            "color": "#5B2A9E"
+          }
+        ]
+      },
+      {
+        "type": "phone",
+        "shot": "5-recordatorios",
+        "from": {
+          "y": 0.1
+        },
+        "to": {
+          "y": 0.13,
+          "z": 1.04
+        },
+        "tag": "2/5",
+        "label": "¿Dónde quedan mis datos de salud?",
+        "answer": "En tu teléfono, cifrados. No se envían a un servidor.",
+        "dark": true,
+        "dur": 7.4,
+        "light": false
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "from": {
+          "y": 0.13
+        },
+        "to": {
+          "y": 0.16,
+          "z": 1.04
+        },
+        "tag": "3/5",
+        "label": "¿Cuánto cuesta?",
+        "answer": "El primer mes es gratis. Después eliges plan mensual o anual; el precio aparece antes de confirmar.",
+        "dark": true,
+        "dur": 7.4,
+        "light": false
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "from": {
+          "y": 0.3
+        },
+        "to": {
+          "y": 0.33,
+          "z": 1.04
+        },
+        "tag": "4/5",
+        "label": "¿Y si dejo de pagar?",
+        "answer": "Sigues viendo tu historial y exportando tu PDF. Se pausa el registro de datos nuevos.",
+        "dark": true,
+        "dur": 7.4,
+        "light": false
+      },
+      {
+        "type": "phone",
+        "shot": "3-diario",
+        "from": {
+          "y": 0.16
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.04
+        },
+        "tag": "5/5",
+        "label": "¿En qué idiomas está?",
+        "answer": "Español, inglés y portugués.",
+        "dark": true,
+        "dur": 7.4,
+        "light": false
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

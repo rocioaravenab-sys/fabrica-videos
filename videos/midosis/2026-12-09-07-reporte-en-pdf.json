@@ -1,0 +1,134 @@
+{
+  "app": "midosis",
+  "date": "2026-12-09",
+  "slot": 1,
+  "id": "07-reporte-en-pdf",
+  "artist": null,
+  "caption": "Llega a tu control con todo en un PDF: adherencia, peso, proteína, agua, síntomas y tus preguntas para la consulta.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#ControlMédico #GLP1 #AppDeSalud #SaludDigital",
+  "title": "Llega a tu control con todo en un PDF: adherencia, peso, proteína, agua, síntomas y tus pr",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Llega a tu control con *todo en un PDF*",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Eliges el periodo: 4, 8 o 12 semanas",
+        "dur": 4.3,
+        "from": {
+          "y": 0.13
+        },
+        "to": {
+          "y": 0.15,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.9,
+          "h": 0.048
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Adherencia, peso, proteína, agua y síntomas",
+        "dur": 4.8,
+        "cont": true,
+        "from": {
+          "y": 0.15,
+          "z": 1.05
+        },
+        "to": {
+          "y": 0.3,
+          "z": 1.08
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.318,
+          "w": 0.94,
+          "h": 0.297,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Anotas tus preguntas para la consulta",
+        "dur": 4.4,
+        "cont": true,
+        "from": {
+          "y": 0.3,
+          "z": 1.08
+        },
+        "to": {
+          "y": 0.56,
+          "z": 1.08
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.63,
+          "w": 0.94,
+          "h": 0.162,
+          "at": 1.5
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Generas el PDF y lo compartes con tu médico",
+        "dur": 4.2,
+        "cont": true,
+        "from": {
+          "y": 0.56,
+          "z": 1.08
+        },
+        "to": {
+          "y": 0.62,
+          "z": 1.08
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.805,
+          "w": 0.94,
+          "h": 0.062,
+          "at": 1.1
+        },
+        "light": true
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

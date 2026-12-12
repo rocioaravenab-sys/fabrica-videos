@@ -1,0 +1,122 @@
+{
+  "app": "midosis",
+  "date": "2026-12-18",
+  "slot": 1,
+  "id": "01-presentacion",
+  "artist": null,
+  "caption": "¿Tratamiento GLP-1 semanal? miDosisGLP junta tu inyección, tus síntomas, tu proteína y tu agua en un solo lugar, y arma un resumen en PDF para tu médico. Tus datos se quedan en tu teléfono.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #SaludDigital",
+  "title": "¿Tratamiento GLP-1 semanal",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Tratamiento *GLP-1* semanal?",
+        "sub": "Ordénalo en un solo lugar.",
+        "dur": 2.8
+      },
+      {
+        "type": "phone",
+        "shot": "1-inicio",
+        "label": "Tu próxima inyección, de un vistazo",
+        "dur": 4.3,
+        "from": {
+          "y": 0.125
+        },
+        "to": {
+          "y": 0.15,
+          "z": 1.05
+        },
+        "light": true,
+        "masks": [
+          {
+            "x": 0.345,
+            "y": 0.1905,
+            "w": 0.3,
+            "h": 0.0215,
+            "color": "#5B2A9E"
+          }
+        ]
+      },
+      {
+        "type": "phone",
+        "shot": "2-inyeccion-mapa",
+        "label": "Registras la dosis y la app te sugiere dónde rotar",
+        "dur": 4.3,
+        "from": {
+          "y": 0.5
+        },
+        "to": {
+          "y": 0.55,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.6,
+          "w": 0.94,
+          "h": 0.315
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "3-diario",
+        "label": "Síntomas, proteína y agua en menos de 30 segundos",
+        "dur": 4.3,
+        "from": {
+          "y": 0.16
+        },
+        "to": {
+          "y": 0.34
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "Y un resumen en PDF para tu médico",
+        "dur": 4.3,
+        "from": {
+          "y": 0.14
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.04
+        },
+        "light": true
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Tus datos de salud se quedan *en tu teléfono*.",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

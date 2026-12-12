@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-12",
+  "slot": 2,
+  "id": "show-chaicura-0d",
+  "artist": "Maldigo",
+  "caption": "¡Hoy toca Maldigo + Ritual + Evolema y más!\n\n📅 sábado 12 de diciembre, 19:00\n📍 Hangar Subterráneo, Santiago\n🎟️ Desde $5.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#Maldigo #Santiago #metalchile #metal #conciertoschile #metalhead",
+  "title": "Hoy: Maldigo + Ritual + Evolema y más",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Hoy",
+        "title": "Maldigo + Ritual + Evolema y más",
+        "rows": [
+          [
+            "📅",
+            "sábado 12 de diciembre, 19:00"
+          ],
+          [
+            "📍",
+            "Hangar Subterráneo, Santiago"
+          ],
+          [
+            "🎟️",
+            "Desde $5.000 en PortalTickets"
+          ]
+        ],
+        "image": "/cache/4f80dc0f7b485d3d.img",
+        "stamp": "¡Hoy!",
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Guarda el show y te avisamos"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

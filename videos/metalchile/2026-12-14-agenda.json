@@ -1,0 +1,121 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-14",
+  "slot": 1,
+  "id": "agenda",
+  "artist": "CRITICAL DEFIANCE",
+  "caption": "Esta semana en Chile 🤘\n\n📅 miércoles 16 de diciembre, 21:30: delisse en Bar de René, Santiago\n📅 jueves 17 de diciembre, 20:00: ELLENDE + THYRFING en Epicentro, Santiago\n📅 jueves 17 de diciembre, 21:00: Qyntral + Derringer en MiBar, Santiago\n📅 viernes 18 de diciembre: CRITICAL DEFIANCE + decessus + Dorso y más en Teatro Cariola, Santiago\n📅 viernes 18 de diciembre, 20:00: Acrostic + Phronexis + Speed Command y más en Bunker Bar, Concepción\n📅 viernes 18 de diciembre, 20:00: Alejandro Silva en Sala SCD Bellavista, Santiago\n\nToda la cartelera, con entradas y avisos, en la app MetalChile (link en la bio).\n\n#delisse #ELLENDE #Qyntral #CRITICALDEFIANCE #Acrostic #AlejandroSilva",
+  "title": "Esta semana en Chile",
+  "reel": {
+    "scenes": [
+      {
+        "type": "agenda",
+        "title": "Esta semana en Chile",
+        "items": [
+          {
+            "dow": "MIÉ",
+            "day": 16,
+            "mon": "DIC",
+            "title": "delisse",
+            "where": "Bar de René, Santiago"
+          },
+          {
+            "dow": "JUE",
+            "day": 17,
+            "mon": "DIC",
+            "title": "ELLENDE + THYRFING",
+            "where": "Epicentro, Santiago"
+          },
+          {
+            "dow": "JUE",
+            "day": 17,
+            "mon": "DIC",
+            "title": "Qyntral + Derringer",
+            "where": "MiBar, Santiago"
+          },
+          {
+            "dow": "VIE",
+            "day": 18,
+            "mon": "DIC",
+            "title": "CRITICAL DEFIANCE + decessus + Dorso y más",
+            "where": "Teatro Cariola, Santiago"
+          },
+          {
+            "dow": "VIE",
+            "day": 18,
+            "mon": "DIC",
+            "title": "Acrostic + Phronexis + Speed Command y más",
+            "where": "Bunker Bar, Concepción"
+          },
+          {
+            "dow": "VIE",
+            "day": 18,
+            "mon": "DIC",
+            "title": "Alejandro Silva",
+            "where": "Sala SCD Bellavista, Santiago"
+          }
+        ],
+        "more": "+3 más en la app",
+        "dur": 10.2
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

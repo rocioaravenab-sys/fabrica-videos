@@ -1,0 +1,171 @@
+{
+  "app": "midosis",
+  "date": "2026-12-11",
+  "slot": 1,
+  "id": "09-fuentes-de-cada-dato",
+  "artist": null,
+  "caption": "¿De dónde sale cada dato de la app? Las dosis habituales, las zonas de inyección y las metas de proteína y agua enlazan a su fuente: fichas técnicas oficiales y guías de nutrición. La app no calcula ni indica dosis: las decisiones son de tu médico.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #SaludDigital #AppDeSalud",
+  "title": "¿De dónde sale cada dato de la app",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿De dónde sale *cada dato* de la app?",
+        "sub": "Todo tiene su fuente, a un toque.",
+        "dur": 3.2
+      },
+      {
+        "type": "phone",
+        "shot": "2-inyeccion",
+        "label": "Las dosis habituales vienen de la ficha técnica oficial",
+        "dur": 4.8,
+        "from": {
+          "y": 0.24
+        },
+        "to": {
+          "y": 0.26,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.05,
+          "y": 0.27,
+          "w": 0.9,
+          "h": 0.215
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "2-inyeccion",
+        "label": "Y al lado, siempre, \"Ver fuentes\"",
+        "dur": 4,
+        "cont": true,
+        "from": {
+          "y": 0.26,
+          "z": 1.05
+        },
+        "to": {
+          "y": 0.36,
+          "z": 1.5,
+          "x": 0
+        },
+        "hl": {
+          "x": 0.06,
+          "y": 0.455,
+          "w": 0.19,
+          "h": 0.03,
+          "at": 1.2
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "6-fuentes-generico",
+        "label": "Ahí están las fichas de la FDA y de la Agencia Europea de Medicamentos",
+        "dur": 5,
+        "from": {
+          "y": 0.12
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.05,
+          "y": 0.395,
+          "w": 0.9,
+          "h": 0.395
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "7-fuentes-nutricion",
+        "label": "La meta de proteína, de la guía de nutrición para GLP-1 de 2025",
+        "dur": 5,
+        "from": {
+          "y": 0.08
+        },
+        "to": {
+          "y": 0.1,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.15,
+          "w": 0.94,
+          "h": 0.285
+        },
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "7-fuentes-nutricion",
+        "label": "Y la de agua, de las referencias de la EFSA",
+        "dur": 4.6,
+        "cont": true,
+        "from": {
+          "y": 0.1,
+          "z": 1.05
+        },
+        "to": {
+          "y": 0.3,
+          "z": 1.08
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.45,
+          "w": 0.94,
+          "h": 0.235,
+          "at": 1.4
+        },
+        "light": true
+      },
+      {
+        "type": "list",
+        "title": "Lo que la app *no* hace",
+        "items": [
+          "No calcula ni indica dosis",
+          "No reemplaza a tu médico",
+          "Registras la dosis que te indicó tu médico"
+        ],
+        "dur": 7,
+        "dark": true,
+        "light": false
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Si algo no coincide con lo que te dijo tu médico, *sigue a tu médico*.",
+        "sub": null,
+        "dur": 3.4
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}
