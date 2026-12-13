@@ -102,5 +102,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718318692706338836)",
     "at": "2026-12-12T07:41:37.939Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-13-01-presentacion",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18080310833749399) https://www.instagram.com/reel/Dg4L8FxOH1z/",
+    "at": "2026-12-13T06:01:37.595Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-13-01-presentacion",
+    "slot": 1,
+    "ok": true,
+    "result": "subido, TikTok aún lo procesa (v_inbox_file~v2.7718664692629997569, PROCESSING_UPLOAD)",
+    "at": "2026-12-13T06:06:54.462Z"
   }
 ]
