@@ -353,5 +353,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718663093659830292)",
     "at": "2026-12-13T05:57:30.186Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-13-show-congreso-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18139523950639052) https://www.instagram.com/reel/Dg4je4DpG2x/",
+    "at": "2026-12-13T09:27:29.159Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-13-show-congreso-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7718717328443279381)",
+    "at": "2026-12-13T09:27:51.906Z"
   }
 ]
