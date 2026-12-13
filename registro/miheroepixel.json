@@ -78,5 +78,13 @@
     "ok": true,
     "result": "publicado (18116542652223640) https://www.instagram.com/reel/Dg1y0yFhtka/",
     "at": "2026-12-12T07:43:39.139Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-13-juega-el-ejemplo",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18116726807580767) https://www.instagram.com/reel/Dg4MxInPaNU/",
+    "at": "2026-12-13T06:08:53.516Z"
   }
 ]
