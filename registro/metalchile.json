@@ -384,5 +384,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7719028258112817173)",
     "at": "2026-12-14T05:34:51.379Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-14-show-ellende-thyrfing-2026-chile-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18380722135243716) https://www.instagram.com/reel/Dg7LDuPBOjr/",
+    "at": "2026-12-14T09:51:47.684Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-14-show-ellende-thyrfing-2026-chile-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719094886653364245)",
+    "at": "2026-12-14T09:52:11.085Z"
   }
 ]
