@@ -369,5 +369,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718717328443279381)",
     "at": "2026-12-13T09:27:51.906Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-14-agenda",
+    "ok": false,
+    "error": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"type\":\"OAuthException\",\"is_transient\":true,\"code\":2,\"fbtrace_id\":\"A_hwGn4SDBGfKE5UBy2hug8\"}}",
+    "at": "2026-12-14T05:34:36.105Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-14-agenda",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719028258112817173)",
+    "at": "2026-12-14T05:34:51.379Z"
   }
 ]
