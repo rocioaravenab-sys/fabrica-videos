@@ -109,5 +109,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7718663658989144071)",
     "at": "2026-12-13T05:59:45.302Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-14-12-antes-del-control-medico",
+    "ok": false,
+    "error": "500 {\"error\":{\"message\":\"An unknown error has occurred.\",\"type\":\"OAuthException\",\"code\":1,\"fbtrace_id\":\"AG2FdHEhfytMLni4fHHrN6f\"}}",
+    "at": "2026-12-14T05:37:00.986Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-14-12-antes-del-control-medico",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719028658492704789)",
+    "at": "2026-12-14T05:37:37.601Z"
   }
 ]
