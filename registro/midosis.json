@@ -124,5 +124,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7719028658492704789)",
     "at": "2026-12-14T05:37:37.601Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-15-13-sintomas",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18056837327602127) https://www.instagram.com/reel/Dg9-tT5Q_1N/",
+    "at": "2026-12-15T12:01:27.255Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-15-13-sintomas",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719499283511085074)",
+    "at": "2026-12-15T12:01:52.681Z"
   }
 ]
