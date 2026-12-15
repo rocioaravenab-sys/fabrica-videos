@@ -26,6 +26,7 @@
   },
   "midosis": {
     "auto": false,
+    "porVideo": true,
     "aprobados": [
       "2026-12-07-05-privacidad",
       "2026-12-08-06-un-dia-de-inyeccion",
@@ -46,6 +47,7 @@
   },
   "lameno": {
     "auto": false,
+    "porVideo": true,
     "aprobados": [
       "2026-12-07-05-boton-de-calma",
       "2026-12-07-que-es-lameno",
