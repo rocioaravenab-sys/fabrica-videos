@@ -400,5 +400,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7719094886653364245)",
     "at": "2026-12-14T09:52:11.085Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-15-show-critical-defiance-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18231647452328420) https://www.instagram.com/reel/Dg9-Yswvj5U/",
+    "at": "2026-12-15T11:58:50.657Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-15-show-critical-defiance-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719498836695205894)",
+    "at": "2026-12-15T11:59:06.454Z"
   }
 ]
