@@ -1,4 +1,4 @@
-// miDosisGLP: rota los 15 reels del calendario (marketing/reels de la app), uno por día.
+// miDosisGLP: rota los 15 reels del calendario (marketing/reels de la app), tres por día (turnos 1, 2 y 3).
 // Textos en es.mjs y montaje en reels.mjs, copiados tal cual del repositorio de la app.
 // Sin nombres de marca de medicamentos ni promesas de bajar de peso (reglas de TikTok y Meta).
 import { build } from './reels.mjs';
@@ -43,6 +43,10 @@ function adapt(s) {
   return s;
 }
 
+// Tres publicaciones al día (Rocio, 2026-12-15). El turno 1 sigue la rotación original; los turnos 2 y 3
+// toman los reels que están a un tercio y dos tercios de la lista, así ningún día se repite un video.
+export const TURNOS = 3;
+
 const D = (s) => new Date(`${s}T12:00:00Z`);
 const addDays = (s, n) => new Date(D(s).getTime() + n * 864e5).toISOString().slice(0, 10);
 
@@ -53,15 +57,18 @@ export async function plan({ date, days }) {
     const day = addDays(date, i);
     const n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
-    const r = reels[n % reels.length];
-    const [text, tags] = CAPTIONS[r.id.slice(0, 2)];
-    jobs.push({
-      date: day,
-      id: r.id,
-      title: text.split(/[.?!]/)[0].slice(0, 90),
-      caption: `${text}\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n${tags}`,
-      reel: { scenes: r.scenes.map(adapt) },
-    });
+    for (let slot = 1; slot <= TURNOS; slot++) {
+      const r = reels[(n + Math.round(((slot - 1) * reels.length) / TURNOS)) % reels.length];
+      const [text, tags] = CAPTIONS[r.id.slice(0, 2)];
+      jobs.push({
+        date: day,
+        slot,
+        id: r.id,
+        title: text.split(/[.?!]/)[0].slice(0, 90),
+        caption: `${text}\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n${tags}`,
+        reel: { scenes: r.scenes.map(adapt) },
+      });
+    }
   }
   return jobs;
 }

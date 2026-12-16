@@ -6,7 +6,8 @@ Genera todos los días un video vertical (1080×1920) por app y lo publica en In
 
 - `engine/`: el motor. `render.mjs` dibuja cada video en Chrome sin ventana, cuadro a cuadro, y lo pasa a ffmpeg. `publish.mjs` lo sube a cada red.
 - `apps/<app>/`: lo propio de cada app: `app.mjs` (qué video toca cada día y su texto), `theme.css` (colores y tipografías), `shots/` (capturas), `assets/icon.png`.
-- `aprobacion.json`: mientras `auto` sea `false`, solo se publican los videos cuyo nombre esté en `aprobados`.
+- `aprobacion.json`: mientras `auto` sea `false`, solo se publican los videos cuyo nombre esté en `aprobados`. Con `porVideo: true`, aprobar un video una vez vale para sus repeticiones en otras fechas y turnos (miDosis y LaMeno rotan una lista fija de reels).
+- Turnos de `publicar.yml` (hora de Chile): 1 = 12:00 y 2 = 19:00 para todas las apps; 3 = 09:00 solo para miDosis y LaMeno, que publican 3 reels al día (`TURNOS = 3` en su `app.mjs`).
 - `registro/<app>.json`: qué se publicó y dónde (lo escribe la tarea diaria).
 
 ## Panel de revisión
