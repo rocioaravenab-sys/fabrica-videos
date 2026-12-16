@@ -1,0 +1,46 @@
+# Trae las interacciones de los reels de Instagram (vistas, me gusta, guardados...) y las deja en metricas/<app>.json.
+name: Métricas
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: "Apps separadas por espacio"
+        default: "metalchile midosis lameno miheroepixel"
+  schedule:
+    - cron: "0 12 * * 1" # lunes 09:00 Chile
+  push:
+    branches: [claude/project-thread-dcerl8]
+    paths: [engine/metricas.mjs, .github/workflows/metricas.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metricas
+
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          IG_METALCHILE_USER_ID: ${{ secrets.IG_METALCHILE_USER_ID }}
+          IG_METALCHILE_TOKEN: ${{ secrets.IG_METALCHILE_TOKEN }}
+          IG_MIDOSIS_USER_ID: ${{ secrets.IG_MIDOSIS_USER_ID }}
+          IG_MIDOSIS_TOKEN: ${{ secrets.IG_MIDOSIS_TOKEN }}
+          IG_LAMENO_USER_ID: ${{ secrets.IG_LAMENO_USER_ID }}
+          IG_LAMENO_TOKEN: ${{ secrets.IG_LAMENO_TOKEN }}
+          IG_MIHEROEPIXEL_USER_ID: ${{ secrets.IG_MIHEROEPIXEL_USER_ID }}
+          IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
+        run: node engine/metricas.mjs ${{ inputs.apps || 'metalchile midosis lameno miheroepixel' }}
+      - name: Guardar métricas
+        run: |
+          git config user.name "fabrica-videos"
+          git config user.email "actions@users.noreply.github.com"
+          git add metricas/
+          git diff --cached --quiet || (git commit -m "Métricas de Instagram [skip ci]" && git pull --rebase && git push)
