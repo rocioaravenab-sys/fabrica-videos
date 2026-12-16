@@ -164,4 +164,37 @@ export default {
     qsub: 'Después del mes gratis, la suscripción se renueva automáticamente salvo que la canceles.',
     pill: '1 mes gratis',
   },
+
+  // Reels nuevos (2026-12-16): ganchos de identificación (POV), errores comunes y preguntas para comentar.
+  r16: {
+    hook: 'POV: no te acuerdas si *ya te inyectaste* esta semana',
+    sub: '¿Fue el lunes? ¿O era el martes?',
+    s1: 'Abres la app: tu última dosis y la próxima',
+    s2: 'Y si se te pasa, la app te avisa',
+    q: 'Cero dudas. *Queda anotado*.',
+  },
+  r17: {
+    hook: '*3 errores* comunes al llevar tu tratamiento GLP-1',
+    sub: 'El número 3 le pasa a casi todos.',
+    e1: 'Inyectarte siempre *en la misma zona*',
+    s1: 'La app te sugiere dónde rotar',
+    e2: 'No anotar *cómo te sentiste*',
+    s2: 'Lo anotas en 10 segundos',
+    e3: 'Llegar al control *sin datos*',
+    s3: 'Un PDF con todo, listo para tu médico',
+  },
+  r18: {
+    hook: '¿Qué día te *inyectas*? 👇',
+    sub: 'Comenta tu día.',
+    title: '¿Equipo…?',
+    items: ['*Lunes*: partir la semana', '*Jueves*: llegar al finde', '*Domingo*: con calma en casa', '*Otro*: cuéntanos'],
+    s1: 'Sea cual sea, la app te avisa la tarde anterior',
+  },
+  r19: {
+    hook: '“¿Te la pusiste *todas las semanas*?”',
+    sub: 'Lo que te pregunta tu médico en el control.',
+    s1: 'Tu adherencia, calculada sola',
+    s2: 'Y tus preguntas, anotadas para la consulta',
+    q: 'Responde con datos, *no de memoria*.',
+  },
 };

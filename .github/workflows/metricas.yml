@@ -9,9 +9,6 @@ on:
         default: "metalchile midosis lameno miheroepixel"
   schedule:
     - cron: "0 12 * * 1" # lunes 09:00 Chile
-  push:
-    branches: [claude/project-thread-dcerl8]
-    paths: [engine/metricas.mjs, .github/workflows/metricas.yml]
 
 permissions:
   contents: write

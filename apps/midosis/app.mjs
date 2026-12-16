@@ -1,7 +1,7 @@
 // miDosisGLP: rota los 15 reels del calendario (marketing/reels de la app), tres por día (turnos 1, 2 y 3).
 // Textos en es.mjs y montaje en reels.mjs, copiados tal cual del repositorio de la app.
 // Sin nombres de marca de medicamentos ni promesas de bajar de peso (reglas de TikTok y Meta).
-import { build } from './reels.mjs';
+import { build, buildNuevos } from './reels.mjs';
 
 export const brand = {
   name: 'miDosisGLP',
@@ -15,6 +15,8 @@ export const brand = {
 
 // Fecha del primer video de la rotación (día 1 = reel 01).
 const INICIO = '2026-12-03';
+// Reels nuevos (2026-12-16): desde esta fecha la rotación parte por los 4 nuevos y sigue con los 15 originales.
+const NUEVOS_DESDE = '2026-12-17';
 
 const CAPTIONS = {
   '01': ['¿Tratamiento GLP-1 semanal? miDosisGLP junta tu inyección, tus síntomas, tu proteína y tu agua en un solo lugar, y arma un resumen en PDF para tu médico. Tus datos se quedan en tu teléfono.', '#GLP1 #TratamientoGLP1 #AppDeSalud #SaludDigital'],
@@ -31,6 +33,10 @@ const CAPTIONS = {
   '12': ['5 preguntas que conviene llevar respondidas a tu control. La app las junta en un PDF y te avisa dos días antes. Guárdalo para tu próxima consulta.', '#ControlMédico #GLP1 #TratamientoGLP1 #SaludDigital'],
   '13': ['¿Náuseas o cansancio después de la dosis? Anótalo en 10 segundos. Después aparece en tu reporte para conversarlo con tu médico.', '#GLP1 #TratamientoGLP1 #AppDeSalud #ControlMédico'],
   '14': ['5 preguntas antes de descargar miDosisGLP: cuenta, datos, precio, qué pasa si dejas de pagar e idiomas. ¿Tienes otra? Escríbela en los comentarios.', '#GLP1 #AppDeSalud #Privacidad #SaludDigital'],
+  '16': ['POV: no te acuerdas si ya te inyectaste esta semana 😅 ¿Te ha pasado? miDosisGLP te muestra tu última dosis y te avisa si se te pasa.', '#GLP1 #InyecciónSemanal #TratamientoGLP1 #Recordatorios'],
+  '17': ['3 errores comunes al llevar tu tratamiento GLP-1. ¿Cuál te ha pasado? Comenta el número 👇 Guarda este video para tu próximo control.', '#GLP1 #TratamientoGLP1 #ControlMédico #AppDeSalud'],
+  '18': ['¿Qué día te inyectas? Comenta tu día 👇 Sea cual sea, miDosisGLP te avisa la tarde anterior y el mismo día.', '#GLP1 #InyecciónSemanal #Recordatorios #TratamientoGLP1'],
+  '19': ['"¿Te la pusiste todas las semanas?" Responde con datos, no de memoria: miDosisGLP calcula tu adherencia y junta tus preguntas para la consulta.', '#ControlMédico #GLP1 #TratamientoGLP1 #SaludDigital'],
   '15': ['1 mes gratis para ordenar tu tratamiento. Después la suscripción se renueva sola salvo que la canceles; si no sigues, tu historial y tu PDF siguen siendo tuyos.', '#GLP1 #TratamientoGLP1 #AppDeSalud #InyecciónSemanal'],
 };
 
@@ -52,13 +58,19 @@ const addDays = (s, n) => new Date(D(s).getTime() + n * 864e5).toISOString().sli
 
 export async function plan({ date, days }) {
   const reels = build('es');
+  const conNuevos = [...buildNuevos('es'), ...reels];
   const jobs = [];
   for (let i = 0; i < days; i++) {
     const day = addDays(date, i);
-    const n = Math.round((D(day) - D(INICIO)) / 864e5);
+    let n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
+    let lista = reels;
+    if (day >= NUEVOS_DESDE) {
+      lista = conNuevos;
+      n = Math.round((D(day) - D(NUEVOS_DESDE)) / 864e5);
+    }
     for (let slot = 1; slot <= TURNOS; slot++) {
-      const r = reels[(n + Math.round(((slot - 1) * reels.length) / TURNOS)) % reels.length];
+      const r = lista[(n + Math.round(((slot - 1) * lista.length) / TURNOS)) % lista.length];
       const [text, tags] = CAPTIONS[r.id.slice(0, 2)];
       jobs.push({
         date: day,
