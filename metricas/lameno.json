@@ -1,0 +1,90 @@
+{
+  "app": "lameno",
+  "cuenta": "lamenoapp",
+  "seguidores": 2,
+  "publicaciones": 8,
+  "consultado": "2026-12-16T23:14:42.850Z",
+  "insights": "no disponibles (400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AKJvUYBgrb3q8eBZWNLZBIy\"})",
+  "posts": [
+    {
+      "id": "18080310833749399",
+      "video": "2026-12-13-01-presentacion",
+      "fecha": "2026-12-13T06:01:32+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg4L8FxOH1z/",
+      "texto": "¿Sofocos, mal sueño, ciclos que cambian? LaMeno te ayuda a registrar cómo te sientes, ver qué se repite y llegar a tu co",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18033301448915697",
+      "video": "2026-12-12-10-reporte-privado",
+      "fecha": "2026-12-12T07:41:06+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg1yi0XhRLC/",
+      "texto": "El reporte de LaMeno es de una página, con tus últimos 30 días. No se guarda copia en el servidor: lo compartes tú, con ",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17935905666163924",
+      "video": "2026-12-11-09-tendencias",
+      "fecha": "2026-12-11T07:40:52+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgzNtvNz5l_/",
+      "texto": "¿Estás mejor o peor que hace un mes? Con LaMeno ves la tendencia de cada síntoma en 30, 60 o 90 días.",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17963077851294491",
+      "video": "2026-12-10-08-indice-kupperman",
+      "fecha": "2026-12-10T05:44:42+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgwbodSyDeh/",
+      "texto": "El índice de Kupperman es una escala que se usa para describir síntomas de la menopausia. LaMeno lo calcula con tu regis",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17930058390200537",
+      "video": "2026-12-09-07-sintomas-menos-conocidos",
+      "fecha": "2026-12-09T15:28:20+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgu5oa9htVc/",
+      "texto": "No todo son sofocos. Niebla mental, insomnio, cambios de ánimo o sequedad también pueden ser parte de la perimenopausia.",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18203503456390786",
+      "video": "2026-12-08-06-ciclos-irregulares",
+      "fecha": "2026-12-09T01:22:50+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgtY3ZBskq7/",
+      "texto": "En la perimenopausia es normal que los ciclos varíen entre 20 y más de 90 días. Registrar tu sangrado te ayuda a ver tu ",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18105577004426727",
+      "video": "2026-12-07-que-es-lameno",
+      "fecha": "2026-12-07T20:34:58+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqTIX-t78f/",
+      "texto": "Qué es LaMeno y cómo se usa 💜",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17960863518268154",
+      "video": "2026-12-07-05-boton-de-calma",
+      "fecha": "2026-12-07T20:30:08+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqSk13hSvC/",
+      "texto": "¿Sofoco o ansiedad ahora mismo? Prueba la respiración 4-7-8: inhala 4 segundos, mantén 7 y exhala 8. En LaMeno la tienes",
+      "me_gusta": 1,
+      "comentarios": 0
+    }
+  ]
+}

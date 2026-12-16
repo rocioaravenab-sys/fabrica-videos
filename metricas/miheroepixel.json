@@ -1,0 +1,120 @@
+{
+  "app": "miheroepixel",
+  "cuenta": "miheroepixel",
+  "seguidores": 0,
+  "publicaciones": 11,
+  "consultado": "2026-12-16T23:14:47.194Z",
+  "insights": "no disponibles (400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AjGLR2Sf-ulAyipMJtJTUqD\"})",
+  "posts": [
+    {
+      "id": "18116726807580767",
+      "video": "2026-12-13-juega-el-ejemplo",
+      "fecha": "2026-12-13T06:08:46+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg4MxInPaNU/",
+      "texto": "Antes de pedir, juega gratis el ejemplo: \"Tomás y el Rescate de Conejo Pompón\" 🐰 Se juega en el celular o la tablet, en",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18116542652223640",
+      "video": "2026-12-12-que-incluye",
+      "fecha": "2026-12-12T07:43:34+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg1y0yFhtka/",
+      "texto": "Todo lo que trae tu juego 🎮 3 niveles, enemigos y jefes, ayudantes con golpe especial, tu dedicatoria, música 8-bit y 1",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17898277341436176",
+      "video": "2026-12-11-privacidad",
+      "fecha": "2026-12-11T07:43:24+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgzOAQiKuZz/",
+      "texto": "Tus fotos nunca salen de tu teléfono 🔒 El personaje se arma eligiendo rasgos, como en un videojuego. Solo usamos el nom",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18099823571677441",
+      "video": "2026-12-10-dedicatoria",
+      "fecha": "2026-12-10T05:47:05+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgwb51TNrIk/",
+      "texto": "Al comenzar el juego aparece tu dedicatoria ❤️ \"Para Tomás, nuestro héroe valiente. ¡Feliz Navidad!\" Un regalo que se ju",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18141655336648858",
+      "video": "2026-12-09-jefe-final",
+      "fecha": "2026-12-09T15:31:03+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgu579KMp6d/",
+      "texto": "El jefe final lleva el nombre que tú quieras 👾 ¿El tío que siempre gana en la pichanga? ¿La tía que esconde los dulces?",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18123572572973887",
+      "video": "2026-12-08-ayudantes",
+      "fecha": "2026-12-09T01:25:46+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgtZM1vsRHO/",
+      "texto": "Hasta 4 ayudantes: hermanos, primos, amigos o la mascota de la casa 🐶🐱 Cada uno tiene su golpe especial, como el Rayo ",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17895255822455416",
+      "video": "2026-12-07-como-funciona",
+      "fecha": "2026-12-07T19:14:58+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqJ-SAhOAf/",
+      "texto": "Así de fácil: 1) nos cuentas de tu familia (unos 10 minutos), 2) lo dibujamos en pixel art y te mostramos los personajes",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18101383676423012",
+      "video": "2026-12-06-sube-una-foto",
+      "fecha": "2026-12-06T22:25:36+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgn6_vqBkC8/",
+      "texto": "¿Quieres que quede igualito? 📷 Abre una foto y toca el pelo, la piel y la polera: el héroe toma esos colores. La foto s",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17962769643263917",
+      "video": "2026-12-05-regalo-navidad",
+      "fecha": "2026-12-05T22:19:21+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DglVe81PgD9/",
+      "texto": "Este año regala algo que nadie más tiene 🎁 Un juego donde tu hijo rescata a su peluche favorito. Lo recibes con un link",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18121482626092048",
+      "video": "2026-12-04-asi-se-pide",
+      "fecha": "2026-12-04T17:03:37+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgiMjTWzzNn/",
+      "texto": "Así se arma tu pedido desde el celular 📱 Eliges cómo es tu héroe, a quién rescata, sus ayudantes, los 3 lugares y escri",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18126517126941213",
+      "video": "2026-12-03-presentacion",
+      "fecha": "2026-12-03T15:54:33+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgff2b2K67A/",
+      "texto": "Un videojuego pixel art donde tu hijo o hija es el héroe 🎮 Lo armas con su pelo, piel y polera favorita, y rescata a su",
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ]
+}

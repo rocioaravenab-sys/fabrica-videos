@@ -1,0 +1,80 @@
+{
+  "app": "midosis",
+  "cuenta": "midosisglp",
+  "seguidores": 1,
+  "publicaciones": 7,
+  "consultado": "2026-12-16T23:14:39.474Z",
+  "insights": "no disponibles (400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlYHM0vAz6xJY6tF8QLhjgM\"})",
+  "posts": [
+    {
+      "id": "18056837327602127",
+      "video": "2026-12-15-13-sintomas",
+      "fecha": "2026-12-15T12:01:20+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg9-tT5Q_1N/",
+      "texto": "¿Náuseas o cansancio después de la dosis? Anótalo en 10 segundos. Después aparece en tu reporte para conversarlo con tu ",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18373770877300179",
+      "video": "2026-12-13-11-modo-discreto",
+      "fecha": "2026-12-13T05:59:14+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg4LrA6y0e2/",
+      "texto": "Con el modo discreto, el aviso solo dice \"Tienes un recordatorio pendiente\". Nadie más tiene que saber de tu tratamiento",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18105163877418341",
+      "video": "2026-12-12-10-peso-y-tendencia",
+      "fecha": "2026-12-12T07:38:27+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg1yPGRspPc/",
+      "texto": "La balanza sube y baja. Registra tu peso una vez por semana y mira la tendencia, no el número suelto.",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18002301755829407",
+      "video": "2026-12-11-09-fuentes-de-cada-dato",
+      "fecha": "2026-12-11T07:37:45+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgzNXB_hRvo/",
+      "texto": "¿De dónde sale cada dato de la app? Las dosis habituales, las zonas de inyección y las metas de proteína y agua enlazan ",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17997074103080630",
+      "video": "2026-12-10-08-proteina-y-agua",
+      "fecha": "2026-12-10T05:42:14+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgwbWTSTVPa/",
+      "texto": "¿Cuánta proteína llevas hoy? Súmala con un toque y mira cuánto te falta para tu meta. Para el agua, un aviso solo si aún",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17916972603352586",
+      "video": "2026-12-09-07-reporte-en-pdf",
+      "fecha": "2026-12-09T15:24:31+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgu5ML5uOE4/",
+      "texto": "Llega a tu control con todo en un PDF: adherencia, peso, proteína, agua, síntomas y tus preguntas para la consulta.",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18354368407259465",
+      "video": "2026-12-07-05-privacidad",
+      "fecha": "2026-12-07T19:12:36+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqJs4jhuVU/",
+      "texto": "Tus datos de salud no salen de tu teléfono: sin crear cuenta, guardados cifrados y con bloqueo por Face ID o huella si q",
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ]
+}
