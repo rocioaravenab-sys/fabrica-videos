@@ -140,5 +140,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7719499283511085074)",
     "at": "2026-12-15T12:01:52.681Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-16-14-preguntas-frecuentes",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-16T07:26:36.187Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-16-14-preguntas-frecuentes",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719799477359347764)",
+    "at": "2026-12-16T07:27:02.005Z"
   }
 ]
