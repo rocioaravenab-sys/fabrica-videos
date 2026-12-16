@@ -448,5 +448,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7719798790286247954)",
     "at": "2026-12-16T07:23:24.061Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-16-show-massacre-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18138919975665686) https://www.instagram.com/reel/DhATrfjgc1p/",
+    "at": "2026-12-16T09:43:20.459Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-16-show-massacre-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7719834716341635092)",
+    "at": "2026-12-16T09:43:45.878Z"
   }
 ]
