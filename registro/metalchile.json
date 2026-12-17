@@ -480,5 +480,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7720291026149050386)",
     "at": "2026-12-17T15:13:15.716Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-17-show-3-edicion-festival-cucaracha-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18131034416484337) https://www.instagram.com/reel/DhEOTvTAIhN/",
+    "at": "2026-12-17T22:13:11.714Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-17-show-3-edicion-festival-cucaracha-0d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7720399283769411604)",
+    "at": "2026-12-17T22:13:35.711Z"
   }
 ]
