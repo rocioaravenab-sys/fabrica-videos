@@ -118,5 +118,21 @@
     "ok": true,
     "result": "subido, TikTok aún lo procesa (v_inbox_file~v2.7718664692629997569, PROCESSING_UPLOAD)",
     "at": "2026-12-13T06:06:54.462Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-17-05-boton-de-calma",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18480425011137348) https://www.instagram.com/reel/DhDeyMiIdCh/",
+    "at": "2026-12-17T15:17:58.416Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-17-05-boton-de-calma",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7720292379596523541)",
+    "at": "2026-12-17T15:18:22.471Z"
   }
 ]
