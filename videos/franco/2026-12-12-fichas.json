@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-12",
+  "slot": 1,
+  "id": "fichas",
+  "artist": null,
+  "caption": "Nivel 4: las fichas atacan 🎲 Cada nivel trae monstruos nuevos.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "Nivel 4: las fichas atacan",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Nivel 4: las *fichas* atacan",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/fichas.webm",
+        "label": "Fichas gigantes",
+        "note": "Cada nivel, monstruos nuevos",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

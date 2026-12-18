@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-19",
+  "slot": 2,
+  "id": "show-tributo-a-marilyn-manson-0d",
+  "artist": "Tributo a Marilyn Manson",
+  "caption": "¡Hoy toca Tributo a Marilyn Manson + Tributo a System of a Down + Tributo a Faith No More y más!\n\n📅 sábado 19 de diciembre, 20:30\n📍 El Averno, Concepción\n🎟️ Desde $2.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#TributoaMarilynManson #Concepcion #metalchile #metal #conciertoschile #metalhead",
+  "title": "Hoy: Tributo a Marilyn Manson + Tributo a System of a Down + Tributo a Faith No More y más",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Hoy",
+        "title": "Tributo a Marilyn Manson + Tributo a System of a Down + Tributo a Faith No More y más",
+        "rows": [
+          [
+            "📅",
+            "sábado 19 de diciembre, 20:30"
+          ],
+          [
+            "📍",
+            "El Averno, Concepción"
+          ],
+          [
+            "🎟️",
+            "Desde $2.000 en PortalTickets"
+          ]
+        ],
+        "image": "/cache/647a7716fbf4b139.img",
+        "stamp": "¡Hoy!",
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Guarda el show y te avisamos"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

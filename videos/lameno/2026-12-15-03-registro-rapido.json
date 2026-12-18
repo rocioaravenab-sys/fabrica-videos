@@ -1,0 +1,109 @@
+{
+  "app": "lameno",
+  "date": "2026-12-15",
+  "slot": 1,
+  "id": "03-registro-rapido",
+  "artist": null,
+  "caption": "Sangrado, sofocos, sueño, niebla mental y ánimo: lo registras en menos de 30 segundos y puedes editarlo durante todo el día.\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n#perimenopausia #menopausia #sofocos #insomnio",
+  "title": "Tu registro en 30 segundos",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Tu registro del día en *30 segundos*",
+        "dur": 3
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Sangrado: de nada a abundante",
+        "light": true,
+        "dur": 4.4,
+        "tag": "1",
+        "from": {
+          "y": 0.12
+        },
+        "to": {
+          "y": 0.14,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.168,
+          "w": 0.96,
+          "h": 0.088
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Sofocos, sueño, niebla mental y ánimo",
+        "light": true,
+        "dur": 4.4,
+        "tag": "2",
+        "cont": true,
+        "from": {
+          "y": 0.14,
+          "z": 1.05
+        },
+        "to": {
+          "y": 0.22,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.27,
+          "w": 0.96,
+          "h": 0.27,
+          "at": 1
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "2-registrar",
+        "label": "Y lo que hubo ese día",
+        "light": true,
+        "dur": 4.4,
+        "tag": "3",
+        "cont": true,
+        "from": {
+          "y": 0.22,
+          "z": 1.05
+        },
+        "to": {
+          "y": 0.44,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.555,
+          "w": 0.96,
+          "h": 0.115,
+          "at": 1
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.6
+      }
+    ]
+  },
+  "brand": {
+    "app": "lameno",
+    "name": "LaMeno",
+    "tagline": "Tu perimenopausia, día a día",
+    "url": null,
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No sustituye la valoración de tu médico.",
+    "shotRatio": 2.174129353233831,
+    "shotExt": "jpg",
+    "fonts": [
+      "800 40px Inter",
+      "400 40px Inter"
+    ],
+    "icon": "/apps/lameno/assets/icon.png",
+    "shots": "/apps/lameno/shots"
+  }
+}

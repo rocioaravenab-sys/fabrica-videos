@@ -1,0 +1,78 @@
+{
+  "app": "midosis",
+  "date": "2026-12-22",
+  "slot": 1,
+  "id": "05-privacidad",
+  "artist": null,
+  "caption": "Tus datos de salud no salen de tu teléfono: sin crear cuenta, guardados cifrados y con bloqueo por Face ID o huella si quieres.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#Privacidad #AppDeSalud #GLP1 #SaludDigital",
+  "title": "Tus datos de salud no salen de tu teléfono: sin crear cuenta, guardados cifrados y con blo",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Tus datos de salud *no salen de tu teléfono*",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "list",
+        "title": "Así funciona",
+        "items": [
+          "Empiezas sin crear una cuenta",
+          "Tus registros se guardan cifrados en tu teléfono",
+          "Los avisos se programan en el teléfono, no en un servidor",
+          "Puedes bloquear la app con Face ID o huella"
+        ],
+        "dur": 8.4,
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "4-reportes",
+        "label": "El PDF se genera en tu teléfono y solo sale si tú lo compartes",
+        "dur": 4.6,
+        "from": {
+          "y": 0.6
+        },
+        "to": {
+          "y": 0.64,
+          "z": 1.05
+        },
+        "light": true
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Tu tratamiento es tuyo. *Tus datos también.*",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

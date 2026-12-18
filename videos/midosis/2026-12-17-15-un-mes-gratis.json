@@ -1,0 +1,88 @@
+{
+  "app": "midosis",
+  "date": "2026-12-17",
+  "slot": 1,
+  "id": "15-un-mes-gratis",
+  "artist": null,
+  "caption": "1 mes gratis para ordenar tu tratamiento. Después la suscripción se renueva sola salvo que la canceles; si no sigues, tu historial y tu PDF siguen siendo tuyos.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #TratamientoGLP1 #AppDeSalud #InyecciónSemanal",
+  "title": "1 mes gratis para ordenar tu tratamiento",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "*1 mes gratis* para ordenar tu tratamiento",
+        "sub": null,
+        "dur": 2.8
+      },
+      {
+        "type": "list",
+        "title": "Qué incluye",
+        "items": [
+          "Registro de inyecciones con rotación de zonas",
+          "Recordatorios de inyección, agua y proteína",
+          "Diario de síntomas, peso y tendencia",
+          "Resumen en PDF para tu médico"
+        ],
+        "dur": 8.4,
+        "light": true
+      },
+      {
+        "type": "phone",
+        "shot": "1-inicio",
+        "label": "Empieza con tu próxima dosis",
+        "dur": 4,
+        "from": {
+          "y": 0.125
+        },
+        "to": {
+          "y": 0.15,
+          "z": 1.05
+        },
+        "light": true,
+        "masks": [
+          {
+            "x": 0.345,
+            "y": 0.1905,
+            "w": 0.3,
+            "h": 0.0215,
+            "color": "#5B2A9E"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "light": true,
+        "text": "Si no sigues, tu historial y tu PDF *siguen siendo tuyos*.",
+        "sub": "Después del mes gratis, la suscripción se renueva automáticamente salvo que la canceles.",
+        "dur": 4.6
+      },
+      {
+        "type": "cta",
+        "dur": 3.8,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+        "pill": "1 mes gratis"
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

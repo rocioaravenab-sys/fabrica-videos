@@ -1,0 +1,51 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-19",
+  "slot": 1,
+  "id": "ayudantes",
+  "artist": null,
+  "caption": "Hasta 4 ayudantes: hermanos, primos, amigos o la mascota de la casa 🐶🐱 Cada uno tiene su golpe especial, como el Rayo Arcoíris o el Ladrido que asusta.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Hermanos, primos y mascotas también juegan",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Sus hermanos, primos y *el perro* también juegan 🐶",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/garra-y-ficha.webm",
+        "label": "Hasta *4 ayudantes*",
+        "note": "Rayo Arcoíris, Salto Turbo, Mordisco valiente…",
+        "from": 2,
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "Precio de lanzamiento *$14.990*"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-15",
+  "slot": 1,
+  "id": "asi-se-pide",
+  "artist": null,
+  "caption": "Así se arma tu pedido desde el celular 📱 Eliges cómo es tu héroe, a quién rescata, sus ayudantes, los 3 lugares y escribes tu dedicatoria. Unos 10 minutos, y ves gratis la vista previa del nivel 1.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n⏰ Hoy es el último día para pedirlo para Navidad.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "Así se arma tu pedido desde el celular",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Así se arma tu pedido *desde el celular* 📱",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/pagina.webm",
+        "label": "Entra a *miheroepixel.cl*",
+        "from": 0,
+        "dur": 7.2
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/pagina.webm",
+        "label": "Armas al héroe: *pelo, piel y polera*",
+        "from": 8.4,
+        "dur": 6
+      },
+      {
+        "type": "clip",
+        "tall": true,
+        "src": "/apps/miheroepixel/clips/pagina.webm",
+        "label": "Ayudantes, lugares y *tu dedicatoria*",
+        "from": 14.6,
+        "dur": 5
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "*$14.990* · ¡hoy es el último día!"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

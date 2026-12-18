@@ -1,0 +1,105 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-22",
+  "slot": 1,
+  "id": "app-avisos",
+  "artist": "From Wishes",
+  "caption": "Cuando se anuncia un show de metal en tu región, te llega el aviso al tiro 🔔 Elige Santiago, Valparaíso, Biobío, O’Higgins… MetalChile, gratis.\n\n#metalchile #metal #conciertoschile #metalhead #heavymetal",
+  "title": "Que no se te pase ningún anuncio",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Anunciaron a *tu banda* y te enteraste cuando ya no quedaban entradas",
+        "sub": null,
+        "dur": 3.2
+      },
+      {
+        "type": "notif",
+        "time": "19:42",
+        "label": "Con MetalChile te llega *al tiro*",
+        "title": "Nuevo show en Santiago 🔥",
+        "body": "Emperor, jueves 23 de abril en el Teatro Caupolicán.",
+        "dur": 4.4
+      },
+      {
+        "type": "phone",
+        "shot": "4-avisos",
+        "label": "Elige *tus regiones*",
+        "dur": 4.2,
+        "from": {
+          "y": 0.04
+        },
+        "to": {
+          "y": 0.08,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.255,
+          "w": 0.96,
+          "h": 0.135,
+          "at": 1.2
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

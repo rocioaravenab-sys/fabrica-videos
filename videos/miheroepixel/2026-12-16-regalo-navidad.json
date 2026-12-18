@@ -1,0 +1,60 @@
+{
+  "app": "miheroepixel",
+  "date": "2026-12-16",
+  "slot": 1,
+  "id": "regalo-navidad",
+  "artist": null,
+  "caption": "Este año regala algo que nadie más tiene 🎁 Un juego donde tu hijo rescata a su peluche favorito. Lo recibes con un link privado y una tarjeta con QR para poner bajo el árbol.\n\n💰 Precio de lanzamiento $14.990: pagas la mitad al pedir y el resto cuando esté listo.\n👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile",
+  "title": "El regalo de Navidad que nadie más tiene",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "El regalo de Navidad que *nadie más* tiene",
+        "sub": "Un videojuego hecho solo para tu hijo.",
+        "dur": 2.8,
+        "first": true
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/secuestro.webm",
+        "label": "Unos monstruos se llevan *a su peluche*…",
+        "note": null,
+        "from": 0.3,
+        "dur": 5
+      },
+      {
+        "type": "clip",
+        "src": "/apps/miheroepixel/clips/jefe-estiron.webm",
+        "label": "…y sus hermanos y mascotas *lo ayudan*",
+        "note": "Cada ayudante con su golpe especial",
+        "from": 3,
+        "dur": 6
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "pill": "Precio de lanzamiento *$14.990*"
+      }
+    ]
+  },
+  "brand": {
+    "app": "miheroepixel",
+    "name": "Héroe Pixel",
+    "tagline": "Tu hijo es el *héroe* de su propio videojuego",
+    "url": "miheroepixel.cl",
+    "stores": [],
+    "legal": "Hecho en Chile · Para celular y tablet · Español e inglés",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "music": [
+      "music/chip-aventura.m4a",
+      "music/chip-jefe.m4a",
+      "music/chip-navidad.m4a"
+    ],
+    "icon": "/apps/miheroepixel/assets/icon.png",
+    "shots": "/apps/miheroepixel/shots"
+  }
+}

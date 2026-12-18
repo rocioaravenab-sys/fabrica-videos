@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-10",
+  "slot": 1,
+  "id": "jefe-robotractor",
+  "artist": null,
+  "caption": "El jefe más difícil: Robotractor 🤖 ¿Llegaste hasta acá? Cuéntanos en los comentarios.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "El jefe más difícil: Robotractor",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "El jefe más difícil: *Robotractor*",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/jefe-robotractor.webm",
+        "label": "Jefe 3: Robotractor",
+        "note": "¿Llegas hasta acá?",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

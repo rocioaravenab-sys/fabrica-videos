@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-07",
+  "slot": 1,
+  "id": "jefe-estiron",
+  "artist": null,
+  "caption": "El Estirón no es fácil… pero Freyja, Eric y Vicenta te ayudan con el botón Amigo 🐱🚚\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "¿Quién es el Estirón?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Quién es el *Estirón*?",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/jefe-estiron.webm",
+        "label": "Jefe 2: Estirón",
+        "note": "Llama a tus amigos con el botón *Amigo*",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "app": "midosis",
+  "date": "2026-12-21",
+  "slot": 1,
+  "id": "04-recordatorios",
+  "artist": null,
+  "caption": "La tarde anterior, el día de la dosis y también si se te pasa. Tú eliges qué avisos recibir y a qué hora.\n\nDescárgala en el App Store (link en la bio). Registro personal: no reemplaza las indicaciones de tu médico.\n\n#GLP1 #Recordatorios #InyecciónSemanal #AppDeSalud",
+  "title": "La tarde anterior, el día de la dosis y también si se te pasa",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Que tu día de inyección *no dependa de tu memoria*",
+        "sub": null,
+        "dur": 3
+      },
+      {
+        "type": "notif",
+        "dur": 4.4,
+        "now": "ahora",
+        "time": "20:00",
+        "label": "La tarde anterior",
+        "title": "Mañana toca tu inyección",
+        "body": "Revisa que tengas tu pluma lista para mañana."
+      },
+      {
+        "type": "notif",
+        "dur": 4.6,
+        "now": "ahora",
+        "time": "9:00",
+        "label": "El día, a la hora que elijas",
+        "title": "Hoy toca tu inyección",
+        "body": "Zona sugerida: muslo izquierdo.",
+        "actions": [
+          "Ya me inyecté",
+          "Recordar en 2 h"
+        ]
+      },
+      {
+        "type": "notif",
+        "dur": 4.4,
+        "now": "ahora",
+        "time": "9:00",
+        "label": "Y si se te pasa",
+        "title": "Tu inyección está atrasada 1 día",
+        "body": "Regístrala cuando te la apliques. Si omitiste más de una dosis, consulta a tu médico cómo retomar."
+      },
+      {
+        "type": "phone",
+        "shot": "5-recordatorios",
+        "label": "Tú decides qué avisos recibir y a qué hora",
+        "dur": 4.4,
+        "from": {
+          "y": 0.38
+        },
+        "to": {
+          "y": 0.44,
+          "z": 1.05
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.415,
+          "w": 0.94,
+          "h": 0.48
+        },
+        "light": true
+      },
+      {
+        "type": "cta",
+        "dur": 3.6,
+        "tagline": "Tu tratamiento GLP-1, en orden",
+        "get": "Descárgala en App Store",
+        "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico."
+      }
+    ]
+  },
+  "brand": {
+    "app": "midosis",
+    "name": "miDosisGLP",
+    "tagline": "Tu tratamiento GLP-1, en orden",
+    "url": "midosisglp.com",
+    "stores": [
+      "appstore"
+    ],
+    "legal": "Registro personal. No es un dispositivo médico ni sustituye las indicaciones de tu médico.",
+    "shotRatio": 2.172727272727273,
+    "fonts": [
+      "800 40px Jakarta",
+      "700 40px Jakarta",
+      "600 40px Jakarta",
+      "500 40px Jakarta"
+    ],
+    "icon": "/apps/midosis/assets/icon.png",
+    "shots": "/apps/midosis/shots"
+  }
+}

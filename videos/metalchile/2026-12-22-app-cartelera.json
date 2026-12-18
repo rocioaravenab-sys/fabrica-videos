@@ -1,0 +1,119 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-22",
+  "slot": 2,
+  "id": "app-cartelera",
+  "artist": "From Wishes",
+  "caption": "¿Te enteraste tarde de un show otra vez? 🤘 En MetalChile está toda la cartelera de metal del país, actualizada todos los días. Descárgala gratis (link en la bio).\n\n#metalchile #metal #conciertoschile #metalhead #heavymetal",
+  "title": "Toda la cartelera de metal en un lugar",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Te enteraste *tarde* de un show otra vez?",
+        "sub": "Nunca más.",
+        "dur": 2.8
+      },
+      {
+        "type": "phone",
+        "shot": "1-cartelera",
+        "label": "Todos los conciertos de metal de Chile",
+        "dur": 4.2,
+        "from": {
+          "y": 0.1
+        },
+        "to": {
+          "y": 0.2,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.217,
+          "w": 0.94,
+          "h": 0.108
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "1-cartelera",
+        "label": "Filtra por *tu región*",
+        "dur": 4.2,
+        "cont": true,
+        "from": {
+          "y": 0.2,
+          "z": 1.04
+        },
+        "to": {
+          "y": 0.08,
+          "z": 1.25,
+          "x": 0
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.128,
+          "w": 1,
+          "h": 0.039,
+          "at": 1.2
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}
