@@ -171,5 +171,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7720291779097987078)",
     "at": "2026-12-17T15:15:44.801Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-18-01-presentacion",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-18T15:15:06.502Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-18-01-presentacion",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7720662658709768213)",
+    "at": "2026-12-18T15:15:33.252Z"
   }
 ]
