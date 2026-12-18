@@ -27,8 +27,9 @@ const fileFor = (app) => join(ROOT, 'tiktok', `${app}.enc`);
 const keyFor = (secret) => createHash('sha256').update(`fabrica-videos:${secret}`).digest();
 
 function creds() {
-  const key = process.env.TIKTOK_CLIENT_KEY;
-  const secret = process.env.TIKTOK_CLIENT_SECRET;
+  // Sin espacios ni saltos de línea que se cuelan al pegar el secreto.
+  const key = (process.env.TIKTOK_CLIENT_KEY || '').trim();
+  const secret = (process.env.TIKTOK_CLIENT_SECRET || '').trim();
   return key && secret ? { key, secret } : null;
 }
 
