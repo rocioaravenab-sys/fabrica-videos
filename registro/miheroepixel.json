@@ -102,5 +102,12 @@
     "ok": true,
     "result": "publicado (17998966518066994) https://www.instagram.com/reel/DhGD36gBvBf/",
     "at": "2026-12-18T15:20:38.955Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-19-ayudantes",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-19T15:21:01.757Z"
   }
 ]
