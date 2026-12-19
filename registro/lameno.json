@@ -150,5 +150,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7720663413814331399)",
     "at": "2026-12-18T15:18:47.227Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-19-07-sintomas-menos-conocidos",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18660277273029216) https://www.instagram.com/reel/DhIob86OKL9/",
+    "at": "2026-12-19T15:18:27.444Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-19-07-sintomas-menos-conocidos",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7721034481938745345)",
+    "at": "2026-12-19T15:18:53.019Z"
   }
 ]
