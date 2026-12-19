@@ -186,5 +186,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7720662658709768213)",
     "at": "2026-12-18T15:15:33.252Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-19-02-rotacion-de-zonas",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-19T15:15:42.625Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-19-02-rotacion-de-zonas",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7721033980107081736)",
+    "at": "2026-12-19T15:16:06.193Z"
   }
 ]
