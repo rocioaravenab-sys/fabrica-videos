@@ -124,5 +124,12 @@
     "ok": false,
     "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
     "at": "2026-12-20T15:20:49.870Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-20-jefe-final",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-20T19:16:13.748Z"
   }
 ]
