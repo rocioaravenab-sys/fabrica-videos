@@ -201,5 +201,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7721033980107081736)",
     "at": "2026-12-19T15:16:06.193Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-20-03-cinco-cosas-que-anotar",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-20T15:15:28.570Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-20-03-cinco-cosas-que-anotar",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7721404988387297301)",
+    "at": "2026-12-20T15:16:04.117Z"
   }
 ]
