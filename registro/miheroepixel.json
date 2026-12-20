@@ -117,5 +117,12 @@
     "ok": true,
     "result": "publicado (18181692859454913) https://www.instagram.com/reel/DhJChCVppBh/",
     "at": "2026-12-19T19:06:23.629Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-20-jefe-final",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-20T15:20:49.870Z"
   }
 ]
