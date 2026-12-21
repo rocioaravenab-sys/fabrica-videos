@@ -216,5 +216,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7721404988387297301)",
     "at": "2026-12-20T15:16:04.117Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-21-04-recordatorios",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-21T15:15:04.317Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-21-04-recordatorios",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7721775848172488711)",
+    "at": "2026-12-21T15:15:30.869Z"
   }
 ]
