@@ -592,5 +592,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7721512510829889557)",
     "at": "2026-12-20T22:13:25.090Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-21-agenda",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18114087199938997) https://www.instagram.com/reel/DhNxTywBtTZ/",
+    "at": "2026-12-21T15:12:23.589Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-21-agenda",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7721775237884545044)",
+    "at": "2026-12-21T15:12:36.809Z"
   }
 ]
