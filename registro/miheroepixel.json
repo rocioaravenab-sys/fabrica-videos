@@ -138,5 +138,13 @@
     "ok": false,
     "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
     "at": "2026-12-21T15:19:46.669Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-21-dedicatoria",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18028382756719970) https://www.instagram.com/reel/DhOjjqSSZEg/",
+    "at": "2026-12-21T22:31:12.489Z"
   }
 ]
