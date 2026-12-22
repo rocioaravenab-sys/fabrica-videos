@@ -624,5 +624,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7721884265205516340)",
     "at": "2026-12-21T22:15:35.730Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-22-show-fusion-host-club-30d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17896304691687281) https://www.instagram.com/reel/DhQWe8NzlAA/",
+    "at": "2026-12-22T15:15:43.707Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-22-show-fusion-host-club-30d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722147300978313268)",
+    "at": "2026-12-22T15:16:09.134Z"
   }
 ]
