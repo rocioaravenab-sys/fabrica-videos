@@ -260,13 +260,30 @@ async function instagram(file, meta) {
     }
   }
   try {
-    return await igContainer(GRAPH, user, token, q, viaUrl, file, size);
+    let box;
+    try {
+      box = await igPrepare(GRAPH, user, token, q, viaUrl, file, size);
+    } catch (e) {
+      if (viaUrl) throw e;
+      // El servidor de subida de Meta a veces rechaza videos buenos (400 ProcessingFailedError). Aquí todavía no se
+      // publicó nada, así que se arma un contenedor nuevo e Instagram baja el video desde un enlace.
+      console.log(`  Instagram: la subida directa falló (${e.message}); pruebo por enlace.`);
+      try {
+        q.set('video_url', await tempUrl(file));
+        q.delete('upload_type');
+        box = await igPrepare(GRAPH, user, token, q, true, file, size);
+      } catch (e2) {
+        throw new Error(`subida directa: ${e.message.slice(0, 130)} | por enlace: ${e2.message.slice(0, 130)}`);
+      }
+    }
+    return await igPublish(GRAPH, user, token, box);
   } finally {
     await githubCleanup();
   }
 }
 
-async function igContainer(GRAPH, user, token, q, viaUrl, file, size) {
+// Crea el contenedor y espera a que Instagram procese el video. No publica nada.
+async function igPrepare(GRAPH, user, token, q, viaUrl, file, size) {
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
   if (!viaUrl)
     await json(
@@ -282,6 +299,10 @@ async function igContainer(GRAPH, user, token, q, viaUrl, file, size) {
     if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram no procesó el video: ${st.status}`);
     await sleep(10000);
   }
+  return box;
+}
+
+async function igPublish(GRAPH, user, token, box) {
   const pub = await json(await fetch(`${GRAPH}/${user}/media_publish?creation_id=${box.id}&access_token=${token}`, { method: 'POST' }));
   let link = '';
   try {
@@ -349,7 +370,13 @@ async function youtube(file, meta) {
 const NETS = { instagram, tiktok, youtube };
 
 // --ya-publicado: sale con 0 si el turno de hoy ya quedó publicado (para que los reintentos no hagan nada).
-if (args.includes('--ya-publicado')) process.exit(log.some((l) => l.ok && l.video.startsWith(date) && String(l.slot) === slot) ? 0 : 1);
+// Si una red falló y no se ha recuperado, el turno sigue pendiente aunque las otras estén listas; al reintentar,
+// done() evita repetir en las que ya publicaron.
+if (args.includes('--ya-publicado')) {
+  const today = log.filter((l) => l.video.startsWith(date) && String(l.slot) === slot);
+  const pending = today.some((l) => !l.ok && !done(l.net, l.video));
+  process.exit(today.some((l) => l.ok) && !pending ? 0 : 1);
+}
 
 // Los tokens de Instagram duran 60 días; renovarlo en cada corrida los mantiene vivos.
 async function refreshInstagram() {
@@ -453,7 +480,7 @@ for (const v of videos) {
     } catch (e) {
       failed = true;
       console.error(`${net}: ${name} falló: ${e.message}`);
-      log.push({ net, video: name, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
+      log.push({ net, video: name, slot: meta.slot ?? 1, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
     }
   }
 }
