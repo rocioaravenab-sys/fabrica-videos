@@ -656,5 +656,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722254533066246165)",
     "at": "2026-12-22T22:13:39.956Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-23-show-phronexis-y-speed-command-encabezan-gira-underground-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18421256137165985) https://www.instagram.com/reel/DhS68RGv2l8/",
+    "at": "2026-12-23T15:12:42.862Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-23-show-phronexis-y-speed-command-encabezan-gira-underground-3d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722517542767282184)",
+    "at": "2026-12-23T15:13:09.581Z"
   }
 ]
