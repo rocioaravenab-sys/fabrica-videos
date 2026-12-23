@@ -672,5 +672,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722517542767282184)",
     "at": "2026-12-23T15:13:09.581Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-23-show-revolver-kye-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (17898340008618038) https://www.instagram.com/reel/DhTrANPzbYE/",
+    "at": "2026-12-23T22:12:39.620Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-23-show-revolver-kye-3d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722625476937844754)",
+    "at": "2026-12-23T22:13:02.915Z"
   }
 ]
