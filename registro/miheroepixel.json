@@ -160,5 +160,12 @@
     "ok": false,
     "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
     "at": "2026-12-22T20:49:33.651Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-23-que-incluye",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-23T15:20:59.673Z"
   }
 ]
