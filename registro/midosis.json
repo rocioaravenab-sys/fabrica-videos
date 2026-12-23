@@ -246,5 +246,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722148003959556148)",
     "at": "2026-12-22T15:19:15.534Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-23-06-un-dia-de-inyeccion",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-23T15:15:54.444Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-23-06-un-dia-de-inyeccion",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722518351330822165)",
+    "at": "2026-12-23T15:16:19.349Z"
   }
 ]
