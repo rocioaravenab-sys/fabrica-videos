@@ -167,5 +167,13 @@
     "ok": false,
     "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
     "at": "2026-12-23T15:20:59.673Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-23-que-incluye",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18121307417629791) https://www.instagram.com/reel/DhTf6UkOdDR/",
+    "at": "2026-12-23T20:35:37.818Z"
   }
 ]
