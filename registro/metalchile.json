@@ -688,5 +688,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722625476937844754)",
     "at": "2026-12-23T22:13:02.915Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-24-show-blaze-bayley-30d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18475047997191226) https://www.instagram.com/reel/DhVfz-1TwEF/",
+    "at": "2026-12-24T15:13:13.712Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-24-show-blaze-bayley-30d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722888541957703701)",
+    "at": "2026-12-24T15:13:38.628Z"
   }
 ]
