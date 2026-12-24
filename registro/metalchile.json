@@ -704,5 +704,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722888541957703701)",
     "at": "2026-12-24T15:13:38.628Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-24-show-relampagos-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (17928386667220408) https://www.instagram.com/reel/DhWP4fkNC-5/",
+    "at": "2026-12-24T22:13:26.942Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-24-show-relampagos-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722996837317904404)",
+    "at": "2026-12-24T22:13:39.535Z"
   }
 ]
