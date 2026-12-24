@@ -230,5 +230,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7722518894044448786)",
     "at": "2026-12-23T15:18:56.029Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-24-02-desencadenantes",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18101733401682371) https://www.instagram.com/reel/DhVgYhqzfbJ/",
+    "at": "2026-12-24T15:18:14.241Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-24-02-desencadenantes",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7722889922763425810)",
+    "at": "2026-12-24T15:18:39.047Z"
   }
 ]
