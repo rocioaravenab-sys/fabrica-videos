@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-11",
+  "slot": 1,
+  "id": "palta-y-arana",
+  "artist": null,
+  "caption": "Pixel art, sin anuncios y funciona sin internet: perfecto para el auto o el avión ✈️\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "Pixel art, sin anuncios y sin internet",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Pixel art, *sin anuncios* y sin internet",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/palta-y-arana.webm",
+        "label": "Para jugar en el auto",
+        "note": "Ideal para viajes",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-29",
+  "slot": 1,
+  "id": "app-ficha",
+  "artist": "From Wishes",
+  "caption": "Fecha, recinto, cómo llegar, precio de las entradas y el setlist después del show. Todo en una pantalla 🎟️🤘 MetalChile, gratis en App Store y Google Play.\n\n#metalchile #metal #conciertoschile #metalhead #heavymetal",
+  "title": "Todo del show en una pantalla",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Todo lo que necesitas *antes del show*",
+        "dur": 2.8
+      },
+      {
+        "type": "phone",
+        "shot": "2-ficha-show",
+        "label": "Fecha, hora y *cómo llegar*",
+        "dur": 4.2,
+        "from": {
+          "y": 0.3
+        },
+        "to": {
+          "y": 0.34,
+          "z": 1.04
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.418,
+          "w": 0.94,
+          "h": 0.152
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "2-ficha-show",
+        "label": "Entradas con el *precio* a la vista",
+        "dur": 4.2,
+        "cont": true,
+        "from": {
+          "y": 0.34,
+          "z": 1.04
+        },
+        "to": {
+          "y": 0.42,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.586,
+          "w": 0.94,
+          "h": 0.064,
+          "at": 1.2
+        }
+      },
+      {
+        "type": "phone",
+        "shot": "2-ficha-show",
+        "label": "Y el *setlist* después del show",
+        "dur": 4.2,
+        "cont": true,
+        "from": {
+          "y": 0.42,
+          "z": 1.06
+        },
+        "to": {
+          "y": 0.55,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.02,
+          "y": 0.715,
+          "w": 0.96,
+          "h": 0.08,
+          "at": 1.2
+        }
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

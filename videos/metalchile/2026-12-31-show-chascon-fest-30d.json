@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-31",
+  "slot": 2,
+  "id": "show-chascon-fest-30d",
+  "artist": "Chascon Fest",
+  "caption": "Faltan 30 días para Chascon Fest 🤘\n\n📅 sábado 30 de enero, 14:00\n📍 GLAMPING VIÑAS DE ELQUI, Vicuna\n🎟️ Desde $6.000 en PortalTickets\n\n¿Vas? Guárdalo en la app MetalChile y te avisamos la víspera (link en la bio).\n\n#ChasconFest #Vicuna #metalchile #metal #conciertoschile #metalhead",
+  "title": "Faltan 30 días: Chascon Fest",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Faltan 30 días",
+        "title": "Chascon Fest",
+        "rows": [
+          [
+            "📅",
+            "sábado 30 de enero, 14:00"
+          ],
+          [
+            "📍",
+            "GLAMPING VIÑAS DE ELQUI, Vicuna"
+          ],
+          [
+            "🎟️",
+            "Desde $6.000 en PortalTickets"
+          ]
+        ],
+        "image": "/cache/9df778d38b6215a1.img",
+        "stamp": null,
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Todos los conciertos de metal en Chile"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

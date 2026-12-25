@@ -1,0 +1,103 @@
+{
+  "app": "metalchile",
+  "date": "2026-12-29",
+  "slot": 2,
+  "id": "app-mis-shows",
+  "artist": "From Wishes",
+  "caption": "Guarda los conciertos a los que vas y MetalChile te avisa la víspera y el mismo día 🔔🤘 Descárgala gratis.\n\n#metalchile #metal #conciertoschile #metalhead #heavymetal",
+  "title": "Guarda tus shows",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿A cuántos shows *vas este año*?",
+        "dur": 2.8
+      },
+      {
+        "type": "phone",
+        "shot": "3-mis-shows",
+        "label": "Guarda los tuyos en *Mis shows*",
+        "dur": 4.2,
+        "from": {
+          "y": 0.04
+        },
+        "to": {
+          "y": 0.06,
+          "z": 1.06
+        },
+        "hl": {
+          "x": 0.03,
+          "y": 0.113,
+          "w": 0.94,
+          "h": 0.297
+        }
+      },
+      {
+        "type": "notif",
+        "time": "12:00",
+        "label": "Y te avisamos *la víspera*",
+        "title": "Mañana: BABYMETAL 🤘",
+        "body": "Santander Arena, 21:00. ¿Tienes tu entrada?",
+        "dur": 4.4
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}
