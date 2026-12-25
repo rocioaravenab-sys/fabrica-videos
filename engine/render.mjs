@@ -15,6 +15,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { fechaDelTurno } from './turno.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30;
@@ -31,12 +32,13 @@ const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
 const app = args[0];
 if (!app || app.startsWith('--')) throw new Error('Uso: node engine/render.mjs <app> [--date AAAA-MM-DD] [--days N] [--only id]');
-const today = opt('--date') || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Santiago' });
+const slot = opt('--slot'); // solo los videos de ese turno del día (1 = 12:00, 2 = 19:00)
+// En corridas programadas, el día del turno (no el de la hora real, por si GitHub la atrasó; ver engine/turno.mjs).
+const today = fechaDelTurno({ date: opt('--date'), slot }).date;
 const days = Number(opt('--days') || 1);
 const only = opt('--only');
 const stillAt = opt('--still') != null ? Number(opt('--still')) : null;
 const sheet = args.includes('--sheet');
-const slot = opt('--slot'); // solo los videos de ese turno del día (1 = 12:00, 2 = 19:00)
 const skipExisting = args.includes('--saltar-existentes'); // no vuelve a generar los .mp4 que ya están en la carpeta de salida
 
 const mod = await import(pathToFileURL(join(ROOT, 'apps', app, 'app.mjs')).href);
