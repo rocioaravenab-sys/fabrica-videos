@@ -293,5 +293,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7723260226140653569)",
     "at": "2026-12-25T15:15:46.885Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-26-09-fuentes-de-cada-dato",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-26T15:15:52.473Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-26-09-fuentes-de-cada-dato",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7723631611866138631)",
+    "at": "2026-12-26T15:16:29.584Z"
   }
 ]
