@@ -191,5 +191,12 @@
     "ok": true,
     "result": "publicado (18086927357708624) https://www.instagram.com/reel/DhYFczrQE_g/",
     "at": "2026-12-25T15:20:45.035Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-26-asi-se-pide",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-26T15:21:32.051Z"
   }
 ]
