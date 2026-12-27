@@ -784,5 +784,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7723739259345045522)",
     "at": "2026-12-26T22:13:58.728Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-27-show-critical-fear-14d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18137177129307921) https://www.instagram.com/reel/DhdOJsris7p/",
+    "at": "2026-12-27T15:13:02.837Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-27-show-critical-fear-14d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724001854434084871)",
+    "at": "2026-12-27T15:13:32.653Z"
   }
 ]
