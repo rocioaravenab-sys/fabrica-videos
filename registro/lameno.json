@@ -278,5 +278,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7723632209260840978)",
     "at": "2026-12-26T15:18:46.564Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-27-05-boton-de-calma",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18136552390793786) https://www.instagram.com/reel/DhdO2K4J4MJ/",
+    "at": "2026-12-27T15:18:58.616Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-27-05-boton-de-calma",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724003216928557077)",
+    "at": "2026-12-27T15:19:24.685Z"
   }
 ]
