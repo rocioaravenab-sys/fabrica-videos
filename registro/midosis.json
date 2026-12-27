@@ -308,5 +308,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7723631611866138631)",
     "at": "2026-12-26T15:16:29.584Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-27-10-peso-y-tendencia",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-27T15:15:32.717Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-27-10-peso-y-tendencia",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724002632192460852)",
+    "at": "2026-12-27T15:15:58.530Z"
   }
 ]
