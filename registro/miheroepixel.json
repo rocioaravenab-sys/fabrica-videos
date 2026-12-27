@@ -206,5 +206,12 @@
     "ok": true,
     "result": "publicado (18116783966187425) https://www.instagram.com/reel/DhbGJwpJ5Ih/",
     "at": "2026-12-26T19:24:30.540Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-27-regalo-navidad",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-27T15:21:38.180Z"
   }
 ]
