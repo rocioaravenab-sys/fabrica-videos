@@ -800,5 +800,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7724001854434084871)",
     "at": "2026-12-27T15:13:32.653Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-27-show-eterna-inocencia-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18145908850749877) https://www.instagram.com/reel/Dhd-TBJTY7M/",
+    "at": "2026-12-27T22:13:34.982Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-27-show-eterna-inocencia-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724110077191931925)",
+    "at": "2026-12-27T22:13:51.310Z"
   }
 ]
