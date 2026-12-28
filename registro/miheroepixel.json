@@ -221,5 +221,12 @@
     "ok": true,
     "result": "publicado (18128370568940345) https://www.instagram.com/reel/DhdseLmq3Zc/",
     "at": "2026-12-27T19:37:47.893Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-28-sube-una-foto",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-28T15:26:04.760Z"
   }
 ]
