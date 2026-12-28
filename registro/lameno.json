@@ -294,5 +294,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7724003216928557077)",
     "at": "2026-12-27T15:19:24.685Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-28-06-ciclos-irregulares",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17959383969322856) https://www.instagram.com/reel/DhfzfI3y8_-/",
+    "at": "2026-12-28T15:17:35.625Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-28-06-ciclos-irregulares",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724373992209041414)",
+    "at": "2026-12-28T15:18:00.883Z"
   }
 ]
