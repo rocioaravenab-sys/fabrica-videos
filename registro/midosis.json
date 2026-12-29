@@ -339,5 +339,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7724373324201216008)",
     "at": "2026-12-28T15:14:59.076Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-29-12-antes-del-control-medico",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-29T21:49:37.740Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-29-12-antes-del-control-medico",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7724846103136339989)",
+    "at": "2026-12-29T21:50:11.967Z"
   }
 ]
