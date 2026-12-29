@@ -217,3 +217,6 @@ export const PRESENTACION = {
     cta(),
   ],
 };
+
+// Videos de prueba, fuera del plan diario (se generan con --reel NOMBRE).
+export * from './prueba.mjs';
