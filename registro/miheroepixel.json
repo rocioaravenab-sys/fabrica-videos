@@ -236,5 +236,12 @@
     "ok": true,
     "result": "publicado (17914562307599349) https://www.instagram.com/reel/Dhgwo2Myh0C/",
     "at": "2026-12-29T00:12:02.239Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-29-como-funciona",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2026-12-29T21:54:44.878Z"
   }
 ]
