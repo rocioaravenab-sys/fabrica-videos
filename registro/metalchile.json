@@ -896,5 +896,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725115405907331078)",
     "at": "2026-12-30T15:13:45.013Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-30-show-clouds-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18100179890655696) https://www.instagram.com/reel/DhlsjwMBszs/",
+    "at": "2026-12-30T22:12:35.362Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-30-show-clouds-30d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7725223318701410310)",
+    "at": "2026-12-30T22:12:49.084Z"
   }
 ]
