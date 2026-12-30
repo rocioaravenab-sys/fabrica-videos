@@ -42,13 +42,13 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: [metalchile, midosis, lameno, miheroepixel]
+        app: [metalchile, midosis, lameno, miheroepixel, we2games]
     steps:
       - uses: actions/checkout@v4
       - name: ¿Hay algo que publicar?
         id: gate
         env:
-          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || '' }}
+          HAS_CREDS: ${{ (matrix.app == 'metalchile' && (secrets.IG_METALCHILE_TOKEN || secrets.TIKTOK_METALCHILE_TOKEN)) || (matrix.app == 'midosis' && (secrets.IG_MIDOSIS_TOKEN || secrets.TIKTOK_MIDOSIS_TOKEN)) || (matrix.app == 'lameno' && (secrets.IG_LAMENO_TOKEN || secrets.TIKTOK_LAMENO_TOKEN)) || (matrix.app == 'miheroepixel' && (secrets.IG_MIHEROEPIXEL_TOKEN || secrets.TIKTOK_MIHEROEPIXEL_TOKEN)) || (matrix.app == 'we2games' && (secrets.IG_WE2GAMES_TOKEN || secrets.TIKTOK_WE2GAMES_TOKEN)) || '' }}
         # Sin cuentas conectadas, o con el turno ya publicado (reintento programado), no se gasta tiempo en generar.
         # TikTok cuenta como conectado si existe tiktok/<app>.enc (ver engine/tiktok.mjs).
         run: |
@@ -106,6 +106,9 @@ jobs:
           IG_MIHEROEPIXEL_USER_ID: ${{ secrets.IG_MIHEROEPIXEL_USER_ID }}
           IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
           TIKTOK_MIHEROEPIXEL_TOKEN: ${{ secrets.TIKTOK_MIHEROEPIXEL_TOKEN }}
+          IG_WE2GAMES_USER_ID: ${{ secrets.IG_WE2GAMES_USER_ID }}
+          IG_WE2GAMES_TOKEN: ${{ secrets.IG_WE2GAMES_TOKEN }}
+          TIKTOK_WE2GAMES_TOKEN: ${{ secrets.TIKTOK_WE2GAMES_TOKEN }}
         run: node engine/publish.mjs ${{ matrix.app }} ${{ inputs.fecha && format('--date {0}', inputs.fecha) || '' }} ${{ inputs.reel && '--slot 0' || (env.TURNO && format('--slot {0}', env.TURNO)) || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()

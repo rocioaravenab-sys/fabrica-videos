@@ -38,6 +38,9 @@ jobs:
           IG_MIHEROEPIXEL_USER_ID: ${{ secrets.IG_MIHEROEPIXEL_USER_ID }}
           IG_MIHEROEPIXEL_TOKEN: ${{ secrets.IG_MIHEROEPIXEL_TOKEN }}
           TIKTOK_MIHEROEPIXEL_TOKEN: ${{ secrets.TIKTOK_MIHEROEPIXEL_TOKEN }}
+          IG_WE2GAMES_USER_ID: ${{ secrets.IG_WE2GAMES_USER_ID }}
+          IG_WE2GAMES_TOKEN: ${{ secrets.IG_WE2GAMES_TOKEN }}
+          TIKTOK_WE2GAMES_TOKEN: ${{ secrets.TIKTOK_WE2GAMES_TOKEN }}
         run: node engine/publish.mjs ${{ inputs.app }} --check --buscar "${{ inputs.buscar }}"
       # TikTok renueva el token al probarlo: se guarda el nuevo.
       - name: Guardar token de TikTok

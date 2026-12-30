@@ -123,5 +123,9 @@
       "2027-01-02-privacidad",
       "2027-01-03-que-incluye"
     ]
+  },
+  "we2games": {
+    "auto": false,
+    "aprobados": []
   }
 }

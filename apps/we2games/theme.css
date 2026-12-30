@@ -1,0 +1,45 @@
+@font-face { font-family: "Jersey 10"; font-weight: 400; src: url(fonts/jersey-10-latin-400-normal.woff2) format("woff2"); }
+:root {
+  --font: "Jersey 10", "Courier New", monospace; --font-display: "Jersey 10", "Courier New", monospace;
+  --display-weight: 400; --display-track: 0px;
+  --dark-bg: linear-gradient(180deg, #2f86d2 0%, #17324d 62%);
+  --light-bg: #17324d;
+  --on-dark: #fff; --on-dark-soft: #dcebf7; --on-light: #fff; --on-light-soft: #dcebf7;
+  --accent: #ffd23e; --accent-ink: #17324d; --em-dark: #ffd23e; --em-light: #ffd23e;
+  --ring-dark: rgba(255,255,255,.06); --ring-light: rgba(255,255,255,.06);
+}
+body { font-synthesis: none; -webkit-font-smoothing: none; }
+.brandbar { font-weight: 400; font-size: 52px; letter-spacing: 0; }
+.brandbar img { image-rendering: pixelated; border-radius: 8px; }
+
+/* Bajo el marcador del juego. */
+.juego .brandbar { top: 300px; }
+/* Juego a pantalla completa, con el texto en una placa como las del propio juego. */
+.juego video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.juego .velo { position: absolute; inset: 0; background: rgba(13,32,51,.62); }
+.juego .placa { position: absolute; left: 50%; top: 290px; width: max-content; max-width: 940px; padding: 18px 36px 22px; background: #17324d; text-align: center; font-size: 82px; line-height: .98; color: #fff; text-wrap: balance; box-shadow: 0 8px 0 rgba(13,32,51,.55); }
+.juego .grito { position: absolute; left: 70px; right: 70px; top: 400px; height: 900px; display: flex; flex-direction: column; justify-content: center; text-align: center; line-height: .95; text-shadow: 0 8px 0 #17324d, 8px 0 0 #17324d, -8px 0 0 #17324d, 0 -8px 0 #17324d, 8px 12px 0 #17324d, -8px 12px 0 #17324d; }
+.juego .grito .texto { text-wrap: balance; }
+.juego .grito .sub { font-weight: 400; font-size: 68px; line-height: 1.05; letter-spacing: 0; color: #fff; }
+
+.fichas { position: absolute; left: 80px; right: 80px; top: 370px; }
+.fichas h2 { font-weight: 400; font-size: 108px; line-height: .95; text-align: center; margin-bottom: 54px; text-wrap: balance; }
+.ficha { display: grid; grid-template-columns: 210px 1fr; gap: 36px; align-items: center; margin-bottom: 26px; padding: 22px 32px 22px 22px; background: rgba(13,32,51,.72); }
+.ficha .foto { height: 150px; display: flex; align-items: center; justify-content: center; }
+.fichas.altas .foto { height: 230px; }
+.ficha img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.ficha b { display: block; font-weight: 400; font-size: 66px; line-height: 1; color: var(--em-dark); }
+.ficha span { font-size: 48px; line-height: 1.02; }
+
+.item { font-weight: 400; font-size: 70px; letter-spacing: 0; line-height: 1.02; }
+.list h2 { font-size: 116px; line-height: .95; }
+.check, .num { border-radius: 0; font-weight: 400; font-size: 54px; }
+.check svg { stroke: #17324d; }
+.cta { top: 420px; }
+.cta .icon { image-rendering: pixelated; border-radius: 24px; }
+.cta .name { font-size: 150px; line-height: .9; }
+.cta .tagline { font-weight: 400; font-size: 64px; line-height: 1.02; letter-spacing: 0; max-width: 880px; text-wrap: balance; }
+.cta .pill { border-radius: 0; font-weight: 400; font-size: 64px; box-shadow: 0 8px 0 #a8641a; }
+.cta .badges { display: none; }
+.cta .url { font-weight: 400; font-size: 76px; color: #fff; }
+.cta .legal { font-weight: 400; font-size: 40px; color: #dcebf7; }
