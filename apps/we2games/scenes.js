@@ -1,9 +1,13 @@
 // Escenas propias de We2Games: el juego a pantalla completa y fichas con los dibujos del juego.
-import { appear, el, rich } from '../../engine/lib.js';
-import { brandbar } from '../../engine/scenes.js';
+import { appear, clamp, el, rich } from '../../engine/lib.js';
+import { SCENES as BASE, brandbar as barra } from '../../engine/scenes.js';
+
+// Los reels de La toma del Morro (s.morro) llevan la bandera del juego como ícono y los colores de theme.css (.morro).
+const brandbar = (root, brand, s = {}) => barra(root, s.morro ? { ...brand, icon: `/apps/${brand.app}/assets/morro-icon.png` } : brand);
 
 function game(root, s) {
   root.classList.add('dark', 'juego');
+  if (s.morro) root.classList.add('morro');
   const video = el('video', '', root);
   video.muted = true;
   video.playsInline = true;
@@ -38,7 +42,7 @@ export const SCENES = {
   grito(root, s, brand) {
     const seek = game(root, s);
     el('div', 'velo', root);
-    brandbar(root, brand);
+    brandbar(root, brand, s);
     const box = el('div', 'grito', root);
     const n = s.text.replace(/\*/g, '').length;
     const big = el('div', 'texto', box, rich(s.text));
@@ -66,5 +70,46 @@ export const SCENES = {
       appear(h, t, 0.05, 0.3);
       rows.forEach((row, i) => appear(row, t, 0.45 + i * 0.7, 0.3, 30));
     };
+  },
+  // Pregunta con tres alternativas y cuenta regresiva; al final se marca la correcta (s.ok).
+  trivia(root, s, brand) {
+    const seek = game(root, s);
+    el('div', 'velo', root);
+    brandbar(root, brand, s);
+    const box = el('div', 'trivia', root);
+    const h = el('h2', '', box, rich(s.q));
+    const ops = s.ops.map((o, i) => el('div', 'op', box, `<i>${'ABC'[i]}</i><span>${rich(o)}</span>`));
+    const barraT = el('div', 'tiempo', box, '<b></b>');
+    const REV = s.dur - 1.5;
+    return (t) => {
+      appear(h, t, 0.05, 0.25, 30);
+      ops.forEach((o, i) => {
+        appear(o, t, 0.3 + i * 0.12, 0.25, 24);
+        o.classList.toggle('ok', t >= REV && i === s.ok);
+        if (t >= REV && i !== s.ok) o.style.opacity = 0.35;
+      });
+      barraT.style.opacity = t < REV ? 1 : 0;
+      barraT.firstChild.style.width = `${100 * (1 - clamp((t - 0.5) / (REV - 0.5)))}%`;
+      return seek(t);
+    };
+  },
+  // Frase histórica con su autor.
+  cita(root, s, brand) {
+    const seek = game(root, s);
+    el('div', 'velo', root);
+    brandbar(root, brand, s);
+    const box = el('div', 'grito', root);
+    const big = el('div', 'texto', box, rich(s.text));
+    big.style.fontSize = '170px';
+    const quien = el('div', 'sub', box, rich(s.quien));
+    return (t) => {
+      appear(big, t, 0.05, 0.4, 40);
+      appear(quien, t, 0.8, 0.4, 24);
+      return seek(t);
+    };
+  },
+  cta(root, s, brand) {
+    if (s.morro) root.classList.add('morro');
+    return BASE.cta(root, s, { ...brand, ...s.marca });
   },
 };

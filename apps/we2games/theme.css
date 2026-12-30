@@ -43,3 +43,20 @@ body { font-synthesis: none; -webkit-font-smoothing: none; }
 .cta .badges { display: none; }
 .cta .url { font-weight: 400; font-size: 76px; color: #fff; }
 .cta .legal { font-weight: 400; font-size: 40px; color: #dcebf7; }
+
+/* La toma del Morro: paleta del juego (morado noche, rojo y amarillo). */
+.morro { --accent: #d82424; --accent-ink: #fff; --em-dark: #fcd848; --dark-bg: linear-gradient(180deg, #7a3a62 0%, #240024 62%); }
+.scene.morro.dark { background: linear-gradient(180deg, #7a3a62 0%, #240024 62%); }
+.morro.juego .velo { background: rgba(36,0,36,.6); }
+.morro.juego .placa { background: #482448; box-shadow: 0 8px 0 rgba(36,0,36,.6); }
+.morro.juego .grito { text-shadow: 0 8px 0 #240024, 8px 0 0 #240024, -8px 0 0 #240024, 0 -8px 0 #240024, 8px 12px 0 #240024, -8px 12px 0 #240024; }
+.morro .cta .name { font-size: 140px; }
+.morro .cta .pill { background: #d82424; color: #fff; box-shadow: 0 8px 0 #7a1010; }
+.trivia { position: absolute; left: 80px; right: 80px; top: 430px; }
+.trivia h2 { font-weight: 400; font-size: 104px; line-height: .95; text-align: center; margin-bottom: 60px; text-wrap: balance; text-shadow: 0 6px 0 #240024; }
+.trivia .op { display: flex; align-items: center; gap: 34px; margin-bottom: 28px; padding: 24px 34px; background: #482448; font-size: 80px; line-height: 1; }
+.trivia .op i { font-style: normal; color: #fcd848; }
+.trivia .op.ok { background: #1f8a4c; }
+.trivia .op.ok i { color: #fff; }
+.trivia .tiempo { height: 22px; background: rgba(36,0,36,.7); margin-top: 44px; }
+.trivia .tiempo b { display: block; height: 100%; background: #fcd848; }

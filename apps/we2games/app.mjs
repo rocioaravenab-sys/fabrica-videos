@@ -1,7 +1,10 @@
 // We2Games (@we2gamescl, we2games.itch.io): estudio de juegos cortos hechos en Chile, gratis y en el navegador.
 // Un video al día, rotando 9 ideas con partidas reales de Tiraunalechuga (grabar.mjs las deja en clips/).
+// Durante la semana de INICIO_MORRO van en cambio los 14 reels de La toma del Morro, dos por día (ver morro.mjs).
 // Reglas: la empresa y los personajes son ficticios (decirlo siempre en el texto; nunca nombrar ni insinuar empresas o
 // personas reales) y el río del juego se llama Mapochungun. Al sumar otro juego, sus reels van a REELS con su `game`.
+import { DIAS_MORRO, INICIO_MORRO, REELS_MORRO } from './morro.mjs';
+
 export const brand = {
   name: 'We2Games',
   tagline: 'Tiraunalechuga: defiende el río a lechugazos',
@@ -146,7 +149,13 @@ export async function plan({ date, days }) {
     const day = addDays(date, i);
     const n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
-    const r = REELS[n % REELS.length];
+    // Semana de La toma del Morro: dos por día. La rotación de Tiraunalechuga se pausa y sigue donde quedó.
+    const m = Math.round((D(day) - D(INICIO_MORRO)) / 864e5);
+    if (m >= 0 && m < DIAS_MORRO) {
+      for (const r of REELS_MORRO[m]) jobs.push({ date: day, slot: r.slot, id: r.id, title: r.title, caption: r.caption, music: r.music, reel: { scenes: r.scenes } });
+      continue;
+    }
+    const r = REELS[(m >= DIAS_MORRO ? n - DIAS_MORRO : n) % REELS.length];
     jobs.push({
       date: day,
       id: r.id,

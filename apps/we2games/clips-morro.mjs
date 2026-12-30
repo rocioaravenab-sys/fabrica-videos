@@ -1,0 +1,25 @@
+// Tramos de "La toma del Morro" que se graban. ep: episodio, semilla: para que la partida salga siempre igual,
+// desde: segundos jugados antes de grabar, secs: largo del clip. Se eligen con grabar-morro.mjs --hoja.
+export const CLIPS = [
+  { name: 'previa', ep: 5, pantalla: 'previa', secs: 4 },
+  { name: 'cuesta', ep: 1, semilla: 1, desde: 3, secs: 15 },
+  { name: 'cumbre', ep: 1, semilla: 1, desde: 62, secs: 9 },
+  { name: 'tacna', ep: 2, semilla: 3, desde: 4, secs: 16 },
+  { name: 'dinamita', ep: 2, semilla: 3, desde: 43, secs: 7 },
+  { name: 'reducto', ep: 2, semilla: 3, desde: 62, secs: 8 },
+  { name: 'minas', ep: 3, semilla: 1, desde: 2.5, secs: 12 },
+  { name: 'valle', ep: 3, semilla: 1, desde: 28, secs: 12 },
+  { name: 'puente', ep: 3, semilla: 1, desde: 70, secs: 6 },
+  { name: 'niebla', ep: 4, semilla: 3, desde: 1, secs: 13 },
+  { name: 'ciudadela', ep: 4, semilla: 3, desde: 63, secs: 12.8 },
+  { name: 'fuerte', ep: 5, semilla: 1, desde: 28, secs: 13 },
+  { name: 'rendido', ep: 5, semilla: 1, desde: 40.5, secs: 5, avisos: true },
+  { name: 'trincheras', ep: 5, semilla: 1, desde: 62, secs: 8 },
+  { name: 'cerro', ep: 5, semilla: 1, desde: 95, secs: 9 },
+  { name: 'ladera', ep: 6, semilla: 4, desde: 20, secs: 8 },
+  { name: 'cima', ep: 6, semilla: 4, desde: 110, secs: 16 },
+  { name: 'alto', ep: 6, semilla: 4, desde: 135.5, secs: 5.5, avisos: true },
+  { name: 'pulgar', ep: 5, semilla: 2, desde: 3, secs: 15, tactil: true, bot: { tactil: true } },
+  // La bandera sube al triple de velocidad (en el juego tarda 36 s).
+  { name: 'bandera', escena: true, secs: 15, rapido: 3 },
+];
