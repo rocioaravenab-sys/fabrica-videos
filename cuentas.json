@@ -43,5 +43,17 @@
       "conectada": false,
       "nota": "Falta crear la cuenta."
     }
+  },
+  "we2games": {
+    "instagram": {
+      "usuario": "we2gamescl",
+      "conectada": false,
+      "nota": "Falta conectarla a la app de Meta y cargar sus secretos."
+    },
+    "tiktok": {
+      "usuario": null,
+      "conectada": false,
+      "nota": "Sin cuenta por ahora."
+    }
   }
 }

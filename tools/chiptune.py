@@ -1,6 +1,7 @@
 """Compone y sintetiza música original estilo videojuego de 16 bits (sin muestras ni derechos de terceros).
 
-    python3 tools/chiptune.py apps/miheroepixel/music
+    python3 tools/chiptune.py apps/miheroepixel/music aventura jefe navidad
+    python3 tools/chiptune.py apps/we2games/music lechugazo
 
 Necesita numpy, scipy y ffmpeg. Deja chip-<nombre>.m4a de ~30 s cada uno, que se pueden repetir en bucle.
 Voces: melodía en onda de pulso con vibrato, armonía en pulso suave, bajo en triángulo, batería de ruido,
@@ -165,6 +166,18 @@ SONGS = {
         drums='k.h.s.hhk.h.s.h.',
         bells=True,
     ),
+    # Lechugazo: cueca de feria en Re mayor, compás de 6/8 (12 pasos por compás), para los juegos de We2Games.
+    'lechugazo': dict(
+        bpm=172,
+        lead='A5:2 F#5:2 A5:2 D6:4 C#6:2 B5:2 A5:2 G5:2 F#5:4 -:2 G5:2 E5:2 G5:2 C#6:4 B5:2 A5:2 G5:2 E5:2 F#5:4 -:2 '
+             'A5:2 F#5:2 A5:2 D6:4 E6:2 F#6:2 E6:2 D6:2 B5:4 -:2 A5:2 B5:2 C#6:2 E6:4 C#6:2 D6:6 -:6 '
+             'B5:2 B5:2 D6:2 G6:4 F#6:2 E6:2 D6:2 B5:2 A5:4 -:2 A5:2 A5:2 C#6:2 E6:4 G6:2 F#6:2 E6:2 D6:2 A5:4 -:2 '
+             'B5:2 D6:2 B5:2 A5:4 F#5:2 G5:2 A5:2 B5:2 A5:4 -:2 C#6:2 B5:2 A5:2 G5:2 F#5:2 E5:2 D5:6 -:6',
+        chords=['D4-F#4-A4', 'D4-F#4-A4', 'A3-C#4-E4', 'D4-F#4-A4', 'D4-F#4-A4', 'G4-B4-D5', 'A3-C#4-E4', 'D4-F#4-A4',
+                'G4-B4-D5', 'D4-F#4-A4', 'A3-C#4-E4', 'D4-F#4-A4', 'G4-B4-D5', 'D4-F#4-A4', 'A3-C#4-E4', 'D4-F#4-A4'],
+        roots=['D', 'D', 'A', 'D', 'D', 'G', 'A', 'D', 'G', 'D', 'A', 'D', 'G', 'D', 'A', 'D'],
+        drums='k.h.s.k.s.h.',
+    ),
 }
 
 
@@ -188,10 +201,12 @@ def render(spec):
     return (mix * 0.89).astype(np.float32)
 
 
-def main(out_dir):
+def main(out_dir, names=()):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for name, spec in SONGS.items():
+        if names and name not in names:
+            continue
         x = render(spec)
         loop = np.concatenate([x, x])  # dos vueltas: ~30 s
         stereo = np.stack([loop, np.roll(loop, int(0.012 * SR)) * 0.96], axis=1)
@@ -202,4 +217,4 @@ def main(out_dir):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'apps/miheroepixel/music')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'apps/miheroepixel/music', sys.argv[2:])
