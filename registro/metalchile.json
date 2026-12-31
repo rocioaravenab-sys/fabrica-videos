@@ -912,5 +912,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725223318701410310)",
     "at": "2026-12-30T22:12:49.084Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-31-show-helegardh-14d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18124681577108115) https://www.instagram.com/reel/DhnhU2cAsVP/",
+    "at": "2026-12-31T15:12:56.359Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-31-show-helegardh-14d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7725486253772998708)",
+    "at": "2026-12-31T15:13:12.880Z"
   }
 ]
