@@ -342,5 +342,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725116469612333074)",
     "at": "2026-12-30T15:19:35.976Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-31-09-tendencias",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18121414313121226) https://www.instagram.com/reel/Dhnh8bsIeMN/",
+    "at": "2026-12-31T15:18:15.348Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2026-12-31-09-tendencias",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7725487583429511169)",
+    "at": "2026-12-31T15:18:40.639Z"
   }
 ]
