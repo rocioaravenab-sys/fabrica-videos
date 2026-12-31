@@ -264,5 +264,13 @@
     "ok": false,
     "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
     "at": "2026-12-31T15:20:45.780Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2026-12-31-jefe-final",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17960833440345193) https://www.instagram.com/reel/DhoLdCrR8Ud/",
+    "at": "2026-12-31T21:20:48.620Z"
   }
 ]
