@@ -944,5 +944,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725594644272433170)",
     "at": "2026-12-31T22:14:34.732Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2027-01-01-show-andes-metal-fest-2027-1d",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (18037451498686211) https://www.instagram.com/reel/DhqGFbggVWO/",
+    "at": "2027-01-01T15:12:38.596Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2027-01-01-show-andes-metal-fest-2027-1d",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7725857388418385927)",
+    "at": "2027-01-01T15:13:05.094Z"
   }
 ]
