@@ -272,5 +272,13 @@
     "ok": true,
     "result": "publicado (17960833440345193) https://www.instagram.com/reel/DhoLdCrR8Ud/",
     "at": "2026-12-31T21:20:48.620Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2027-01-01-dedicatoria",
+    "slot": 1,
+    "ok": true,
+    "result": "publicado (17886412158549045) https://www.instagram.com/reel/DhqHA4nuNR2/",
+    "at": "2027-01-01T15:20:45.088Z"
   }
 ]
