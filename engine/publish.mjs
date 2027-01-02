@@ -16,6 +16,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { estadoAprobacion } from './aprobacion.mjs';
 import { accessToken as tiktokToken, whoami as tiktokWho } from './tiktok.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -417,7 +418,7 @@ if (args.includes('--check')) {
   }
   process.exit(0);
 }
-// Aprobación: mientras "auto" sea false, solo se publica lo que esté en la lista de aprobados.
+// Aprobación: mientras "auto" sea false, solo se publica lo aprobado (ver engine/aprobacion.mjs).
 // Lo que esté en "rechazados" no se publica nunca, aunque la app esté en automático.
 const apFile = join(ROOT, 'aprobacion.json');
 const ap = (existsSync(apFile) ? JSON.parse(readFileSync(apFile, 'utf8')) : {})[app] || { auto: false, aprobados: [] };
@@ -429,11 +430,12 @@ for (const v of videos) {
   const name = v.replace(/\.mp4$/, '');
   const meta = JSON.parse(readFileSync(join(outDir, `${name}.json`), 'utf8'));
   if (slot && String(meta.slot ?? 1) !== slot) continue;
-  if ((ap.rechazados || []).includes(name)) {
+  const estado = estadoAprobacion(ap, name);
+  if (estado === 'rechazado') {
     console.log(`${name}: rechazado en el panel; no se publica.`);
     continue;
   }
-  if (!ap.auto && !ap.aprobados.includes(name)) {
+  if (estado === 'pendiente') {
     console.log(`${name}: no está aprobado todavía; no se publica.`);
     continue;
   }

@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { estadoAprobacion } from '../engine/aprobacion.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PANEL = join(ROOT, 'panel');
@@ -112,7 +113,7 @@ if (cmd === 'videos') {
         video: existsSync(join(dir, `${name}.mp4`)) ? `videos/${app}/${name}.mp4` : null,
         portada: existsSync(join(dir, `${name}.jpg`)) ? `videos/${app}/${name}.jpg` : null,
         enPlan,
-        aprobacion: (ap.rechazados || []).includes(name) ? 'rechazado' : (ap.aprobados || []).includes(name) ? 'aprobado' : ap.auto ? 'auto' : 'pendiente',
+        aprobacion: estadoAprobacion(ap, name),
         redes,
       });
     }

@@ -163,6 +163,10 @@ const REELS = [
   },
 ];
 
+// Tres publicaciones al día (Rocio, 2026-12-15). El turno 1 sigue la rotación original; los turnos 2 y 3
+// toman los reels que están a un tercio y dos tercios de la lista, así ningún día se repite un video.
+export const TURNOS = 3;
+
 const D = (s) => new Date(`${s}T12:00:00Z`);
 const addDays = (s, n) => new Date(D(s).getTime() + n * 864e5).toISOString().slice(0, 10);
 
@@ -172,14 +176,17 @@ export async function plan({ date, days }) {
     const day = addDays(date, i);
     const n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
-    const r = REELS[n % REELS.length];
-    jobs.push({
-      date: day,
-      id: r.id,
-      title: r.title,
-      caption: `${r.text}\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n${r.tags}`,
-      reel: { scenes: r.scenes },
-    });
+    for (let slot = 1; slot <= TURNOS; slot++) {
+      const r = REELS[(n + Math.round(((slot - 1) * REELS.length) / TURNOS)) % REELS.length];
+      jobs.push({
+        date: day,
+        slot,
+        id: r.id,
+        title: r.title,
+        caption: `${r.text}\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n${r.tags}`,
+        reel: { scenes: r.scenes },
+      });
+    }
   }
   return jobs;
 }
