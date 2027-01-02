@@ -280,5 +280,12 @@
     "ok": true,
     "result": "publicado (17886412158549045) https://www.instagram.com/reel/DhqHA4nuNR2/",
     "at": "2027-01-01T15:20:45.088Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2027-01-02-privacidad",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2027-01-02T15:21:44.528Z"
   }
 ]
