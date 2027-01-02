@@ -401,5 +401,20 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725858136749541396)",
     "at": "2027-01-01T15:16:12.520Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2027-01-02-01-presentacion",
+    "ok": false,
+    "error": "400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+    "at": "2027-01-02T15:16:14.643Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2027-01-02-01-presentacion",
+    "slot": 1,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7726229355109550098)",
+    "at": "2027-01-02T15:16:39.381Z"
   }
 ]
