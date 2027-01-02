@@ -319,3 +319,6 @@ export async function plan({ date, days, root }) {
   }
   return jobs;
 }
+
+// Videos de prueba, fuera del plan diario (se generan con --reel NOMBRE).
+export * from './prueba.mjs';
