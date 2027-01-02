@@ -34,6 +34,10 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const logFile = join(ROOT, 'registro', `${app}.json`);
 const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, 'utf8')) : [];
 const done = (net, name) => log.some((l) => l.net === net && l.video === name && l.ok);
+// Cerrado = no hay que volver a intentarlo: ya salió, o falló justo al enviarlo y no se pudo confirmar si salió
+// (ahí se prefiere un video de menos a uno repetido; queda "incierto" en el registro para revisarlo a mano).
+const cerrado = (net, name) => log.some((l) => l.net === net && l.video === name && (l.ok || l.incierto));
+const incierto = (e) => Object.assign(new Error(`${e.message} (no se sabe si salió; revisar a mano)`), { incierto: true });
 const save = () => {
   mkdirSync(dirname(logFile), { recursive: true });
   writeFileSync(logFile, JSON.stringify(log, null, 2) + '\n');
@@ -243,30 +247,49 @@ async function instagram(file, meta) {
     q.set('audio_configuration', JSON.stringify({ audio_id: song.audio_id, audio_volume: 100 }));
     console.log(`  Instagram: música "${song.title}" de ${song.display_artist}`);
   } else if (meta.artist) console.log(`  Instagram: no encontré música de ${meta.artist}; va sin música.`);
-  // Con música, Instagram solo la aplica si el video llega por un enlace público (con subida directa la ignoró;
-  // comprobado el 2026-12-02: el Reel de Decessus por enlace sí sonó).
-  // IG_VIA_URL=1: se deja el video 1 hora en Litterbox (gratis, se borra solo) y se publica desde ese enlace.
-  let viaUrl = song && process.env.IG_VIA_URL === '1';
-  if (viaUrl) {
-    try {
-      const url = await tempUrl(file);
-      q.delete('upload_type');
-      q.set('video_url', url);
-    } catch (e) {
-      // Mejor publicar sin música que no publicar.
-      console.log(`  ${e.message}; subo el video directo (sin la música de Instagram).`);
-      viaUrl = false;
-      q.delete('audio_configuration');
-    }
-  }
+  // IG_VIA_URL=1: Instagram baja el video desde un enlace temporal. Es la vía principal de todas las apps:
+  // - con subida directa ignora la música (comprobado el 2026-12-02: el Reel de Decessus por enlace sí sonó);
+  // - el servidor de subida de Meta rechaza a ratos videos buenos a los ~33 s (400 ProcessingFailedError).
+  // La subida directa queda de respaldo. Hasta igPublish no se publica nada, así que probar otra vía no duplica.
   try {
-    return await igContainer(GRAPH, user, token, q, viaUrl, file, size);
+    let box = null;
+    let errEnlace = null;
+    if (process.env.IG_VIA_URL === '1') {
+      let url = null;
+      try {
+        url = await tempUrl(file);
+      } catch (e) {
+        errEnlace = e;
+      }
+      if (url) {
+        const porEnlace = new URLSearchParams(q);
+        porEnlace.delete('upload_type');
+        porEnlace.set('video_url', url);
+        try {
+          box = await igPrepare(GRAPH, user, token, porEnlace, true, file, size);
+        } catch (e) {
+          if (song) throw e; // directo saldría sin música: mejor que lo tome el reintento del turno
+          errEnlace = e;
+        }
+      }
+      if (!box) console.log(`  Instagram: por enlace no se pudo (${errEnlace.message}); subo el video directo${song ? ' (sin la música de Instagram)' : ''}.`);
+    }
+    if (!box) {
+      if (errEnlace) q.delete('audio_configuration');
+      try {
+        box = await igPrepare(GRAPH, user, token, q, false, file, size);
+      } catch (e) {
+        throw errEnlace ? new Error(`por enlace: ${errEnlace.message.slice(0, 130)} | subida directa: ${e.message.slice(0, 130)}`) : e;
+      }
+    }
+    return await igPublish(GRAPH, user, token, box);
   } finally {
     await githubCleanup();
   }
 }
 
-async function igContainer(GRAPH, user, token, q, viaUrl, file, size) {
+// Crea el contenedor y espera a que Instagram procese el video. No publica nada.
+async function igPrepare(GRAPH, user, token, q, viaUrl, file, size) {
   const box = await json(await fetch(`${GRAPH}/${user}/media?${q}`, { method: 'POST' }));
   if (!viaUrl)
     await json(
@@ -282,7 +305,27 @@ async function igContainer(GRAPH, user, token, q, viaUrl, file, size) {
     if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram no procesó el video: ${st.status}`);
     await sleep(10000);
   }
-  const pub = await json(await fetch(`${GRAPH}/${user}/media_publish?creation_id=${box.id}&access_token=${token}`, { method: 'POST' }));
+  return box;
+}
+
+async function igPublish(GRAPH, user, token, box) {
+  let pub;
+  try {
+    pub = await json(await fetch(`${GRAPH}/${user}/media_publish?creation_id=${box.id}&access_token=${token}`, { method: 'POST' }));
+  } catch (e) {
+    // Meta puede responder con error y publicar igual: se le pregunta al contenedor antes de dar por fallido el Reel.
+    let estado = null;
+    for (let i = 0; i < 3 && estado !== 'PUBLISHED'; i++) {
+      await sleep(10000);
+      try {
+        estado = (await json(await fetch(`${GRAPH}/${box.id}?fields=status_code&access_token=${token}`))).status_code;
+      } catch {
+        estado = null;
+      }
+    }
+    if (estado === 'PUBLISHED') return `publicado (contenedor ${box.id}; Meta respondió con error pero el Reel salió)`;
+    throw estado ? e : incierto(e);
+  }
   let link = '';
   try {
     link = ' ' + (await json(await fetch(`${GRAPH}/${pub.id}?fields=permalink&access_token=${token}`))).permalink;
@@ -306,6 +349,8 @@ async function tiktok(file, meta) {
     method: 'PUT',
     headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(size), 'Content-Range': `bytes 0-${size - 1}/${size}` },
     body: readFileSync(file),
+  }).catch((e) => {
+    throw incierto(e);
   });
   if (up.status !== 201 && up.status !== 200) throw new Error(`TikTok no recibió el video: ${up.status} ${(await up.text()).slice(0, 200)}`);
   // TikTok procesa el video aparte; se espera hasta 5 minutos para saber cómo terminó.
@@ -349,7 +394,13 @@ async function youtube(file, meta) {
 const NETS = { instagram, tiktok, youtube };
 
 // --ya-publicado: sale con 0 si el turno de hoy ya quedó publicado (para que los reintentos no hagan nada).
-if (args.includes('--ya-publicado')) process.exit(log.some((l) => l.ok && l.video.startsWith(date) && String(l.slot) === slot) ? 0 : 1);
+// Si una red falló y no se ha recuperado, el turno sigue pendiente aunque las otras estén listas; al reintentar,
+// cerrado() evita repetir en las que ya publicaron.
+if (args.includes('--ya-publicado')) {
+  const today = log.filter((l) => l.video.startsWith(date) && String(l.slot) === slot);
+  const pending = today.some((l) => !cerrado(l.net, l.video));
+  process.exit(today.length && !pending ? 0 : 1);
+}
 
 // Los tokens de Instagram duran 60 días; renovarlo en cada corrida los mantiene vivos.
 async function refreshInstagram() {
@@ -438,8 +489,16 @@ for (const v of videos) {
     continue;
   }
   for (const [net, fn] of Object.entries(NETS)) {
-    if (done(net, name)) {
-      console.log(`${net}: ${name} ya estaba publicado.`);
+    if (cerrado(net, name)) {
+      console.log(`${net}: ${name} ${done(net, name) ? 'ya estaba publicado' : 'quedó incierto en un intento anterior; no se repite'}.`);
+      continue;
+    }
+    // La cartelera puede cambiar entre un intento y el siguiente. Si esta red ya recibió en este turno un video que
+    // salió del plan, no se le manda el que lo reemplazó.
+    const turno = meta.slot ?? 1;
+    const otro = turno > 0 && log.find((l) => l.net === net && l.video.startsWith(date) && l.slot === turno && cerrado(net, l.video) && !videos.includes(`${l.video}.mp4`));
+    if (otro) {
+      console.log(`${net}: este turno ya se usó con ${otro.video}; no se publica ${name}.`);
       continue;
     }
     if (dry) {
@@ -453,8 +512,9 @@ for (const v of videos) {
     } catch (e) {
       failed = true;
       console.error(`${net}: ${name} falló: ${e.message}`);
-      log.push({ net, video: name, ok: false, error: e.message.slice(0, 300), at: new Date().toISOString() });
+      log.push({ net, video: name, slot: meta.slot ?? 1, ok: false, ...(e.incierto && { incierto: true }), error: e.message.slice(0, 300), at: new Date().toISOString() });
     }
+    save(); // después de cada red, por si la corrida se corta a la mitad
   }
 }
 if (!dry) save();
