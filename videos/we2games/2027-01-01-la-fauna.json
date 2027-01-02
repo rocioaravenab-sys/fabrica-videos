@@ -1,0 +1,77 @@
+{
+  "app": "we2games",
+  "date": "2027-01-01",
+  "slot": 1,
+  "id": "la-fauna",
+  "artist": null,
+  "caption": "Bagrecito, coipo, garza cuca y lagartija esbelta: los cuatro vecinos del río que dependen de tu puntería. ¿A cuál salvarías primero? 👇\n\n🎮 Tiraunalechuga: gratis en el navegador, sin instalar nada.\n👉 we2games.itch.io (link en la bio)\n\nEmpresa y personajes ficticios.\n\n#videojuegos #juegochileno #pixelart #indiegame #mapocho #juegosgratis #chile",
+  "title": "Los cuatro que dependen de ti",
+  "reel": {
+    "scenes": [
+      {
+        "type": "grito",
+        "src": "/apps/we2games/clips/racha.webm",
+        "text": "Ellos *dependen de ti*",
+        "sub": "¿A cuál salvarías primero?",
+        "from": 1,
+        "dur": 2.6
+      },
+      {
+        "type": "fichas",
+        "title": "Los vecinos del río",
+        "dur": 6.5,
+        "items": [
+          {
+            "img": "bagrecito",
+            "name": "Bagrecito",
+            "text": "El primero en caer si el río se ensucia"
+          },
+          {
+            "img": "coipo",
+            "name": "Coipo",
+            "text": "Nada tranquilo entre las piedras"
+          },
+          {
+            "img": "garza",
+            "name": "Garza cuca",
+            "text": "Vigila desde la orilla"
+          },
+          {
+            "img": "lagartija",
+            "name": "Lagartija esbelta",
+            "text": "La última en rendirse"
+          }
+        ]
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/final.webm",
+        "label": null,
+        "from": 3.4,
+        "dur": 3.4
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "pill": "Juega gratis en el navegador"
+      }
+    ]
+  },
+  "brand": {
+    "app": "we2games",
+    "name": "We2Games",
+    "tagline": "Tiraunalechuga: defiende el río a lechugazos",
+    "url": "we2games.itch.io",
+    "stores": [],
+    "legal": "Empresa y personajes ficticios",
+    "fonts": [
+      "400 40px \"Jersey 10\""
+    ],
+    "extraScenes": true,
+    "music": [
+      "music/chip-lechugazo.m4a"
+    ],
+    "icon": "/apps/we2games/assets/icon.png",
+    "shots": "/apps/we2games/shots"
+  }
+}

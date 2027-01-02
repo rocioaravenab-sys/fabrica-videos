@@ -1,0 +1,94 @@
+{
+  "app": "metalchile",
+  "date": "2027-01-06",
+  "slot": 1,
+  "id": "show-black-mass-room-0d",
+  "artist": "Black Mass Room",
+  "caption": "¡Hoy toca Black Mass Room + Verdesol + Llaga!\n\n📅 miércoles 6 de enero, 21:30\n📍 12 Lunas Restobar, La Serena\n🎟️ Desde $4.000 en PortalTickets\n\n¿Vas? Guarda el show en MetalChile y te avisamos 3 horas antes.\n\n#BlackMassRoom #LaSerena #metalchile #metal #conciertoschile #metalhead",
+  "title": "Hoy: Black Mass Room + Verdesol + Llaga",
+  "reel": {
+    "scenes": [
+      {
+        "type": "poster",
+        "kicker": "Hoy",
+        "title": "Black Mass Room + Verdesol + Llaga",
+        "rows": [
+          [
+            "📅",
+            "miércoles 6 de enero, 21:30"
+          ],
+          [
+            "📍",
+            "12 Lunas Restobar, La Serena"
+          ],
+          [
+            "🎟️",
+            "Desde $4.000 en PortalTickets"
+          ]
+        ],
+        "image": "/cache/0033f57a96516844.img",
+        "stamp": "¡Hoy!",
+        "dur": 6.5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "tagline": "Guarda el show y te avisamos"
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

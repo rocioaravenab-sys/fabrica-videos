@@ -1,0 +1,57 @@
+{
+  "app": "we2games",
+  "date": "2027-01-07",
+  "slot": 1,
+  "id": "reto-puntaje",
+  "artist": null,
+  "caption": "Nuestro robot de pruebas salvó a los cuatro e hizo 620 puntos 🤖 ¿Le ganas? Comenta tu puntaje y etiqueta a quien tenga mejor puntería.\n\n🎮 Tiraunalechuga: gratis en el navegador, sin instalar nada.\n👉 we2games.itch.io (link en la bio)\n\nEmpresa y personajes ficticios.\n\n#videojuegos #juegochileno #pixelart #indiegame #mapocho #juegosgratis #chile",
+  "title": "Reto: gánale al robot",
+  "reel": {
+    "scenes": [
+      {
+        "type": "grito",
+        "src": "/apps/we2games/clips/noche.webm",
+        "text": "Un robot hizo *620 puntos*",
+        "sub": "¿Le ganas? Comenta tu puntaje",
+        "from": 1,
+        "dur": 2.6
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/tarde.webm",
+        "label": "Cada lechugazo a tiempo: *+10*",
+        "from": 1.5,
+        "dur": 4
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/final.webm",
+        "label": null,
+        "from": 0,
+        "dur": 6.8
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "pill": "Juega gratis en el navegador"
+      }
+    ]
+  },
+  "brand": {
+    "app": "we2games",
+    "name": "We2Games",
+    "tagline": "Tiraunalechuga: defiende el río a lechugazos",
+    "url": "we2games.itch.io",
+    "stores": [],
+    "legal": "Empresa y personajes ficticios",
+    "fonts": [
+      "400 40px \"Jersey 10\""
+    ],
+    "extraScenes": true,
+    "music": [
+      "music/chip-lechugazo.m4a"
+    ],
+    "icon": "/apps/we2games/assets/icon.png",
+    "shots": "/apps/we2games/shots"
+  }
+}

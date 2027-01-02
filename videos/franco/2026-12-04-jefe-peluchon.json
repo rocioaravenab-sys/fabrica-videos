@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-04",
+  "slot": 1,
+  "id": "jefe-peluchon",
+  "artist": null,
+  "caption": "¿Puedes vencer al Peluchón? 🧸 Ojo con su Abrazo de Oso: hay que cubrirse a tiempo.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "¿Puedes vencer al Peluchón?",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "¿Puedes vencer al *Peluchón*?",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/jefe-peluchon.webm",
+        "label": "Jefe 1: Peluchón",
+        "note": "Cuidado con su *Abrazo de Oso*: ¡cúbrete!",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "app": "we2games",
+  "date": "2027-01-04",
+  "slot": 1,
+  "id": "las-excusas",
+  "artist": null,
+  "caption": "Ranking de excusas para vaciar un balde verde al río 🪣 ¿Cuál es la peor? Vota en los comentarios 👇\n\n🎮 Tiraunalechuga: gratis en el navegador, sin instalar nada.\n👉 we2games.itch.io (link en la bio)\n\nEmpresa y personajes ficticios.\n\n#videojuegos #juegochileno #pixelart #indiegame #mapocho #juegosgratis #chile",
+  "title": "Excusas para vaciar un balde verde al río",
+  "reel": {
+    "scenes": [
+      {
+        "type": "grito",
+        "src": "/apps/we2games/clips/baldes.webm",
+        "text": "¿Cuál es *la peor excusa*?",
+        "sub": "Vota en los comentarios",
+        "from": 2,
+        "dur": 2.6
+      },
+      {
+        "type": "list",
+        "title": "Dicen en el juego",
+        "numbered": true,
+        "dur": 6.4,
+        "items": [
+          "“¡Es pura agua!”",
+          "“Todo bajo control”",
+          "“Es por el progreso”",
+          "“Nadie está mirando”"
+        ]
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/manana.webm",
+        "label": "Respuesta: *lechugazo*",
+        "from": 2,
+        "dur": 3.8
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "pill": "Juega gratis en el navegador"
+      }
+    ]
+  },
+  "brand": {
+    "app": "we2games",
+    "name": "We2Games",
+    "tagline": "Tiraunalechuga: defiende el río a lechugazos",
+    "url": "we2games.itch.io",
+    "stores": [],
+    "legal": "Empresa y personajes ficticios",
+    "fonts": [
+      "400 40px \"Jersey 10\""
+    ],
+    "extraScenes": true,
+    "music": [
+      "music/chip-lechugazo.m4a"
+    ],
+    "icon": "/apps/we2games/assets/icon.png",
+    "shots": "/apps/we2games/shots"
+  }
+}

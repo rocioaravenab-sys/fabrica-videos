@@ -1,0 +1,48 @@
+{
+  "app": "franco",
+  "date": "2026-12-05",
+  "slot": 1,
+  "id": "cucaracha-y-rata",
+  "artist": null,
+  "caption": "Hice este juego para mi hijo Franco: él es el héroe que rescata a su conejo Orejita Chueca 💙\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "Un juego hecho para mi hijo",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Un juego hecho *para mi hijo*",
+        "sub": "Franco es el héroe de su propia aventura.",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/cucaracha-y-rata.webm",
+        "label": "El condominio",
+        "note": "Y la rata no se queda atrás",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

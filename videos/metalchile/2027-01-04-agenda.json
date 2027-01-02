@@ -1,0 +1,121 @@
+{
+  "app": "metalchile",
+  "date": "2027-01-04",
+  "slot": 1,
+  "id": "agenda",
+  "artist": "From Wishes",
+  "caption": "Esta semana en Chile 🤘\n\n📅 miércoles 6 de enero, 21:30: Black Mass Room + Verdesol + Llaga en 12 Lunas Restobar, La Serena\n📅 viernes 8 de enero: necrosis + DEKAPITED + Massacre y más en Teatro Cariola, Santiago\n📅 viernes 8 de enero, 20:30: Ninjas Get Fingers Broken + Deterioro + Portonazo y más en Boliche restopub, Antofagasta\n📅 sábado 9 de enero: Joey Janela en Teatro Cariola, Santiago\n📅 sábado 9 de enero, 18:00: Metallica Sinfónico S&M en Teatro Municipal de Valparaíso, Valparaíso\n📅 sábado 9 de enero, 22:00: From Wishes + Tributo a Nightwish + Last Whisper en Kzibar, Coquimbo\n\nToda la cartelera, con entradas y avisos, en la app MetalChile (link en la bio).\n\n#BlackMassRoom #necrosis #NinjasGetFingersBroken #JoeyJanela #MetallicaSinfonicoSM #FromWishes",
+  "title": "Esta semana en Chile",
+  "reel": {
+    "scenes": [
+      {
+        "type": "agenda",
+        "title": "Esta semana en Chile",
+        "items": [
+          {
+            "dow": "MIÉ",
+            "day": 6,
+            "mon": "ENE",
+            "title": "Black Mass Room + Verdesol + Llaga",
+            "where": "12 Lunas Restobar, La Serena"
+          },
+          {
+            "dow": "VIE",
+            "day": 8,
+            "mon": "ENE",
+            "title": "necrosis + DEKAPITED + Massacre y más",
+            "where": "Teatro Cariola, Santiago"
+          },
+          {
+            "dow": "VIE",
+            "day": 8,
+            "mon": "ENE",
+            "title": "Ninjas Get Fingers Broken + Deterioro + Portonazo y más",
+            "where": "Boliche restopub, Antofagasta"
+          },
+          {
+            "dow": "SÁB",
+            "day": 9,
+            "mon": "ENE",
+            "title": "Joey Janela",
+            "where": "Teatro Cariola, Santiago"
+          },
+          {
+            "dow": "SÁB",
+            "day": 9,
+            "mon": "ENE",
+            "title": "Metallica Sinfónico S&M",
+            "where": "Teatro Municipal de Valparaíso, Valparaíso"
+          },
+          {
+            "dow": "SÁB",
+            "day": 9,
+            "mon": "ENE",
+            "title": "From Wishes + Tributo a Nightwish + Last Whisper",
+            "where": "Kzibar, Coquimbo"
+          }
+        ],
+        "more": "+1 más en la app",
+        "dur": 10.2
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "metalchile",
+    "name": "MetalChile",
+    "tagline": "Todos los conciertos de metal en Chile",
+    "url": "metalchile.cl",
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "shotRatio": 2.172727272727273,
+    "extraScenes": true,
+    "igMusic": [
+      [
+        "862962901451127",
+        "Destroyer Creator - Never Surrender (Instrumental)"
+      ],
+      [
+        "445066181081931",
+        "Golden Braid Productions - Before The Battle"
+      ],
+      [
+        "226013133431322",
+        "Heavy Gravel Guild - UnderTow (Instrumental)"
+      ],
+      [
+        "384416965751165",
+        "Austin Woodward - Goretopia"
+      ],
+      [
+        "834278615859633",
+        "Ella Joy Meir - The End Is Near (Instrumental)"
+      ],
+      [
+        "553116465393380",
+        "Golden Braid Productions - Grenadier"
+      ],
+      [
+        "2239669959441483",
+        "Austin Woodward, Zack Ledbetter - Doom Over Sarnath"
+      ],
+      [
+        "888166387285417",
+        "The Sonic Hijackers - Thunder Train"
+      ]
+    ],
+    "music": [],
+    "fonts": [
+      "400 40px Anton",
+      "400 40px Inter",
+      "700 40px Inter"
+    ],
+    "icon": "/apps/metalchile/assets/icon.png",
+    "shots": "/apps/metalchile/shots"
+  }
+}

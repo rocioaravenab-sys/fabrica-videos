@@ -1,0 +1,73 @@
+{
+  "app": "we2games",
+  "date": "2027-01-05",
+  "slot": 1,
+  "id": "los-enemigos",
+  "artist": null,
+  "caption": "El ejecutivo camina, el gerente corre y el director trae paraguas ☂️ Para ese necesitas dos lechugas.\n\n🎮 Tiraunalechuga: gratis en el navegador, sin instalar nada.\n👉 we2games.itch.io (link en la bio)\n\nEmpresa y personajes ficticios.\n\n#videojuegos #juegochileno #pixelart #indiegame #mapocho #juegosgratis #chile",
+  "title": "Conoce a los enemigos",
+  "reel": {
+    "scenes": [
+      {
+        "type": "grito",
+        "src": "/apps/we2games/clips/noche.webm",
+        "text": "Uno de ellos *trae paraguas*",
+        "sub": "¿Ya sabes cómo ganarle?",
+        "from": 1,
+        "dur": 2.6
+      },
+      {
+        "type": "fichas",
+        "altas": true,
+        "title": "¿Quién es quién?",
+        "dur": 5.4,
+        "items": [
+          {
+            "img": "ejecutivo",
+            "name": "Ejecutivo",
+            "text": "Camina tranquilo, con su balde"
+          },
+          {
+            "img": "gerente",
+            "name": "Gerente",
+            "text": "Siempre apurado: va al doble"
+          },
+          {
+            "img": "director",
+            "name": "Director",
+            "text": "Con paraguas: necesita dos lechugas"
+          }
+        ]
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/director.webm",
+        "label": "Primero el paraguas. *Después, él*",
+        "from": 1,
+        "dur": 5
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "pill": "Juega gratis en el navegador"
+      }
+    ]
+  },
+  "brand": {
+    "app": "we2games",
+    "name": "We2Games",
+    "tagline": "Tiraunalechuga: defiende el río a lechugazos",
+    "url": "we2games.itch.io",
+    "stores": [],
+    "legal": "Empresa y personajes ficticios",
+    "fonts": [
+      "400 40px \"Jersey 10\""
+    ],
+    "extraScenes": true,
+    "music": [
+      "music/chip-lechugazo.m4a"
+    ],
+    "icon": "/apps/we2games/assets/icon.png",
+    "shots": "/apps/we2games/shots"
+  }
+}

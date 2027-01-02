@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-06",
+  "slot": 1,
+  "id": "arana-y-rata",
+  "artist": null,
+  "caption": "Nivel 2: arañas y ratas 🕷️ Salta para esquivar la Picadura Venenosa.\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "Nivel 2: arañas",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Nivel 2: *arañas*",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/arana-y-rata.webm",
+        "label": "Arañas y ratas",
+        "note": "Salta su *Picadura Venenosa*",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}

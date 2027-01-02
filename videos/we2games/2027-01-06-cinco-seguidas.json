@@ -1,0 +1,56 @@
+{
+  "app": "we2games",
+  "date": "2027-01-06",
+  "slot": 1,
+  "id": "cinco-seguidas",
+  "artist": null,
+  "caption": "El truco que casi nadie ve: cinco lechugazos seguidos sin fallar y el río se limpia un poco 💧 Guárdalo para tu próxima partida.\n\n🎮 Tiraunalechuga: gratis en el navegador, sin instalar nada.\n👉 we2games.itch.io (link en la bio)\n\nEmpresa y personajes ficticios.\n\n#videojuegos #juegochileno #pixelart #indiegame #mapocho #juegosgratis #chile",
+  "title": "El truco para limpiar el río",
+  "reel": {
+    "scenes": [
+      {
+        "type": "grito",
+        "src": "/apps/we2games/clips/racha.webm",
+        "text": "El truco para *limpiar el río*",
+        "from": 1,
+        "dur": 2.6
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/racha.webm",
+        "label": "*5 seguidas* sin fallar…",
+        "from": 0.4,
+        "dur": 3.4
+      },
+      {
+        "type": "juego",
+        "src": "/apps/we2games/clips/racha.webm",
+        "label": "…y *baja la contaminación*",
+        "from": 3.8,
+        "dur": 4.6
+      },
+      {
+        "type": "cta",
+        "dur": 3.4,
+        "pill": "Juega gratis en el navegador"
+      }
+    ]
+  },
+  "brand": {
+    "app": "we2games",
+    "name": "We2Games",
+    "tagline": "Tiraunalechuga: defiende el río a lechugazos",
+    "url": "we2games.itch.io",
+    "stores": [],
+    "legal": "Empresa y personajes ficticios",
+    "fonts": [
+      "400 40px \"Jersey 10\""
+    ],
+    "extraScenes": true,
+    "music": [
+      "music/chip-lechugazo.m4a"
+    ],
+    "icon": "/apps/we2games/assets/icon.png",
+    "shots": "/apps/we2games/shots"
+  }
+}

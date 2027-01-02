@@ -1,0 +1,47 @@
+{
+  "app": "franco",
+  "date": "2026-12-09",
+  "slot": 1,
+  "id": "aranas",
+  "artist": null,
+  "caption": "Truco: 3 katanas seguidas = súper katana ⚔️ ¿Lo sabías?\n\nGratis en App Store y Google Play (link en la bio).\n\n#juegos #pixelart #juegosparaniños #indiegame #gamedev",
+  "title": "3 katanas seguidas = súper katana",
+  "reel": {
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "3 katanas seguidas = *súper katana*",
+        "dur": 2.6
+      },
+      {
+        "type": "clip",
+        "src": "/apps/franco/clips/aranas.webm",
+        "label": "Combo de katanas",
+        "note": "El truco que todos los niños descubren",
+        "from": 0.5,
+        "dur": 11
+      },
+      {
+        "type": "cta",
+        "dur": 3.4
+      }
+    ]
+  },
+  "brand": {
+    "app": "franco",
+    "name": "Franco y Orejita",
+    "tagline": "¡Rescata a Orejita Chueca!",
+    "url": null,
+    "stores": [
+      "appstore",
+      "googleplay"
+    ],
+    "legal": "Juego de aventura pixel para toda la familia. Funciona sin internet.",
+    "shotRatio": 0.6,
+    "fonts": [
+      "700 40px \"Pixelify Sans\""
+    ],
+    "icon": "/apps/franco/assets/icon.png",
+    "shots": "/apps/franco/shots"
+  }
+}
