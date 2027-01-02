@@ -960,5 +960,21 @@
     "ok": true,
     "result": "en la bandeja de TikTok (v_inbox_file~v2.7725857388418385927)",
     "at": "2027-01-01T15:13:05.094Z"
+  },
+  {
+    "net": "instagram",
+    "video": "2027-01-01-show-necrosis-7d",
+    "slot": 2,
+    "ok": true,
+    "result": "publicado (18109881836444432) https://www.instagram.com/reel/DhrTHlttaPT/",
+    "at": "2027-01-02T02:25:45.221Z"
+  },
+  {
+    "net": "tiktok",
+    "video": "2027-01-01-show-necrosis-7d",
+    "slot": 2,
+    "ok": true,
+    "result": "en la bandeja de TikTok (v_inbox_file~v2.7726030633025259538)",
+    "at": "2027-01-02T02:25:59.102Z"
   }
 ]
