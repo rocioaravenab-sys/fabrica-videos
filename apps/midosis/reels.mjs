@@ -231,3 +231,59 @@ export function build(lang) {
     },
   ];
 }
+
+// Reels nuevos (2026-12-16), después de los 15 del calendario original. Ver NUEVOS_DESDE en app.mjs.
+export function buildNuevos(lang) {
+  const T = DICTS[lang];
+  const hook = (text, sub, dur = 3) => ({ type: 'hook', text, sub, dur });
+  const quote = (text, sub, dur = 3.2) => ({ type: 'hook', light: true, text, sub, dur });
+  const phone = (shot, label, o = {}) => ({ type: 'phone', shot, label, dur: 4.3, ...o });
+  const notif = (o) => ({ type: 'notif', dur: 4.4, now: T.now, ...o });
+  const list = (title, items, o = {}) => ({ type: 'list', title, items, dur: 2 + items.length * 1.6, ...o });
+  const cta = (o = {}) => ({ type: 'cta', dur: 3.6, tagline: T.tagline, get: T.get, legal: T.legal, ...o });
+  const N = T.notif;
+  return [
+    {
+      id: '16-pov-ya-me-inyecte',
+      scenes: [
+        hook(T.r16.hook, T.r16.sub, 3),
+        phone('1-inicio', T.r16.s1, { from: { y: 0.125 }, to: { y: 0.15, z: 1.05 }, hl: R.inicioCard }),
+        notif({ time: '9:00', label: T.r16.s2, title: N.overdueTitle, body: N.overdueBody }),
+        quote(T.r16.q, null, 2.6),
+        cta(),
+      ],
+    },
+    {
+      id: '17-tres-errores',
+      scenes: [
+        hook(T.r17.hook, T.r17.sub, 3),
+        quote(`❌ ${T.r17.e1}`, null, 2.4),
+        phone('2-inyeccion-mapa', `✅ ${T.r17.s1}`, { from: { y: 0.52 }, to: { y: 0.57, z: 1.08 }, hl: R.zona, dur: 3.8 }),
+        quote(`❌ ${T.r17.e2}`, null, 2.4),
+        phone('3-diario', `✅ ${T.r17.s2}`, { from: { y: 0.15 }, to: { y: 0.18, z: 1.06 }, hl: R.sintomas, dur: 3.8 }),
+        quote(`❌ ${T.r17.e3}`, null, 2.4),
+        phone('4-reportes', `✅ ${T.r17.s3}`, { from: { y: 0.56 }, to: { y: 0.62, z: 1.06 }, hl: R.pdf, dur: 3.8 }),
+        cta(),
+      ],
+    },
+    {
+      id: '18-que-dia-te-inyectas',
+      scenes: [
+        hook(T.r18.hook, T.r18.sub, 2.6),
+        list(T.r18.title, T.r18.items, { dark: true }),
+        notif({ time: '20:00', label: T.r18.s1, title: N.eveTitle, body: N.eveBody }),
+        cta(),
+      ],
+    },
+    {
+      id: '19-todas-las-semanas',
+      scenes: [
+        hook(T.r19.hook, T.r19.sub, 3),
+        phone('4-reportes', T.r19.s1, { from: { y: 0.3 }, to: { y: 0.33, z: 1.06 }, hl: { ...R.adherencia, at: 1.2 }, dur: 4.4 }),
+        phone('4-reportes', T.r19.s2, { cont: true, from: { y: 0.33, z: 1.06 }, to: { y: 0.58, z: 1.06 }, hl: { ...R.preguntas, at: 1.4 }, dur: 4.4 }),
+        quote(T.r19.q, null, 2.6),
+        cta(),
+      ],
+    },
+  ];
+}

@@ -163,6 +163,71 @@ const REELS = [
   },
 ];
 
+// Reels nuevos (2026-12-16): tras revisar las interacciones (casi cero alcance), ganchos más cercanos,
+// formatos que invitan a comentar o guardar (mitos, POV, checklist) y videos más cortos.
+// Desde NUEVOS_DESDE la rotación parte por estos y sigue con los anteriores.
+const NUEVOS_DESDE = '2026-12-17';
+const NUEVOS = [
+  {
+    id: '11-mitos',
+    title: '3 mitos de la perimenopausia',
+    text: '3 mitos de la perimenopausia que conviene soltar. ¿Cuál creías tú? Cuéntanos en los comentarios 👇 Si algo de esto te pasa, anótalo y conversalo con tu médico.',
+    tags: '#perimenopausia #menopausia #mitos #saludfemenina',
+    scenes: [
+      hook('*3 mitos* de la perimenopausia', '¿Cuál creías tú?', 2.6),
+      list('Mito: "Si aún menstrúo, no puede ser"', ['Puede empezar *mientras sigues menstruando*', 'Lo típico es que los ciclos *empiecen a cambiar*'], { dur: 4.6 }),
+      list('Mito: "Es solo sofocos"', ['También *sueño, ánimo*, niebla mental…', 'Cada mujer la vive *distinto*'], { dur: 4.6 }),
+      list('Mito: "Empieza a los 50"', ['Suele empezar *en los 40*', 'Y puede durar *varios años*'], { dur: 4.6 }),
+      phone('2-registrar', 'Anota lo tuyo y *coméntalo con tu médico*', { from: { y: 0.2 }, to: { y: 0.23, z: 1.05 }, hl: R.sientes, dur: 3.8 }),
+      cta(),
+    ],
+  },
+  {
+    id: '12-despertar-3am',
+    title: '¿Te despiertas a las 3 de la mañana?',
+    text: '¿Te despiertas de madrugada y no vuelves a dormir? El sueño liviano o cortado es frecuente en la perimenopausia. Anota cómo dormiste cada día y mira si se repite con los sofocos nocturnos. Coméntalo con tu médico.',
+    tags: '#insomnio #perimenopausia #sofocos #menopausia',
+    scenes: [
+      hook('¿Te despiertas a las *3 AM* y ya no duermes?', null, 2.8),
+      quote('El sueño cortado es *frecuente* en la perimenopausia.', null, 3),
+      phone('2-registrar', 'Anota cómo dormiste, *en segundos*', { from: { y: 0.2 }, to: { y: 0.23, z: 1.05 }, hl: R.sientes }),
+      phone('3-mi-consulta', 'Y mira si se repite *semana a semana*', { from: { y: 0.12 }, to: { y: 0.16, z: 1.04 }, hl: R.tendencias }),
+      quote('Si te pasa seguido, *coméntalo con tu médico*.', null, 2.8),
+      cta(),
+    ],
+  },
+  {
+    id: '13-pov-consulta',
+    title: 'POV: tu médico te pregunta cuántos sofocos tuviste',
+    text: 'POV: tu médico te pregunta cuántos sofocos tuviste este mes y tú: "¿harto?" 😅 Con LaMeno llegas con un PDF de tus últimos 30 días. ¿Te ha pasado? 👇',
+    tags: '#menopausia #perimenopausia #ginecologia #saludfemenina',
+    scenes: [
+      hook('POV: tu médico te pregunta *cuántos sofocos* tuviste este mes', null, 3),
+      quote('Tú: "Eeeh… ¿*harto*?" 😅', null, 2.4),
+      phone('4-resumen-kupperman', 'Con LaMeno llegas con *tu PDF*', { from: { y: 0.6 }, to: { y: 0.64, z: 1.05 }, hl: R.pdf, dur: 4 }),
+      phone('3-mi-consulta', 'Tus últimos 30 días, *de un vistazo*', { from: { y: 0.12 }, to: { y: 0.16, z: 1.04 }, hl: R.tendencias, dur: 3.8 }),
+      cta(),
+    ],
+  },
+  {
+    id: '14-senales-despues-de-los-40',
+    title: 'Señales comunes de la perimenopausia después de los 40',
+    text: 'Señales comunes de la perimenopausia después de los 40. ¿Con cuál te identificas? Comenta el número 👇 Guarda este video y, si te pasa, conversalo con tu médico.',
+    tags: '#perimenopausia #menopausia #sofocos #saludfemenina',
+    scenes: [
+      hook('¿Más de 40? *5 señales* comunes de la perimenopausia', 'Comenta con cuál te identificas.', 3),
+      list('Señales comunes', ['Ciclos que *cambian*', 'Sofocos o *sudor nocturno*', 'Sueño *cortado*', 'Cambios de *ánimo*', 'Niebla *mental*'], { numbered: true }),
+      quote('Si te identificas, anótalo y *conversalo con tu médico*.', null, 3),
+      phone('1-hoy', 'LaMeno te ayuda a *ver qué se repite*', { from: { y: 0.55 }, to: { y: 0.58, z: 1.04 }, hl: R.insight, dur: 4 }),
+      cta(),
+    ],
+  },
+];
+
+// Tres publicaciones al día (Rocio, 2026-12-15). El turno 1 sigue la rotación original; los turnos 2 y 3
+// toman los reels que están a un tercio y dos tercios de la lista, así ningún día se repite un video.
+export const TURNOS = 3;
+
 const D = (s) => new Date(`${s}T12:00:00Z`);
 const addDays = (s, n) => new Date(D(s).getTime() + n * 864e5).toISOString().slice(0, 10);
 
@@ -170,16 +235,24 @@ export async function plan({ date, days }) {
   const jobs = [];
   for (let i = 0; i < days; i++) {
     const day = addDays(date, i);
-    const n = Math.round((D(day) - D(INICIO)) / 864e5);
+    let n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
-    const r = REELS[n % REELS.length];
-    jobs.push({
-      date: day,
-      id: r.id,
-      title: r.title,
-      caption: `${r.text}\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n${r.tags}`,
-      reel: { scenes: r.scenes },
-    });
+    let lista = REELS;
+    if (day >= NUEVOS_DESDE) {
+      lista = [...NUEVOS, ...REELS];
+      n = Math.round((D(day) - D(NUEVOS_DESDE)) / 864e5);
+    }
+    for (let slot = 1; slot <= TURNOS; slot++) {
+      const r = lista[(n + Math.round(((slot - 1) * lista.length) / TURNOS)) % lista.length];
+      jobs.push({
+        date: day,
+        slot,
+        id: r.id,
+        title: r.title,
+        caption: `${r.text}\n\nDescarga LaMeno (link en la bio). Registro personal: no sustituye la valoración de tu médico.\n\n${r.tags}`,
+        reel: { scenes: r.scenes },
+      });
+    }
   }
   return jobs;
 }

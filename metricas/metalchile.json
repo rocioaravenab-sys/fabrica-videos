@@ -1,0 +1,310 @@
+{
+  "app": "metalchile",
+  "cuenta": "metalchileconciertos",
+  "seguidores": 8,
+  "publicaciones": 33,
+  "consultado": "2026-12-16T23:14:35.351Z",
+  "insights": "no disponibles (400 {\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AK1B5pHksOWcIKuO8ZybTVL\"})",
+  "posts": [
+    {
+      "id": "18138919975665686",
+      "video": "2026-12-16-show-massacre-3d",
+      "fecha": "2026-12-16T09:43:13+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DhATrfjgc1p/",
+      "texto": "Faltan 3 días para Massacre + Critical Defiance + Before Breathing y más 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18001977102019661",
+      "video": "2026-12-16-show-delisse-0d",
+      "fecha": "2026-12-16T07:22:52+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DhADoKQCgVi/",
+      "texto": "¡Hoy toca delisse!",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18172838941477392",
+      "video": "2026-12-15-show-acrostic-3d",
+      "fecha": "2026-12-15T15:56:25+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg-ZlqyKbc4/",
+      "texto": "Faltan 3 días para Acrostic + Phronexis + Speed Command y más 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18231647452328420",
+      "video": "2026-12-15-show-critical-defiance-3d",
+      "fecha": "2026-12-15T11:58:47+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg9-Yswvj5U/",
+      "texto": "Faltan 3 días para CRITICAL DEFIANCE + decessus + Dorso y más 🤘",
+      "me_gusta": 2,
+      "comentarios": 0
+    },
+    {
+      "id": "18380722135243716",
+      "video": "2026-12-14-show-ellende-thyrfing-2026-chile-3d",
+      "fecha": "2026-12-14T09:51:40+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg7LDuPBOjr/",
+      "texto": "Faltan 3 días para ELLENDE + THYRFING 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18139523950639052",
+      "video": "2026-12-13-show-congreso-0d",
+      "fecha": "2026-12-13T09:27:22+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg4je4DpG2x/",
+      "texto": "¡Hoy toca Congreso + Mawiza + Cómo Asesinar a Felipes y más!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "18417917872092436",
+      "video": "2026-12-13-show-criminal-0d",
+      "fecha": "2026-12-13T05:56:57+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg4Lay5SABd/",
+      "texto": "¡Hoy toca Criminal!",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18128852911931740",
+      "video": "2026-12-12-show-chaicura-0d",
+      "fecha": "2026-12-12T11:44:22+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg2OXJbBxrR/",
+      "texto": "¡Hoy toca Maldigo + Ritual + Evolema y más!",
+      "me_gusta": 2,
+      "comentarios": 0
+    },
+    {
+      "id": "18123154163096270",
+      "video": "2026-12-12-show-fiebre-septica-0d",
+      "fecha": "2026-12-12T07:36:09+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dg1x-qWs5op/",
+      "texto": "¡Hoy toca fiebre séptica!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "17967677049212746",
+      "video": "2026-12-11-show-sleeping-with-sirens-0d",
+      "fecha": "2026-12-11T11:24:20+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgznSX6hjJz/",
+      "texto": "¡Hoy toca Sleeping With Sirens!",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18062053166577112",
+      "video": "2026-12-11-show-el-primer-automata-0d",
+      "fecha": "2026-12-11T07:34:57+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgzNBMxB0Dn/",
+      "texto": "¡Hoy toca El Primer Autómata + Thyter + Empty Breath y más!",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "17999733987112855",
+      "video": "2026-12-10-show-from-wishes-30d",
+      "fecha": "2026-12-10T10:10:07+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgw6AyZBOax/",
+      "texto": "Faltan 30 días para From Wishes + Tributo a Nightwish + Last Whisper 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18005793053809961",
+      "video": "2026-12-10-show-slayer-0d",
+      "fecha": "2026-12-10T05:39:54+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgwbEF_KumB/",
+      "texto": "¡Hoy toca Slayer!",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18499501777107240",
+      "video": "2026-12-09-show-slayer-1d",
+      "fecha": "2026-12-09T15:13:26+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgu36uZFY7W/",
+      "texto": "Mañana toca Slayer 🔥",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "18110431414996647",
+      "video": "2026-12-09-show-myrath-0d",
+      "fecha": "2026-12-09T06:24:44+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgt7aAkEk7U/",
+      "texto": "¡Hoy toca Myrath!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "18123441056051012",
+      "video": "2026-12-08-show-slayer-2d",
+      "fecha": "2026-12-09T01:17:40+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgtYQbjgSYm/",
+      "texto": "Faltan 2 días para Slayer 🤘",
+      "me_gusta": 3,
+      "comentarios": 0
+    },
+    {
+      "id": "18052908830818693",
+      "video": "2026-12-08-show-slaughter-to-prevail-0d",
+      "fecha": "2026-12-08T07:26:08+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgrdorYFJp8/",
+      "texto": "¡Hoy toca slaughter to prevail!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "17892800553624627",
+      "video": "2026-12-07-aviso-deep-purple-nueva-fecha",
+      "fecha": "2026-12-07T19:53:05+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqOUm0j7Y4/",
+      "texto": "⚠️ Deep Purple cambia de fecha en Chile",
+      "me_gusta": 2,
+      "comentarios": 0
+    },
+    {
+      "id": "18065149472546830",
+      "video": "2026-12-07-show-slayer-3d",
+      "fecha": "2026-12-07T19:37:45+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgqMkUjjvum/",
+      "texto": "Faltan 3 días para Slayer 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18123159461091243",
+      "video": "2026-12-06-show-slayer-4d",
+      "fecha": "2026-12-06T22:21:58+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgn6jsCkypb/",
+      "texto": "Faltan 4 días para Slayer 🤘",
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "18148616137510543",
+      "video": null,
+      "fecha": "2026-12-05T22:24:56+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DglWHKSgOOZ/",
+      "texto": "¡Hoy toca Victoriano + Ertiem + Cherry Bloosom y más!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "18656259607033419",
+      "video": null,
+      "fecha": "2026-12-05T22:07:56+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DglUIZemcwn/",
+      "texto": "¡Hoy toca Victoriano + Ertiem + Cherry Bloosom y más!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "18075763550774248",
+      "video": "2026-12-05-show-slayer-5d",
+      "fecha": "2026-12-05T03:16:47+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgjStsVgs2o/",
+      "texto": "Faltan 5 días para Slayer 🤘",
+      "me_gusta": 14,
+      "comentarios": 0
+    },
+    {
+      "id": "18148392175609781",
+      "video": "2026-12-04-show-deep-purple-4d",
+      "fecha": "2026-12-04T17:00:12+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgiMJbek-mj/",
+      "texto": "Faltan 4 días para Deep Purple 🤘",
+      "me_gusta": 2,
+      "comentarios": 1
+    },
+    {
+      "id": "17920394958542863",
+      "video": "2026-12-03-show-decessus-0d",
+      "fecha": "2026-12-03T21:18:34+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DggE8PRlMmA/",
+      "texto": "¡Hoy toca Decessus!",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "17887375962525584",
+      "video": "2026-12-03-show-babymetal-0d",
+      "fecha": "2026-12-03T15:51:24+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgfffCIDYd5/",
+      "texto": "¡Hoy toca BABYMETAL!",
+      "me_gusta": 2,
+      "comentarios": 0
+    },
+    {
+      "id": "18225203041351065",
+      "video": "2026-12-02-app-recorrido",
+      "fecha": "2026-12-02T18:47:26+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgdO129AYZY/",
+      "texto": "Así funciona MetalChile 🤘",
+      "me_gusta": 1,
+      "comentarios": 0
+    },
+    {
+      "id": "17956164651344232",
+      "video": "2026-12-02-show-decessus-1d",
+      "fecha": "2026-12-02T15:12:53+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgc2RtHjFCP/",
+      "texto": "Mañana toca Decessus 🔥",
+      "me_gusta": 2,
+      "comentarios": 0
+    },
+    {
+      "id": "17914484856308677",
+      "video": "2026-12-02-show-babymetal-1d",
+      "fecha": "2026-12-02T14:42:15+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/Dgcyyhws6wr/",
+      "texto": "Mañana toca BABYMETAL 🔥",
+      "me_gusta": 7,
+      "comentarios": 0
+    },
+    {
+      "id": "17962620666258651",
+      "video": "2026-12-02-show-surround-sessions-0d",
+      "fecha": "2026-12-02T12:16:48+0000",
+      "tipo": "REELS",
+      "enlace": "https://www.instagram.com/reel/DgciI8Uhz0_/",
+      "texto": "¡Hoy toca Surround Sessions!",
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ]
+}

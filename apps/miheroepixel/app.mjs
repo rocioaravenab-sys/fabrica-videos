@@ -151,7 +151,59 @@ const REELS = [
   },
 ];
 
+// Reels nuevos (2026-12-16) para después del cierre de pedidos de Navidad: sin prometer entrega para Navidad,
+// con ganchos de identificación para papás y preguntas para comentar. Desde el día siguiente al cierre,
+// la rotación parte por estos y sigue con los anteriores, menos los que hablan de Navidad (SOLO_NAVIDAD).
+const NUEVOS = [
+  {
+    id: 'cumpleanos',
+    music: 'aventura',
+    title: 'Para su cumpleaños: su propio videojuego',
+    text: '¿Se viene un cumpleaños? 🎂 Regálale un videojuego donde él o ella es el héroe y rescata a su peluche o mascota. Lo armas en 10 minutos desde el celular.',
+    scenes: [
+      hook('¿Cumpleaños? Regálale *su propio videojuego* 🎂'),
+      clip('armador', 'Lo armas *igualito* a tu hijo', 'Pelo, piel, polera y lentes', { from: 0, dur: 4.5 }),
+      clip('jefe-peluchon', 'Y rescata a *su peluche*', '3 niveles y un jefe final', { from: 4, dur: 5.5 }),
+    ],
+  },
+  {
+    id: 'rescata-su-mascota',
+    music: 'jefe',
+    title: '¿Y si el que hay que rescatar es su perro?',
+    text: '¿Y si el que hay que rescatar es el perro de la casa? 🐶 Eliges a quién rescata: su conejo u osito de peluche, su perro o su gato. ¿A quién rescataría tu hijo? Cuéntanos 👇',
+    scenes: [
+      hook('¿Y si el que hay que rescatar es *su perro*? 🐶'),
+      clip('secuestro', 'Unos monstruos se lo llevan…', null, { from: 0.3, dur: 4.5 }),
+      clip('jefe-estiron', '…y tu hijo va *al rescate*', 'Peluche, perro o gato: tú eliges', { from: 3, dur: 5.5 }),
+    ],
+  },
+  {
+    id: 'imagina-su-cara',
+    music: 'aventura',
+    title: 'Imagina su cara cuando se vea en un videojuego',
+    text: 'Imagina su cara cuando se vea dentro de un videojuego 🤩 Con su pelo, su polera favorita y hasta sus lentes. Arma a tu héroe gratis y mira la vista previa del nivel 1.',
+    scenes: [
+      hook('Imagina su cara cuando se vea *dentro de un videojuego* 🤩', null, 3),
+      clip('antes-despues', 'De un dibujo a *su héroe pixel*', 'Ejemplo con un dibujo', { from: 0, dur: 4.5 }),
+      clip('aranas', 'Y a jugar *en el celular o la tablet*', null, { from: 1, dur: 5 }),
+    ],
+  },
+  {
+    id: 'sin-anuncios',
+    music: 'aventura',
+    title: 'Un juego sin anuncios, sin chat y sin compras',
+    text: 'Un juego para tu hijo sin anuncios, sin chat y sin compras dentro 🙌 No recolecta nada mientras se juega y las fotos nunca salen de tu teléfono. ¿Qué es lo que más te importa en un juego para niños? 👇',
+    scenes: [
+      hook('Un juego *sin anuncios, sin chat y sin compras* 🙌'),
+      list('Tranquilidad para ti', ['*Sin anuncios* ni compras dentro', '*Sin chat* con desconocidos', 'No recolecta nada *mientras se juega*']),
+      clip('cucarachas', 'Hecho para niños de *5 a 10 años*', null, { from: 1, dur: 5 }),
+    ],
+  },
+];
+const SOLO_NAVIDAD = ['regalo-navidad', 'dedicatoria'];
+
 const TAGS = '#regalopersonalizado #regalodenavidad #pixelart #videojuego #regalosparaniños #navidad2026 #chile';
+const TAGS_DESPUES = '#regalopersonalizado #regalodecumpleaños #pixelart #videojuego #regalosparaniños #chile';
 
 function urgency(day) {
   const left = Math.round((D(CIERRE) - D(day)) / 864e5);
@@ -165,16 +217,22 @@ export async function plan({ date, days }) {
   const jobs = [];
   for (let i = 0; i < days; i++) {
     const day = addDays(date, i);
-    const n = Math.round((D(day) - D(INICIO)) / 864e5);
+    let n = Math.round((D(day) - D(INICIO)) / 864e5);
     if (n < 0) continue;
-    const r = REELS[n % REELS.length];
+    const despues = day > CIERRE;
+    let lista = REELS;
+    if (despues) {
+      lista = [...NUEVOS, ...REELS.filter((r) => !SOLO_NAVIDAD.includes(r.id))];
+      n = Math.round((D(day) - D(CIERRE)) / 864e5) - 1;
+    }
+    const r = lista[n % lista.length];
     const u = urgency(day);
     jobs.push({
       date: day,
       id: r.id,
       title: r.title,
       music: MUSIC[r.music],
-      caption: `${r.text}\n\n💰 Precio de lanzamiento ${PRECIO}: pagas la mitad al pedir y el resto cuando esté listo.\n${u ? `${u.line}\n` : ''}👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n${TAGS}`,
+      caption: `${r.text}\n\n💰 Precio de lanzamiento ${PRECIO}: pagas la mitad al pedir y el resto cuando esté listo.\n${u ? `${u.line}\n` : ''}👉 Arma a tu héroe gratis en miheroepixel.cl (link en la bio)\n\n${despues ? TAGS_DESPUES : TAGS}`,
       reel: { scenes: [...r.scenes, { type: 'cta', dur: 3.6, pill: u?.pill || `Precio de lanzamiento *${PRECIO}*` }] },
     });
   }
